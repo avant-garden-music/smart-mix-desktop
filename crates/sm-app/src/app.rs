@@ -2978,7 +2978,7 @@ fn reveal_in_explorer(path: &str) {
         .arg(format!("/select,{path}"))
         .spawn();
     #[cfg(not(target_os = "windows"))]
-    let spawned = {
+    let spawned: Result<std::process::Child, std::io::Error> = {
         let _ = path;
         Err(std::io::Error::new(
             std::io::ErrorKind::Unsupported,
