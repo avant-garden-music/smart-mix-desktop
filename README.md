@@ -73,8 +73,26 @@ Ver [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
 | macOS (Intel/AS) | ✅ CI | ⏳ no probado en esta máquina |
 | Linux x64 | ✅ CI | ⏳ no probado en esta máquina |
 
+## Estado de interoperabilidad — qué está probado y qué falta
+
+Cada export pasa tests de formato + una corrida E2E con biblioteca real (691 pistas,
+6 salidas, conteos verificados). Lo que **no** está probado aún contra las apps reales:
+
+| Destino | Formato validado | Import en la app real |
+|---|---|---|
+| Rekordbox XML | ✅ 691/691 pistas, XML bien formado | ⏳ pendiente de validación en vivo |
+| Traktor NML | ✅ 691/691 entradas | ⏳ sin Traktor instalado — solo formato |
+| Engine DJ | ✅ 691/691 en EngineLibrary m.db | ⏳ verificación en curso |
+| Serato crates | ✅ 691/691 rutas en crate | ⏳ sin Serato instalado — solo formato |
+| CSV / M3U / tags ID3 | ✅ 691/691 | ✅ |
+
+Si usas Rekordbox, Traktor, Engine DJ o Serato y algo no importa bien,
+**[abre un issue](https://github.com/avant-garden-music/smart-mix-desktop/issues)** con el
+archivo de export y el nombre de la app: es la forma más rápida de mejorar la
+interoperabilidad. Las solicitudes de mejoras también van por issues.
+
 ## Licencia
 
-Propiedad de Avant Garden Music. Repositorio privado. Los modelos ONNX y
-pesos incluidos fueron entrenados por el proyecto harmonic-engine sobre
-labels de su propia base de datos.
+Apache-2.0 — © 2026 Avant Garden Music. Los modelos ONNX y pesos incluidos fueron
+entrenados por el proyecto harmonic-engine con etiquetas de tienda de música
+electrónica.
