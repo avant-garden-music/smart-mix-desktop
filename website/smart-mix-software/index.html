@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Mix — Análisis armónico para DJs · Avant Garden Music</title>
+<meta name="description" content="Tonalidad, BPM, energía, cues y export a Rekordbox, Traktor, Engine DJ y Serato. Gratis y open source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chrome:#0E0E10; --side:#131315; --raised:#1C1B1D; --hover:#2A2A2C;
+  --text:#E5E2E1; --secondary:#CBC4D2; --subtle:#8F8B82; --line:#4A4550;
+  --lavanda:#DDC9FF; --ink:#0B0B0D; --cyan:#1FD3FA; --warning:#FB732F;
+  --font:'Barlow Semi Condensed','Segoe UI',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--chrome);color:var(--text);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lavanda);color:var(--ink)}
+a{color:var(--lavanda);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(14,14,16,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:.02em}
+.brand svg{display:block}
+.navlinks{display:flex;gap:26px;font-size:15px;color:var(--secondary)}
+.navlinks a{color:var(--secondary)}
+.navlinks a:hover{color:var(--lavanda);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lavanda);color:var(--ink);font-family:var(--font);font-weight:600;font-size:15px;padding:10px 20px;border-radius:9px;border:0;cursor:pointer;transition:transform .15s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--lavanda);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--lavanda)}
+
+/* ---------- hero ---------- */
+.hero{padding:84px 0 72px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.kicker{color:var(--cyan);font-size:14px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1.04;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--lavanda)}
+.hero p.lead{margin:22px 0 30px;font-size:19px;color:var(--secondary);max-width:46ch}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cta-note{margin-top:14px;font-size:13.5px;color:var(--subtle)}
+.cta-note b{color:var(--text);font-weight:600}
+
+/* ---------- wheel ---------- */
+.wheelbox{position:relative;display:flex;justify-content:center}
+#wheel{width:100%;max-width:430px;height:auto;user-select:none}
+.wheel-hint{position:absolute;bottom:-10px;left:0;right:0;text-align:center;font-size:13px;color:var(--subtle)}
+.seg{fill:var(--raised);stroke:var(--chrome);stroke-width:2;cursor:pointer;transition:fill .18s ease}
+.seg text{fill:var(--secondary);font-family:var(--font);font-weight:600;pointer-events:none}
+.seg.on{fill:#3A3252}
+.seg.on text{fill:var(--lavanda)}
+.seg.src{fill:var(--lavanda)}
+.seg.src text{fill:var(--ink);font-weight:700}
+
+/* ---------- secciones ---------- */
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+.seg-label{color:var(--cyan);font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;line-height:1.12;margin-bottom:14px}
+.sub{color:var(--secondary);font-size:17px;max-width:58ch}
+
+/* tonalidad — asimétrico: número grande + texto, no tarjetas */
+.key-grid{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:center;margin-top:40px}
+.big{font-size:clamp(88px,11vw,132px);font-weight:700;line-height:.95;color:var(--lavanda);letter-spacing:-.02em}
+.big small{display:block;font-size:16px;font-weight:500;color:var(--subtle);letter-spacing:.14em;text-transform:uppercase;margin-top:10px}
+.key-facts{display:flex;flex-direction:column;gap:18px}
+.fact{display:flex;gap:14px;align-items:baseline}
+.fact .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);flex:none;transform:translateY(-2px)}
+.fact .dot.l{background:var(--lavanda)}
+.fact p{font-size:16.5px;color:var(--secondary)}
+.fact p b{color:var(--text);font-weight:600}
+
+/* ficha técnica — densa, no tiles */
+.spec{margin-top:36px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.spec-row{display:grid;grid-template-columns:220px 1fr;border-top:1px solid var(--line)}
+.spec-row:first-child{border-top:0}
+.spec-row>div{padding:16px 22px}
+.spec-row .k{font-weight:600;color:var(--text);background:var(--side)}
+.spec-row .v{color:var(--secondary)}
+.spec-row .v code{background:var(--raised);border:1px solid var(--line);padding:1px 7px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:var(--lavanda)}
+
+/* interop — fila de formatos */
+.formats{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 18px}
+.chip{border:1px solid var(--line);background:var(--raised);color:var(--secondary);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:500}
+.chip b{color:var(--text)}
+.interop-note{font-size:14.5px;color:var(--subtle)}
+.interop-note a{font-weight:600}
+
+/* comunidad */
+.community{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.bug-card{border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--side)}
+.bug-card h3{font-size:21px;font-weight:700;margin-bottom:8px}
+.bug-card p{color:var(--secondary);font-size:15.5px;margin-bottom:18px}
+.bug-card .btn{width:100%;justify-content:center}
+
+footer{padding:44px 0 56px;color:var(--subtle);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--secondary)}
+
+@media (max-width:880px){
+  .hero .wrap{grid-template-columns:1fr}
+  .key-grid{grid-template-columns:1fr;gap:28px}
+  .community{grid-template-columns:1fr}
+  .navlinks{display:none}
+  .spec-row{grid-template-columns:1fr}
+  .spec-row .k{background:transparent;padding-bottom:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#DDC9FF" stroke-width="2"/><circle cx="13" cy="13" r="4.5" fill="#DDC9FF"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4" stroke="#1FD3FA" stroke-width="2"/></svg>
+      Smart Mix
+    </a>
+    <div class="navlinks">
+      <a href="#tonalidad">Tonalidad</a>
+      <a href="#analisis">Análisis</a>
+      <a href="#export">Export</a>
+      <a href="#comunidad">Comunidad</a>
+    </div>
+    <a class="btn" href="https://github.com/avant-garden-music/smart-mix-desktop/releases/latest">Descargar gratis</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Avant Garden Music · open source</p>
+      <h1>El oído armónico<br>de tu <em>biblioteca</em>.</h1>
+      <p class="lead">Tonalidad, BPM, energía, cues inteligentes y waveforms — análisis profesional para DJs, con export directa a Rekordbox, Traktor, Engine DJ y Serato. <b>Gratis, sin suscripciones.</b></p>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/avant-garden-music/smart-mix-desktop/releases/latest">Descargar v0.2.0 · Windows</a>
+        <a class="btn ghost" href="https://github.com/avant-garden-music/smart-mix-desktop">Ver código fuente</a>
+      </div>
+      <p class="cta-note">Licencia <b>Apache-2.0</b> · instalación por usuario, sin permisos de administrador · <b>691 pistas reales</b> analizadas y exportadas en los 6 formatos como prueba de sistema</p>
+    </div>
+    <div class="wheelbox">
+      <svg id="wheel" viewBox="0 0 430 430" role="img" aria-label="Rueda armónica Camelot interactiva"></svg>
+      <p class="wheel-hint">Pasa el cursor sobre un tono para ver sus compatibles</p>
+    </div>
+  </div>
+</header>
+
+<section id="tonalidad">
+  <div class="wrap">
+    <p class="seg-label">Tonalidad</p>
+    <h2>Detección de nivel tienda,<br>medida contra la verdad.</h2>
+    <p class="sub">Entrenado con las etiquetas profesionales de tiendas de música electrónica y verificado de extremo a extremo: la precisión que ves es la precisión real.</p>
+    <div class="key-grid">
+      <div class="big">88.7<small>% tonalidad exacta</small></div>
+      <div class="key-facts">
+        <div class="fact"><span class="dot l"></span><p><b>Ground truth de tiendas</b> — 737 etiquetas profesionales como vara de medición, no números inflados contra datos circulares.</p></div>
+        <div class="fact"><span class="dot"></span><p><b>Paridad bit a bit</b> — el modelo entrenado y el motor de la app predicen idéntico (100/100 pistas verificadas).</p></div>
+        <div class="fact"><span class="dot"></span><p><b>Rueda Camelot integrada</b> — compatibles resaltados al instante para mezclas armónicamente seguras.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="analisis">
+  <div class="wrap">
+    <p class="seg-label">Análisis completo</p>
+    <h2>Todo lo que tu biblioteca necesita, en una pasada.</h2>
+    <p class="sub">Un solo análisis alimenta la tabla, el reproductor y los exports. Portadas incluidas: si el archivo trae arte, aparece en todas partes.</p>
+    <div class="spec">
+      <div class="spec-row"><div class="k">BPM + beatgrid</div><div class="v">100% &lt; 0.3 BPM contra referencia, fase 0.3 ms — la rejilla es sólida en toda la pista.</div></div>
+      <div class="spec-row"><div class="k">Energía 1–10</div><div class="v">Global y por segmentos, con gradiente azul→rojo consistente en lista y reproductor.</div></div>
+      <div class="spec-row"><div class="k">Volumen / LUFS</div><div class="v">BS.1770-4 con MAE 0.040 LU — ve qué tan fuerte está cada pista antes de mezclarla.</div></div>
+      <div class="spec-row"><div class="k">Cues inteligentes</div><div class="v">Hasta 8 por pista, anclados a segmentos de energía y beats reales (no a tiempos redondos).</div></div>
+      <div class="spec-row"><div class="k">Waveforms y portadas</div><div class="v">Waveform por bandas con seek, y portadas extraídas del arte embebido de tus archivos.</div></div>
+      <div class="spec-row"><div class="k">Velocidad</div><div class="v"><code>~110 ms</code> por pista en un solo hilo — bibliotecas de miles de pistas sin sudar.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="export">
+  <div class="wrap">
+    <p class="seg-label">Interoperabilidad</p>
+    <h2>Tu análisis viaja contigo.</h2>
+    <div class="formats">
+      <span class="chip"><b>Rekordbox</b> XML</span>
+      <span class="chip"><b>Traktor</b> NML</span>
+      <span class="chip"><b>Engine DJ</b> EngineLibrary</span>
+      <span class="chip"><b>Serato</b> crates</span>
+      <span class="chip"><b>CSV</b> biblioteca</span>
+      <span class="chip"><b>M3U</b> playlists</span>
+      <span class="chip">+ Tags <b>ID3</b> con vista previa</span>
+    </div>
+    <p class="interop-note">Los 6 formatos pasan corrida E2E con biblioteca real (691/691 pistas por formato, conteos verificados). El import en cada app de DJ se está validando en vivo — <a href="raise-a-bug-report/">si algo no importa bien en tu equipo, repórtalo</a> y lo arreglamos.</p>
+  </div>
+</section>
+
+<section id="comunidad">
+  <div class="wrap">
+    <div class="community">
+      <div>
+        <p class="seg-label">Comunidad</p>
+        <h2>Hecho para probarse<br>en pistas reales.</h2>
+        <p class="sub">Smart Mix es gratis y open source (Apache-2.0). Sin telemetría, sin cuentas, sin "versión premium" escondida. Si te sirve en tu próximo set, cuéntanos; si le falta algo, pídelo — el roadmap se decide con la comunidad de DJs.</p>
+        <div class="cta-row" style="margin-top:24px">
+          <a class="btn" href="https://github.com/avant-garden-music/smart-mix-desktop/issues">Sugerir una mejora</a>
+          <a class="btn ghost" href="https://github.com/avant-garden-music/smart-mix-desktop">Estrella en GitHub ★</a>
+        </div>
+      </div>
+      <div class="bug-card">
+        <h3>🐛 ¿Viste algún bug?</h3>
+        <p>Levanta un issue en GitHub. Aquí te enseñamos cómo, paso a paso y sin experiencia previa:</p>
+        <a class="btn" href="raise-a-bug-report/">Cómo levantar un issue →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Avant Garden Music · Smart Mix es software libre bajo Apache-2.0</span>
+    <span><a href="https://github.com/avant-garden-music/smart-mix-desktop">GitHub</a> · <a href="raise-a-bug-report/">Reportar bug</a> · <a href="https://github.com/avant-garden-music/smart-mix-desktop/releases">Descargas</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Rueda Camelot: 24 segmentos (1A..12A interior, 1B..12B exterior)
+  const svg = document.getElementById('wheel');
+  const NS = 'http://www.w3.org/2000/svg';
+  const CX=215, CY=215, r1=118, r2=172, r3=208;
+  const segs=[];
+  function polar(r,aDeg){const a=(aDeg-90)*Math.PI/180;return [CX+r*Math.cos(a), CY+r*Math.sin(a)];}
+  function arcPath(rO,rI,a0,a1){
+    const [x0,y0]=polar(rO,a0),[x1,y1]=polar(rO,a1),[x2,y2]=polar(rI,a1),[x3,y3]=polar(rI,a0);
+    return `M${x0},${y0} A${rO},${rO} 0 0 1 ${x1},${y1} L${x2},${y2} A${rI},${rI} 0 0 0 ${x3},${y3} Z`;
+  }
+  // compatibles Camelot: mismo número otra letra + ±1 misma letra
+  function compat(num,let_){
+    const s=new Set();
+    s.add(num+let_);
+    s.add(((num%12)+1)+let_); s.add(((num+10)%12+1)+let_);
+    const other=let_==='A'?'B':'A';
+    s.add(num+other);
+    return s;
+  }
+  function keyIdx(n,l){return l==='A' ? n-1 : 12+n-1;}
+  for(let n=1;n<=12;n++){
+    for(const l of ['A','B']){
+      const ring=l==='A' ? [r1,r2] : [r2,r3];
+      const idx=keyIdx(n,l);
+      const a0=idx*(360/24), a1=(idx+1)*(360/24);
+      const g=document.createElementNS(NS,'g');
+      const p=document.createElementNS(NS,'path');
+      p.setAttribute('d',arcPath(ring[1],ring[0],a0,a1));
+      p.setAttribute('class','seg');
+      const mid=(a0+a1)/2, rm=(ring[0]+ring[1])/2;
+      const [tx,ty]=polar(rm,mid);
+      const t=document.createElementNS(NS,'text');
+      t.setAttribute('x',tx); t.setAttribute('y',ty+5.5);
+      t.setAttribute('text-anchor','middle'); t.setAttribute('font-size','14');
+      t.textContent=n+l;
+      g.appendChild(p); g.appendChild(t);
+      svg.appendChild(g);
+      segs.push({g,num:n,let_:l});
+      g.addEventListener('mouseenter',()=>{
+        const comp=compat(n,l);
+        segs.forEach(s=>{
+          s.g.classList.remove('on','src');
+          const k=s.num+s.let_;
+          if(s.num===n&&s.let_===l) s.g.classList.add('src');
+          else if(comp.has(k)) s.g.classList.add('on');
+        });
+      });
+    }
+  }
+  svg.addEventListener('mouseleave',()=>segs.forEach(s=>s.g.classList.remove('on','src')));
+  // centro
+  const c=document.createElementNS(NS,'circle');
+  c.setAttribute('cx',CX);c.setAttribute('cy',CY);c.setAttribute('r',r1-8);
+  c.setAttribute('fill','#1C1B1D');c.setAttribute('stroke','#4A4550');
+  svg.appendChild(c);
+  const ct=document.createElementNS(NS,'text');
+  ct.setAttribute('x',CX);ct.setAttribute('y',CY-4);ct.setAttribute('text-anchor','middle');
+  ct.setAttribute('fill','#8F8B82');ct.setAttribute('font-size','12');ct.setAttribute('letter-spacing','2');
+  ct.textContent='COMPATIBLES';
+  svg.appendChild(ct);
+  const ct2=document.createElementNS(NS,'text');
+  ct2.setAttribute('x',CX);ct2.setAttribute('y',CY+16);ct2.setAttribute('text-anchor','middle');
+  ct2.setAttribute('fill','#DDC9FF');ct2.setAttribute('font-size','15');ct2.setAttribute('font-weight','700');
+  ct2.textContent='Camelot';
+  svg.appendChild(ct2);
+})();
+</script>
+</body>
+</html>

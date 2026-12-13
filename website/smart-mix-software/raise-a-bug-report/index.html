@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cómo levantar un issue · Smart Mix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chrome:#0E0E10; --side:#131315; --raised:#1C1B1D; --hover:#2A2A2C;
+  --text:#E5E2E1; --secondary:#CBC4D2; --subtle:#8F8B82; --line:#4A4550;
+  --lavanda:#DDC9FF; --ink:#0B0B0D; --cyan:#1FD3FA;
+  --font:'Barlow Semi Condensed','Segoe UI',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--chrome);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lavanda);color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+a{color:var(--lavanda)}
+.back{display:inline-block;margin:28px 0 8px;font-size:15px;color:var(--secondary);text-decoration:none}
+.back:hover{color:var(--lavanda)}
+h1{font-size:clamp(30px,4.5vw,42px);font-weight:700;line-height:1.1;margin:8px 0 12px}
+.lead{color:var(--secondary);font-size:17.5px;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lavanda);color:var(--ink);font-weight:600;font-size:15.5px;padding:11px 22px;border-radius:9px;text-decoration:none;transition:filter .15s ease}
+.btn:hover{filter:brightness(1.08)}
+.step{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:26px 0;border-top:1px solid var(--line)}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--raised);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:var(--lavanda)}
+.step h2{font-size:21px;font-weight:700;margin:6px 0 8px}
+.step p{color:var(--secondary);font-size:16px;margin-bottom:10px}
+.step p b{color:var(--text)}
+.callout{border:1px solid var(--line);background:var(--side);border-radius:12px;padding:18px 20px;font-size:15px;color:var(--secondary);margin-top:14px}
+.callout b{color:var(--text)}
+.callout code{background:var(--raised);border:1px solid var(--line);padding:1px 7px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:var(--cyan)}
+ul.check{list-style:none;margin-top:8px}
+ul.check li{padding-left:26px;position:relative;color:var(--secondary);font-size:15.5px;margin-bottom:7px}
+ul.check li::before{content:'';position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--cyan)}
+.final{margin:40px 0 64px;text-align:center;padding:36px 24px;border:1px solid var(--line);border-radius:16px;background:var(--side)}
+.final p{color:var(--secondary);margin:12px 0 20px}
+footer{padding:30px 0 44px;color:var(--subtle);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Volver a Smart Mix</a>
+  <h1>Cómo levantar un issue en GitHub</h1>
+  <p class="lead">Encontraste un bug o quieres proponer una mejora: aquí va la guía completa, sin experiencia previa. Toma ~3 minutos.</p>
+
+  <div class="step">
+    <div class="n">1</div>
+    <div>
+      <h2>Crea tu cuenta de GitHub (si no tienes)</h2>
+      <p>Ve a <b>github.com/signup</b>, elige usuario, correo y contraseña. Es gratis y tarda un minuto — y además te sirve para seguir el proyecto y recibir notificaciones de cuando tu bug se arregle.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">2</div>
+    <div>
+      <h2>Entra al formulario de issues</h2>
+      <p>Abre el repositorio de Smart Mix y pulsa <b>Issues → New issue</b>, o entra directo:</p>
+      <p><a class="btn" href="https://github.com/avant-garden-music/smart-mix-desktop/issues/new">Abrir el formulario de issue →</a></p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">3</div>
+    <div>
+      <h2>Cuenta qué pasó</h2>
+      <p>Un buen issue se escribe en 4 líneas:</p>
+      <ul class="check">
+        <li><b>Versión</b> que usas (abajo en la app, o el nombre del instalador: <code>v0.2.0</code>).</li>
+        <li><b>Tu sistema</b> (ej. Windows 11, Windows 10).</li>
+        <li><b>Qué hiciste</b> y qué esperabas (ej. "Seleccioné 3 pistas, clic derecho → Exportar cola").</li>
+        <li><b>Qué pasó en su lugar</b> (ej. "la app se cerró sola").</li>
+      </ul>
+      <div class="callout"><b>Si puedes, agrega una captura de pantalla</b> del momento del bug — arrastra la imagen directo al cuadro de texto y GitHub la sube. Vale más que mil palabras.</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">4</div>
+    <div>
+      <h2>Bugs de exportación: agrega el archivo</h2>
+      <p>Si el problema es importar en Rekordbox, Traktor, Engine DJ o Serato:</p>
+      <ul class="check">
+        <li>Adjunta el <b>archivo de export</b> generado (<code>rekordbox.xml</code>, <code>smart-mix.nml</code>, etc.) — puedes arrastrarlo al issue como la captura.</li>
+        <li>Dinos <b>en qué app y versión</b> lo intentaste importar.</li>
+        <li>Si la app de DJ muestra un error, cópialo textual.</li>
+      </ul>
+      <p>Con eso podemos reproducir exactamente lo que ves y arreglarlo rápido.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">5</div>
+    <div>
+      <h2>Publica y sigue el hilo</h2>
+      <p>Pulsa <b>Submit new issue</b>. Recibirás notificaciones por correo cuando alguien del equipo responda o cuando se publique la versión con el arreglo. Si te piden más detalles, responde en el mismo hilo.</p>
+    </div>
+  </div>
+
+  <div class="final">
+    <h2 style="font-size:24px">¿Solo quieres sugerir algo?</h2>
+    <p>Mismo lugar, otro título: "Sugerencia: …" y cuéntanos qué te haría la vida más fácil tras las platas. Las peticiones de la comunidad alimentan directamente el roadmap.</p>
+    <a class="btn" href="https://github.com/avant-garden-music/smart-mix-desktop/issues/new">Proponer mejora / reportar bug →</a>
+  </div>
+
+  <footer>
+    © 2026 Avant Garden Music · Smart Mix es software libre bajo Apache-2.0 · <a href="./">smart-mix-software</a>
+  </footer>
+</div>
+</body>
+</html>
