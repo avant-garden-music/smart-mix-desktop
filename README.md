@@ -30,7 +30,7 @@ nativo con paridad numérica verificada.
 
 | Analizador | Referencia Python (vs DB herramienta de referencia) | Estado Rust |
 |---|---|---|
-| Tonalidad | 90.5% ± 1.5 (CV 5-fold, 569 pistas) | port completo + clasificador lineal propio (112→24) |
+| Tonalidad | 88.7% exacta vs etiquetas de tienda (GT 737 pistas, CV honesta) | port completo + clasificador lineal propio (112→24) |
 | BPM/beatgrid | 100% < 0.3 BPM (114/114), fase 0.3 ms | port completo (mismo pipeline) |
 | Energía | MAE 0.479 (±1 = 98.2%) | port completo + ONNX global/segmento |
 | Volumen/LUFS | LUFS MAE 0.040 LU; vol MAE 0.215 dB | port completo (histograma calibrado +1.801 dB, biquads time-domain) |
