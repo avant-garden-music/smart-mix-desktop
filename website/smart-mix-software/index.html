@@ -5,98 +5,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Smart Mix — Análisis armónico para DJs · Avant Garden Music</title>
 <meta name="description" content="Tonalidad, BPM, energía, cues y export a Rekordbox, Traktor, Engine DJ y Serato. Gratis y open source.">
+<link rel="icon" type="image/svg+xml" href="assets/smart-mix-symbol.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FFFFFF; --alt:#F1F6F9; --alt2:#F6F8FA;
-  --ink:#141416; --body:#43454C; --muted:#74777E; --line:#E2E7EB;
-  --brand:#6B4FE8; --brand-soft:#DDC9FF; --cyan:#0E7C99; --warm:#E8590C;
+  --chrome:#0E0E10; --side:#131315; --raised:#1C1B1D; --hover:#2A2A2C; --faint:#201F21;
+  --text:#E5E2E1; --secondary:#CBC4D2; --subtle:#8F8B82;
+  --line:#4A4550; --hairline:#353437;
+  --lavanda:#DDC9FF; --ink:#0B0B0D; --cyan:#1FD3FA;
   --font:'Barlow Semi Condensed','Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'Cascadia Mono',monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
-::selection{background:var(--brand-soft);color:var(--ink)}
-a{color:var(--brand);text-decoration:none}
+body{background:var(--chrome);color:var(--text);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lavanda);color:var(--ink)}
+a{color:var(--lavanda);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
-nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;color:var(--ink)}
-.navlinks{display:flex;gap:24px;font-size:15px}
-.navlinks a{color:var(--body);font-weight:500}
-.navlinks a:hover{color:var(--brand);text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;font-family:var(--font);font-weight:600;font-size:15px;padding:11px 22px;border-radius:10px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(107,79,232,.28);text-decoration:none}
-.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--line)}
-.btn.ghost:hover{border-color:var(--brand);box-shadow:none}
-.btn.dark{background:var(--ink)}
-.btn.dark:hover{box-shadow:0 6px 18px rgba(0,0,0,.22)}
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:60;background:rgba(14,14,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center}
+.brand .logo{height:30px;width:auto;display:block}
+.navlinks{display:flex;gap:26px;font-size:15px}
+.navlinks a{color:var(--secondary);font-weight:500}
+.navlinks a:hover{color:var(--lavanda);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lavanda);color:var(--ink);font-family:var(--font);font-weight:700;font-size:15px;padding:11px 22px;border-radius:9px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(221,201,255,.22);text-decoration:none;filter:brightness(1.04)}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--lavanda);color:var(--lavanda);box-shadow:none;filter:none}
 
-.hero{padding:70px 0 0;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-bottom:56px}
+/* ---------- hero: CTA a la izquierda, producto a la derecha ---------- */
+.hero{padding:72px 0 0;overflow:hidden;background:radial-gradient(52% 44% at 78% 18%,rgba(221,201,255,.06),transparent 70%),var(--chrome)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;padding-bottom:56px}
 h1{font-size:clamp(38px,5.6vw,58px);font-weight:800;line-height:1.02;letter-spacing:-.015em}
-h1 .hl{color:var(--brand)}
-.hero .sub{margin:20px 0 28px;font-size:19px;color:var(--body);max-width:44ch}
-.hero .sub b{color:var(--ink)}
-.meta{margin-top:18px;font-size:14px;color:var(--muted)}
-.meta b{color:var(--ink);font-weight:600}
+h1 .hl{color:var(--lavanda)}
+.hero .sub{margin:20px 0 28px;font-size:19px;color:var(--secondary);max-width:44ch}
+.hero .sub b{color:var(--text)}
+.meta{margin-top:18px;font-size:14px;color:var(--subtle)}
+.meta b{color:var(--secondary);font-weight:600}
 .shot{position:relative}
-.shot img{width:100%;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(20,20,22,.16)}
-.shot .tab{position:absolute;top:-1px;left:22px;background:#0E0E10;color:#CBC4D2;font-size:12.5px;padding:7px 14px;border-radius:10px 10px 0 0;letter-spacing:.03em}
-.shot .tab b{color:#DDC9FF}
+.shot img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--hairline);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.shot .tab{position:absolute;top:-1px;left:22px;background:var(--raised);color:var(--secondary);font-size:12.5px;padding:7px 14px;border-radius:8px 8px 0 0;letter-spacing:.03em;border:1px solid var(--hairline);border-bottom:0}
+.shot .tab b{color:var(--lavanda)}
 #wavehero{width:100%;height:74px;display:block;margin:0 0 22px}
 .hero-visual{display:flex;flex-direction:column}
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--alt2)}
-.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 44px;padding:20px 24px;align-items:baseline}
-.strip .s{font-size:15px;color:var(--body)}
-.strip .s b{font-size:19px;color:var(--ink);font-weight:800;margin-right:6px}
 
-section{padding:78px 0}
-section.alt{background:var(--alt)}
+/* ---------- franja de métricas ---------- */
+.strip{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);background:var(--side)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:12px 44px;padding:20px 24px;align-items:baseline}
+.strip .s{font-size:15px;color:var(--subtle)}
+.strip .s b{font-family:var(--mono);font-size:19px;color:var(--text);font-weight:700;margin-right:7px}
+
+/* ---------- secciones alternadas ---------- */
+section{padding:84px 0}
+section.alt{background:var(--side)}
 .eyebrow{color:var(--cyan);font-size:13.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
 h2{font-size:clamp(27px,3.6vw,38px);font-weight:800;line-height:1.08;letter-spacing:-.01em;margin-bottom:12px}
-.lead{font-size:17.5px;color:var(--body);max-width:52ch}
+.lead{font-size:17.5px;color:var(--secondary);max-width:52ch}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:36px}
 .duo.flip .txt{order:2}
 .duo .txt .lead{margin-bottom:18px}
 ul.plain{list-style:none;margin-top:6px}
-ul.plain li{position:relative;padding-left:24px;margin-bottom:9px;color:var(--body);font-size:16px}
-ul.plain li::before{content:'';position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--brand)}
-ul.plain li b{color:var(--ink);font-weight:600}
+ul.plain li{position:relative;padding-left:24px;margin-bottom:9px;color:var(--secondary);font-size:16px}
+ul.plain li::before{content:'';position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--lavanda)}
+ul.plain li b{color:var(--text);font-weight:600}
 
-.wheelbox{position:relative;text-align:center}
-#wheel{width:100%;max-width:400px;height:auto;user-select:none}
-.wheel-hint{margin-top:10px;font-size:13.5px;color:var(--muted)}
-.seg{fill:#fff;stroke:#E2E7EB;stroke-width:2;cursor:pointer;transition:fill .16s}
-.seg text{fill:#43454C;font-family:var(--font);font-weight:600;pointer-events:none;font-size:14px}
-.seg.on{fill:#EFBFFF}
-.seg.on text{fill:#4A2E9E}
-.seg.src{fill:#6B4FE8}
-.seg.src text{fill:#fff;font-weight:800}
-.formats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;font-size:15px;font-weight:600;color:var(--body)}
-.chip b{color:var(--ink)}
-.interop-note{margin-top:16px;font-size:14.5px;color:var(--muted)}
+/* ---------- rueda Camelot (como la app) ---------- */
+.wheelbox{text-align:center}
+#wheel{width:100%;max-width:460px;height:auto;user-select:none;display:inline-block}
+.wheel-hint{margin-top:12px;font-size:13.5px;color:var(--subtle)}
+.seg{cursor:pointer;outline:none}
+.seg path{fill:#201F21;stroke:#353437;stroke-width:2;transition:fill .16s,stroke .16s}
+.seg text{font-family:var(--font);font-weight:600;pointer-events:none;font-size:33px;transition:fill .16s}
+.seg.a text{fill:#1FD3FA}
+.seg.b text{fill:#DDC9FF}
+.seg.on path{fill:rgba(221,201,255,.15);stroke:rgba(221,201,255,.65);stroke-width:2.5}
+.seg.on text{fill:#DDC9FF}
+.seg.src path{fill:rgba(221,201,255,.26);stroke:#DDC9FF;stroke-width:3}
+.seg.src text{fill:#DDC9FF;font-weight:700}
+.seg.sel path{fill:#DDC9FF;stroke:#DDC9FF;stroke-width:3}
+.seg.sel text{fill:#0B0B0D;font-weight:800;font-size:42px}
+.kchips{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap;min-height:34px}
+.kchip{display:inline-flex;align-items:center;justify-content:center;background:#201F21;border:1px solid #353437;border-radius:6px;padding:5px 12px;font-weight:600;font-size:15px;color:var(--secondary)}
+.kchip.a{color:#1FD3FA}
+.kchip.b{color:#DDC9FF}
+.kchip.first{background:#DDC9FF;border-color:#DDC9FF;color:#0B0B0D;font-weight:700}
+.wheel-center{cursor:pointer;outline:none}
+
+/* ---------- pilares ---------- */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.pillar{background:var(--raised);border:1px solid var(--hairline);border-radius:14px;padding:28px 26px}
+.pillar .pic{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:11px;background:var(--faint);border:1px solid var(--hairline);margin-bottom:16px}
+.pillar h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.pillar p{font-size:15px;color:var(--secondary)}
+.pillar .mini-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.pillar .mchip{background:var(--faint);border:1px solid var(--hairline);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;color:var(--secondary)}
+.pillar .mchip b{color:var(--text);font-weight:600}
+.interop-note{margin-top:22px;font-size:14.5px;color:var(--subtle);max-width:76ch}
 .interop-note a{font-weight:600}
 
-.bug-card{background:var(--ink);border-radius:16px;padding:30px;color:#E5E2E1;box-shadow:0 20px 44px rgba(20,20,22,.2)}
-.bug-card h3{font-size:21px;font-weight:800;color:#fff;margin-bottom:8px}
-.bug-card p{color:#CBC4D2;font-size:15.5px;margin-bottom:20px}
-.bug-card .btn{width:100%;justify-content:center;background:var(--brand-soft);color:var(--ink)}
-.bug-card .btn:hover{box-shadow:0 6px 18px rgba(221,201,255,.35)}
+/* ---------- comunidad + tarjeta de bugs ---------- */
+.bug-card{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.bug-card h3{font-size:21px;font-weight:800;color:var(--lavanda);margin-bottom:8px}
+.bug-card p{color:var(--secondary);font-size:15.5px;margin-bottom:20px}
+.bug-card .btn{width:100%;justify-content:center}
 
-footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:14px;background:var(--alt2)}
-footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-footer a{color:var(--body)}
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--hairline);padding:36px 0 46px;color:var(--subtle);font-size:14px;background:var(--side)}
+footer .flogo .logo{height:26px;width:auto;display:block;margin-bottom:14px}
+footer .frow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:baseline}
+footer a{color:var(--secondary)}
+footer a:hover{color:var(--lavanda)}
 
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr;gap:34px}
   .duo{grid-template-columns:1fr;gap:30px}
   .duo.flip .txt{order:0}
+  .pillars{grid-template-columns:1fr}
   .navlinks{display:none}
 }
 @media (prefers-reduced-motion:reduce){
@@ -109,15 +139,14 @@ footer a{color:var(--body)}
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#">
-      <svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#6B4FE8" stroke-width="2.4"/><circle cx="13" cy="13" r="4.5" fill="#6B4FE8"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4" stroke="#0E7C99" stroke-width="2.4"/></svg>
-      Smart Mix
+    <a class="brand" href="#" aria-label="Smart Mix — inicio">
+      <svg class="logo" viewBox="0 0 1600 360" role="img" aria-hidden="true" focusable="false"><path d="M511.932 264.007C554.715 264.444 595.766 280.966 626.924 310.288C660.396 341.165 680.148 384.133 681.792 429.642C683.54 475.307 666.873 519.761 635.535 553.022C602.12 589.004 560.685 605.824 512.057 607.581L511.978 760.168C468.805 759.794 427.352 743.196 395.852 713.67C362.557 681.969 343.345 638.254 342.505 592.289C340.731 496.628 416.154 417.723 512.001 415.984L511.932 264.007Z M512.261 416.279C525.697 416.907 534.703 421.243 544.708 430.02C563.674 450.465 564.034 479.742 543.105 499.36C534.095 507.805 524.111 510.753 512.018 511.919C512.153 480.168 511.835 447.946 512.261 416.279Z M512.057 607.581C487.354 606.97 467.418 587.689 465.565 563.127C464.694 550.331 468.986 537.719 477.481 528.11C486.39 518 498.7 512.688 512.018 511.919L512.057 607.581Z" fill="#DDC9FF" fill-rule="evenodd" clip-rule="evenodd" transform="translate(-71.8546 -47.0619) scale(0.443404)"/><path d="M336 -19Q237 -19 169.0 12.5Q101 44 66.0 98.5Q31 153 31 224H190Q190 196 205.5 172.0Q221 148 253.0 133.5Q285 119 336 119Q382 119 413.0 131.0Q444 143 460.0 164.5Q476 186 476 214Q476 249 446.0 269.5Q416 290 349 296L294 301Q185 310 120.0 369.0Q55 428 55 525Q55 595 88.5 646.0Q122 697 182.0 724.5Q242 752 324 752Q410 752 471.5 722.5Q533 693 566.0 639.5Q599 586 599 514H439Q439 541 426.0 563.5Q413 586 387.5 600.0Q362 614 324 614Q288 614 263.5 602.0Q239 590 227.0 569.5Q215 549 215 525Q215 494 237.0 471.0Q259 448 309 444L365 439Q445 432 506.0 404.5Q567 377 601.5 329.5Q636 282 636 214Q636 144 599.5 91.5Q563 39 496.0 10.0Q429 -19 336 -19Z" fill="#E5E2E1" transform="translate(420.0000 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V730H308L475 320H494L659 730H889V0H727V623L750 621L557 148H401L207 621L232 623V0Z" fill="#E5E2E1" transform="translate(532.5616 235.0000) scale(0.150685 -0.150685)"/><path d="M13 0 254 730H519L769 0H599L397 617L449 596H320L374 617L177 0ZM196 181 246 317H532L583 181Z" fill="#E5E2E1" transform="translate(690.9315 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V736H246V0ZM525 0 311 314H491L715 0ZM202 234V363H382Q418 363 444.5 377.5Q471 392 485.5 418.5Q500 445 500 480Q500 515 485.5 541.5Q471 568 444.5 582.5Q418 597 382 597H202V736H369Q460 736 527.0 708.5Q594 681 630.0 627.0Q666 573 666 491V475Q666 394 629.5 340.5Q593 287 526.5 260.5Q460 234 369 234Z" fill="#E5E2E1" transform="translate(820.8219 235.0000) scale(0.150685 -0.150685)"/><path d="M227 0V607H391V0ZM22 587V730H597V587Z" fill="#E5E2E1" transform="translate(942.8767 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V730H308L475 320H494L659 730H889V0H727V623L750 621L557 148H401L207 621L232 623V0Z" fill="#E5E2E1" transform="translate(1091.7534 235.0000) scale(0.150685 -0.150685)"/><path d="M84 0V730H248V0Z" fill="#E5E2E1" transform="translate(1250.1233 235.0000) scale(0.150685 -0.150685)"/><path d="M9 0 258 389 260 372 30 730H210L352 502H375L515 730H690L459 370L456 386L713 0H532L366 258H342L184 0Z" fill="#E5E2E1" transform="translate(1312.2055 235.0000) scale(0.150685 -0.150685)"/></svg>
     </a>
     <div class="navlinks">
-      <a href="#tonalidad">Tonalidad</a>
-      <a href="#analisis">Todo el análisis</a>
+      <a href="#tonalidad">Mezcla armónica</a>
+      <a href="#analisis">Análisis</a>
       <a href="#tags">Editor</a>
-      <a href="#export">Export</a>
+      <a href="#workflows">Export</a>
       <a href="#gratis">Gratis</a>
     </div>
     <a class="btn" href="https://github.com/avant-garden-music/smart-mix-desktop/releases/latest">Descargar gratis</a>
@@ -140,7 +169,7 @@ footer a{color:var(--body)}
         <canvas id="wavehero" aria-hidden="true"></canvas>
         <div class="shot">
           <span class="tab"><b>smart-mix.exe</b> — 691 pistas</span>
-          <img src="assets/hero_fresh.png" alt="Smart Mix reproduciendo una pista con waveform, cues y rueda armónica" width="1416" height="999">
+          <img src="assets/hero.png" alt="Smart Mix con su barra de título propia, el reproductor con waveform y cues, la rueda armónica y la biblioteca de 691 pistas" width="1920" height="1080" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -161,16 +190,17 @@ footer a{color:var(--body)}
       <div class="txt">
         <p class="eyebrow">Mezcla armónica</p>
         <h2>Deja de adivinar.<br>La rueda te dice qué va con qué.</h2>
-        <p class="lead">Cada tono tiene sus vecinos seguros. Smart Mix los resalta al instante — en la rueda y en tu tabla — para que el siguiente track nunca te agarre fuera de compás.</p>
+        <p class="lead">Cada tono tiene sus vecinos seguros. Smart Mix los enciende al instante — en la rueda y en tu tabla — para que el siguiente track nunca te agarre fuera de compás.</p>
         <ul class="plain">
-          <li><b>Compatible con 7B</b> — un clic y la biblioteca entera se filtra a lo que mezcla bien.</li>
-          <li>Portada de la pista cargada al centro; el tono cuando estás filtrando.</li>
+          <li>Pásale el cursor a un tono y sus <b>vecinos seguros se encienden</b> — la regla Camelot de siempre, sin adornos.</li>
+          <li>Un clic, y la biblioteca entera queda <b>filtrada a lo que de verdad mezcla</b>.</li>
           <li>Detección entrenada contra <b>737 etiquetas profesionales</b> de tiendas — no contra datos inventados.</li>
         </ul>
       </div>
       <div class="wheelbox">
-        <svg id="wheel" viewBox="0 0 430 430" role="img" aria-label="Rueda armónica Camelot interactiva"></svg>
-        <p class="wheel-hint">Tócale un tono — sus compatibles se encienden</p>
+        <svg id="wheel" viewBox="0 0 800 800" role="img" aria-label="Rueda armónica Camelot interactiva: anillo interior de menores 1A a 12A, anillo exterior de mayores 1B a 12B"></svg>
+        <div class="kchips" id="kchips" hidden></div>
+        <p class="wheel-hint" id="wheelhint">Tócale un tono — sus vecinos seguros se encienden</p>
       </div>
     </div>
   </div>
@@ -192,7 +222,7 @@ footer a{color:var(--body)}
       </div>
       <div class="shot">
         <span class="tab">Biblioteca — 691 pistas analizadas</span>
-        <img src="assets/table_fresh.png" alt="Tabla de biblioteca de Smart Mix con tonalidades y energía" width="1308" height="470">
+        <img src="assets/table.png" alt="Tabla de biblioteca de Smart Mix con tonalidades en chips, BPM, energía y valoraciones" width="1710" height="674" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -207,39 +237,54 @@ footer a{color:var(--body)}
         <p class="lead">Energía editable, valoración, títulos y artistas — en lote. Lo que cambias queda en tu biblioteca; lo que no tocas, intacto. Doble clic en la rola y ya estás editando.</p>
         <ul class="plain">
           <li>Selección múltiple con <b>shift+clic y Ctrl+A</b> — o click derecho para el menú completo.</li>
-          <li>Edición en lote con vista previa antes de aplicar.</li>
+          <li>Edición en lote con <b>vista previa antes de aplicar</b>.</li>
         </ul>
       </div>
       <div class="shot">
         <span class="tab">Editor de tags</span>
-        <img src="assets/cierre_drawer.png" alt="Editor de tags de Smart Mix con energía editable" width="1280" height="800">
+        <img src="assets/editor_drawer.png" alt="Editor de tags de Smart Mix: título, artista, tonalidad, BPM, energía y valoración editables en un panel lateral" width="1920" height="1080" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
 </section>
 
-<section id="export" class="alt">
+<section id="workflows" class="alt">
   <div class="wrap">
-    <div class="duo flip">
-      <div class="txt">
-        <p class="eyebrow">Interoperabilidad</p>
-        <h2>Tu USB sale listo<br>para cualquier cabina.</h2>
-        <p class="lead">Analiza una vez, exporta a donde toques. Los seis formatos se generan desde la misma biblioteca verificada — sin re-trabajar nada.</p>
-        <div class="formats">
-          <span class="chip"><b>Rekordbox</b> · XML</span>
-          <span class="chip"><b>Traktor</b> · NML</span>
-          <span class="chip"><b>Engine DJ</b> · EngineLibrary</span>
-          <span class="chip"><b>Serato</b> · crates</span>
-          <span class="chip"><b>CSV</b> · biblioteca</span>
-          <span class="chip"><b>M3U</b> · playlists</span>
+    <p class="eyebrow">Un flujo, seis salidas</p>
+    <h2>Importa. Analiza. Exporta a donde toques.</h2>
+    <p class="lead">Una sola biblioteca verificada alimenta todos los formatos. Tu USB sale listo para cualquier cabina, sin re-trabajar nada.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pic">
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="10.5" fill="none" stroke="#DDC9FF" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="none" stroke="#DDC9FF" stroke-width="2"/><circle cx="13" cy="13" r="1.1" fill="#DDC9FF"/></svg>
         </div>
-        <p class="interop-note">Cada formato pasa una corrida E2E con biblioteca real (691/691 pistas, conteos verificados). El import en vivo se sigue validando — <a href="raise-a-bug-report/">si en tu equipo no entra bien, repórtalo</a> y lo cazamos.</p>
+        <h3>Para DJs</h3>
+        <p>Gratis y open source (Apache-2.0). Sin cuentas, sin telemetría, sin letra chica: tu música vive en tu disco, y el programa se decide con la gente que lo usa en sets reales.</p>
       </div>
-      <div class="shot">
-        <span class="tab">Export con vista previa</span>
-        <img src="assets/cierre_tags_v2.png" alt="Vista de exportación y editor de tags de Smart Mix" width="1280" height="800">
+      <div class="pillar">
+        <div class="pic">
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="11" fill="none" stroke="#1FD3FA" stroke-width="1.6" stroke-dasharray="3.5 2.4"/><circle cx="13" cy="13" r="6.8" fill="none" stroke="#DDC9FF" stroke-width="1.6" stroke-dasharray="2.6 1.8"/><circle cx="13" cy="13" r="1.4" fill="#DDC9FF"/></svg>
+        </div>
+        <h3>Mezcla armónica</h3>
+        <p>La rueda Camelot de siempre, pero conectada a tu biblioteca real: tono, vecinos seguros y filtro en un solo gesto. La detección que la alimenta está medida contra etiquetas de tienda.</p>
+      </div>
+      <div class="pillar">
+        <div class="pic">
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M4 9h14v12H4z" fill="none" stroke="#DDC9FF" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9V5h13v12h-4" fill="none" stroke="#DDC9FF" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 15.5h7M7.5 12h7" stroke="#1FD3FA" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Workflows</h3>
+        <p>Analiza una vez, exporta a donde toques. Los seis formatos se generan desde la misma biblioteca verificada:</p>
+        <div class="mini-chips">
+          <span class="mchip"><b>Rekordbox</b> · XML</span>
+          <span class="mchip"><b>Traktor</b> · NML</span>
+          <span class="mchip"><b>Engine DJ</b> · EngineLibrary</span>
+          <span class="mchip"><b>Serato</b> · crates</span>
+          <span class="mchip"><b>CSV</b> · biblioteca</span>
+          <span class="mchip"><b>M3U</b> · playlists</span>
+        </div>
       </div>
     </div>
+    <p class="interop-note">Cada formato pasa una corrida E2E con biblioteca real (691/691 pistas, conteos verificados). El import en vivo se sigue validando — <a href="raise-a-bug-report/">si en tu equipo no entra bien, repórtalo</a> y lo cazamos.</p>
   </div>
 </section>
 
@@ -251,7 +296,7 @@ footer a{color:var(--body)}
         <h2>Gratis. Punto.</h2>
         <p class="lead">Sin versión "pro" escondida, sin telemetría, sin cuenta obligatoria. Smart Mix es Apache-2.0 y se decide con la gente que lo usa en sets reales. Pruébalo en tu próxima tocada y cuéntanos qué le falta.</p>
         <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px">
-          <a class="btn dark" href="https://github.com/avant-garden-music/smart-mix-desktop/issues">Sugerir una mejora</a>
+          <a class="btn ghost" href="https://github.com/avant-garden-music/smart-mix-desktop/issues">Sugerir una mejora</a>
           <a class="btn ghost" href="https://github.com/avant-garden-music/smart-mix-desktop">Dale una estrella ★</a>
         </div>
       </div>
@@ -266,13 +311,20 @@ footer a{color:var(--body)}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Avant Garden Music · Smart Mix es software libre bajo Apache-2.0</span>
-    <span><a href="https://github.com/avant-garden-music/smart-mix-desktop">GitHub</a> · <a href="raise-a-bug-report/">Reportar bug</a> · <a href="https://github.com/avant-garden-music/smart-mix-desktop/releases">Descargas</a></span>
+    <div class="flogo">
+      <a href="#" aria-label="Smart Mix — inicio">
+        <svg class="logo" viewBox="0 0 1600 360" role="img" aria-hidden="true" focusable="false"><path d="M511.932 264.007C554.715 264.444 595.766 280.966 626.924 310.288C660.396 341.165 680.148 384.133 681.792 429.642C683.54 475.307 666.873 519.761 635.535 553.022C602.12 589.004 560.685 605.824 512.057 607.581L511.978 760.168C468.805 759.794 427.352 743.196 395.852 713.67C362.557 681.969 343.345 638.254 342.505 592.289C340.731 496.628 416.154 417.723 512.001 415.984L511.932 264.007Z M512.261 416.279C525.697 416.907 534.703 421.243 544.708 430.02C563.674 450.465 564.034 479.742 543.105 499.36C534.095 507.805 524.111 510.753 512.018 511.919C512.153 480.168 511.835 447.946 512.261 416.279Z M512.057 607.581C487.354 606.97 467.418 587.689 465.565 563.127C464.694 550.331 468.986 537.719 477.481 528.11C486.39 518 498.7 512.688 512.018 511.919L512.057 607.581Z" fill="#DDC9FF" fill-rule="evenodd" clip-rule="evenodd" transform="translate(-71.8546 -47.0619) scale(0.443404)"/><path d="M336 -19Q237 -19 169.0 12.5Q101 44 66.0 98.5Q31 153 31 224H190Q190 196 205.5 172.0Q221 148 253.0 133.5Q285 119 336 119Q382 119 413.0 131.0Q444 143 460.0 164.5Q476 186 476 214Q476 249 446.0 269.5Q416 290 349 296L294 301Q185 310 120.0 369.0Q55 428 55 525Q55 595 88.5 646.0Q122 697 182.0 724.5Q242 752 324 752Q410 752 471.5 722.5Q533 693 566.0 639.5Q599 586 599 514H439Q439 541 426.0 563.5Q413 586 387.5 600.0Q362 614 324 614Q288 614 263.5 602.0Q239 590 227.0 569.5Q215 549 215 525Q215 494 237.0 471.0Q259 448 309 444L365 439Q445 432 506.0 404.5Q567 377 601.5 329.5Q636 282 636 214Q636 144 599.5 91.5Q563 39 496.0 10.0Q429 -19 336 -19Z" fill="#E5E2E1" transform="translate(420.0000 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V730H308L475 320H494L659 730H889V0H727V623L750 621L557 148H401L207 621L232 623V0Z" fill="#E5E2E1" transform="translate(532.5616 235.0000) scale(0.150685 -0.150685)"/><path d="M13 0 254 730H519L769 0H599L397 617L449 596H320L374 617L177 0ZM196 181 246 317H532L583 181Z" fill="#E5E2E1" transform="translate(690.9315 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V736H246V0ZM525 0 311 314H491L715 0ZM202 234V363H382Q418 363 444.5 377.5Q471 392 485.5 418.5Q500 445 500 480Q500 515 485.5 541.5Q471 568 444.5 582.5Q418 597 382 597H202V736H369Q460 736 527.0 708.5Q594 681 630.0 627.0Q666 573 666 491V475Q666 394 629.5 340.5Q593 287 526.5 260.5Q460 234 369 234Z" fill="#E5E2E1" transform="translate(820.8219 235.0000) scale(0.150685 -0.150685)"/><path d="M227 0V607H391V0ZM22 587V730H597V587Z" fill="#E5E2E1" transform="translate(942.8767 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V730H308L475 320H494L659 730H889V0H727V623L750 621L557 148H401L207 621L232 623V0Z" fill="#E5E2E1" transform="translate(1091.7534 235.0000) scale(0.150685 -0.150685)"/><path d="M84 0V730H248V0Z" fill="#E5E2E1" transform="translate(1250.1233 235.0000) scale(0.150685 -0.150685)"/><path d="M9 0 258 389 260 372 30 730H210L352 502H375L515 730H690L459 370L456 386L713 0H532L366 258H342L184 0Z" fill="#E5E2E1" transform="translate(1312.2055 235.0000) scale(0.150685 -0.150685)"/></svg>
+      </a>
+    </div>
+    <div class="frow">
+      <span>© 2026 Avant Garden Music · Smart Mix es software libre bajo Apache-2.0</span>
+      <span><a href="https://github.com/avant-garden-music/smart-mix-desktop">GitHub</a> · <a href="raise-a-bug-report/">Reportar bug</a> · <a href="https://github.com/avant-garden-music/smart-mix-desktop/releases">Descargas</a></span>
+    </div>
   </div>
 </footer>
 
 <script>
-/* waveform animada del hero (canvas, paleta de la app: graves cyan / agudos naranja) */
+/* waveform animada del hero (canvas, paleta de la app: cyan #1FD3FA / naranja #FB732F sobre chrome) */
 (function(){
   const cv=document.getElementById('wavehero'); if(!cv) return;
   const ctx=cv.getContext('2d');
@@ -288,9 +340,9 @@ footer a{color:var(--body)}
       const low=Math.sin(x*14+t*.9)*.34+Math.sin(x*31+t*.55)*.18;
       const high=Math.sin(x*47-t*1.5)*.22+Math.sin(x*83+t*1.1)*.12;
       const hL=Math.abs(low)*H*.9, hH=Math.abs(high)*H*.9;
-      ctx.fillStyle='rgba(14,124,153,.35)';
+      ctx.fillStyle='rgba(31,211,250,.38)';
       ctx.fillRect(i*bw+bw*.18, (H-hL)/2, bw*.3, hL);
-      ctx.fillStyle='rgba(232,89,12,.5)';
+      ctx.fillStyle='rgba(251,115,47,.55)';
       ctx.fillRect(i*bw+bw*.55, (H-hH)/2, bw*.24, hH);
     }
     t+=.016;
@@ -298,48 +350,110 @@ footer a{color:var(--body)}
   }
   draw();
 })();
-/* rueda Camelot interactiva */
+/* rueda Camelot — igualita a la de la app: anillo interior A (1A-12A), anillo
+   exterior B (1B-12B), 12 arriba, horario, gajos de ±14.1°; compatibilidad
+   Camelot real: misma letra ±1 + mismo número en la otra letra. */
 (function(){
   const svg=document.getElementById('wheel'); if(!svg) return;
   const NS='http://www.w3.org/2000/svg';
-  const CX=215,CY=215,r1=118,r2=172,r3=208;
+  const CX=400,CY=400,R=390;
+  const rA=[R*0.52,R*0.755], rB=[R*0.77,R];
   const segs=[];
-  const polar=(r,aDeg)=>{const a=(aDeg-90)*Math.PI/180;return[CX+r*Math.cos(a),CY+r*Math.sin(a)];};
-  const arc=(rO,rI,a0,a1)=>{const[x0,y0]=polar(rO,a0),[x1,y1]=polar(rO,a1),[x2,y2]=polar(rI,a1),[x3,y3]=polar(rI,a0);return`M${x0},${y0} A${rO},${rO} 0 0 1 ${x1},${y1} L${x2},${y2} A${rI},${rI} 0 0 0 ${x3},${y3} Z`;};
-  const compat=(n,l)=>{const s=new Set([n+l,((n%12)+1)+l,((n+10)%12+1)+l]);s.add(n+(l==='A'?'B':'A'));return s;};
-  for(let n=1;n<=12;n++)for(const l of['A','B']){
-    const ring=l==='A'?[r1,r2]:[r2,r3];
-    const idx=l==='A'?n-1:12+n-1;
-    const a0=idx*(360/24),a1=(idx+1)*(360/24);
-    const g=document.createElementNS(NS,'g');
-    const p=document.createElementNS(NS,'path');
-    p.setAttribute('d',arc(ring[1],ring[0],a0,a1));
-    p.setAttribute('class','seg');
-    const mid=(a0+a1)/2,rm=(ring[0]+ring[1])/2;
-    const[tx,ty]=polar(rm,mid);
-    const t=document.createElementNS(NS,'text');
-    t.setAttribute('x',tx);t.setAttribute('y',ty+5);t.setAttribute('text-anchor','middle');
-    t.textContent=n+l;
-    g.appendChild(p);g.appendChild(t);svg.appendChild(g);
-    segs.push({g,n,l});
-    g.addEventListener('mouseenter',()=>{
-      const comp=compat(n,l);
-      segs.forEach(s=>{s.g.classList.remove('on','src');
-        if(s.n===n&&s.l===l)s.g.classList.add('src');
-        else if(comp.has(s.n+s.l))s.g.classList.add('on');});
-    });
+  const chipsBox=document.getElementById('kchips');
+  const hint=document.getElementById('wheelhint');
+  const pt=(r,a)=>[CX+r*Math.cos(a*Math.PI/180),CY+r*Math.sin(a*Math.PI/180)];
+  const sector=(rIn,rOut,a0,a1)=>{
+    const [x0,y0]=pt(rOut,a0),[x1,y1]=pt(rOut,a1),[x2,y2]=pt(rIn,a1),[x3,y3]=pt(rIn,a0);
+    return `M${x0},${y0}A${rOut},${rOut} 0 0 1 ${x1},${y1}L${x2},${y2}A${rIn},${rIn} 0 0 0 ${x3},${y3}Z`;
+  };
+  const compat=(n,b)=>{ // regla Camelot estricta (incluye la propia)
+    const prev=n===1?12:n-1, next=n===12?1:n+1;
+    return [[n,b],[prev,b],[next,b],[n,!b]];
+  };
+  const keyOf=(c)=>c[0]+(c[1]?'B':'A');
+  const same=(a,b)=>!!a&&!!b&&a[0]===b[0]&&a[1]===b[1];
+
+  /* centro (como la app): hueco #201F21 + vinilo + 'MEZCLA SEGURO' */
+  const mk=(tag,attrs,parent)=>{const el=document.createElementNS(NS,tag);for(const k in attrs)el.setAttribute(k,attrs[k]);(parent||svg).appendChild(el);return el;};
+  const defs=mk('defs',{});
+  const grad=document.createElementNS(NS,'radialGradient');
+  grad.setAttribute('id','vfade');
+  for(const [off,col] of [['0%','rgba(32,31,33,0)'],['70%','rgba(32,31,33,0)'],['100%','#201F21']]){
+    const st=document.createElementNS(NS,'stop');
+    st.setAttribute('offset',off);st.setAttribute('stop-color',col);
+    grad.appendChild(st);
   }
-  svg.addEventListener('mouseleave',()=>segs.forEach(s=>s.g.classList.remove('on','src')));
-  const c=document.createElementNS(NS,'circle');
-  c.setAttribute('cx',CX);c.setAttribute('cy',CY);c.setAttribute('r',r1-8);
-  c.setAttribute('fill','#F1F6F9');c.setAttribute('stroke','#E2E7EB');
-  svg.appendChild(c);
-  const mk=(y,txt,fill,size,w)=>{const t=document.createElementNS(NS,'text');
-    t.setAttribute('x',CX);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');
-    t.setAttribute('fill',fill);t.setAttribute('font-size',size);if(w)t.setAttribute('font-weight',w);
-    t.textContent=txt;svg.appendChild(t);};
-  mk(CY+2,'MEZCLA SEGURO','#74777E',12,600);
-  mk(CY+22,'Camelot','#6B4FE8',16,800);
+  defs.appendChild(grad);
+  mk('circle',{cx:CX,cy:CY,r:R*0.505,fill:'#201F21',stroke:'#353437','stroke-width':2});
+  const discR=R*0.375;
+  mk('circle',{cx:CX,cy:CY,r:discR,fill:'#1C1B1D'});
+  mk('circle',{cx:CX,cy:CY,r:discR*0.80,fill:'none',stroke:'rgba(143,139,130,.45)','stroke-width':2.5});
+  mk('circle',{cx:CX,cy:CY,r:discR*0.62,fill:'none',stroke:'#2A2A2C','stroke-width':2});
+  mk('circle',{cx:CX,cy:CY,r:discR*0.20,fill:'#131315',stroke:'#2A2A2C','stroke-width':2});
+  mk('circle',{cx:CX,cy:CY,r:discR*0.045,fill:'#0B0B0D'});
+  mk('circle',{cx:CX,cy:CY,r:discR,fill:'url(#vfade)'});
+  const centerTxt=mk('text',{x:CX,y:CY+R*0.465,'text-anchor':'middle',fill:'#8F8B82','font-size':22,'font-weight':600,'letter-spacing':3});
+  centerTxt.textContent='MEZCLA SEGURO';
+
+  /* gajos */
+  for(let n=1;n<=12;n++){
+    for(const b of [false,true]){
+      const ring=b?rB:rA;
+      const mid=n*30-90; // 12 arriba, sentido horario
+      const g=mk('g',{class:'seg '+(b?'b':'a')});
+      g.setAttribute('tabindex','0');
+      g.setAttribute('role','button');
+      g.setAttribute('aria-label',keyOf([n,b])+(b?' (mayor)':' (menor)'));
+      mk('path',{d:sector(ring[0],ring[1],mid-14.1,mid+14.1)},g);
+      const [tx,ty]=pt((ring[0]+ring[1])/2,mid);
+      const t=mk('text',{x:tx,y:ty,'text-anchor':'middle','dominant-baseline':'central'},g);
+      t.textContent=keyOf([n,b]);
+      segs.push({g,cell:[n,b]});
+      g.addEventListener('mouseenter',()=>{preview=[n,b];render();});
+      g.addEventListener('focus',()=>{preview=[n,b];render();});
+      g.addEventListener('mouseleave',()=>{preview=null;render();});
+      g.addEventListener('blur',()=>{preview=null;render();});
+      g.addEventListener('click',()=>{
+        selected=same(selected,[n,b])?null:[n,b];
+        render();
+      });
+      g.addEventListener('keydown',(e)=>{
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();selected=same(selected,[n,b])?null:[n,b];render();}
+      });
+    }
+  }
+  /* clic en el centro = estado neutral (como la app) */
+  const centerHit=mk('circle',{cx:CX,cy:CY,r:R*0.505,fill:'transparent',class:'wheel-center',tabindex:0,role:'button','aria-label':'Limpiar selección'});
+  centerHit.addEventListener('click',()=>{selected=null;render();});
+  centerHit.addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selected=null;render();}});
+  svg.addEventListener('mouseleave',()=>{preview=null;render();});
+
+  let preview=null, selected=null;
+  function render(){
+    const active=preview||selected;
+    segs.forEach(s=>{
+      s.g.classList.remove('on','src','sel');
+      if(!active) return;
+      if(selected&&same(s.cell,selected)) s.g.classList.add('sel');
+      else if(same(s.cell,active)) s.g.classList.add(preview&&!same(s.cell,selected)?'src':(selected?'sel':'src'));
+      else if(compat(active[0],active[1]).some(c=>same(c,s.cell))) s.g.classList.add('on');
+    });
+    if(active){
+      const keys=compat(active[0],active[1]);
+      chipsBox.hidden=false; hint.hidden=true;
+      chipsBox.innerHTML='';
+      keys.forEach((c,i)=>{
+        const sp=document.createElement('span');
+        sp.className='kchip '+(c[1]?'b':'a')+(i===0?' first':'');
+        sp.textContent=keyOf(c);
+        chipsBox.appendChild(sp);
+      });
+    }else{
+      chipsBox.hidden=true; hint.hidden=false;
+      chipsBox.innerHTML='';
+    }
+  }
+  render();
 })();
 </script>
 </body>
