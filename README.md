@@ -10,7 +10,7 @@ nativo con paridad numérica verificada.
 
 | Plataforma | Instalador | Estado |
 |---|---|---|
-| **Windows 10/11 x64** | [SmartMix-0.2.0-win64.msi](https://github.com/avant-garden-music/smart-mix-desktop/releases/download/v0.2.0/SmartMix-0.2.0-win64.msi) — instalación por usuario, sin admin | ✅ probado en máquina real |
+| **Windows 10/11 x64** | [SmartMix-0.2.1-win64.msi](https://github.com/avant-garden-music/smart-mix-desktop/releases/download/v0.2.1/SmartMix-0.2.1-win64.msi) — instalación por usuario, sin admin | ✅ probado en máquina real |
 | **macOS** (Intel/Apple Silicon) | Sin instalador todavía — [compilar desde fuente](#desarrollo) (~5 min) | ⏳ CI compila y testea cada push |
 | **Linux x64** | Sin instalador todavía — [compilar desde fuente](#desarrollo) (~5 min) | ⏳ CI compila y testea cada push |
 
