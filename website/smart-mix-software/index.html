@@ -41,7 +41,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 
 /* ---------- hero: CTA a la izquierda, producto a la derecha ---------- */
 .hero{padding:72px 0 0;overflow:hidden;background:radial-gradient(52% 44% at 78% 18%,rgba(221,201,255,.06),transparent 70%),var(--chrome)}
-.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;padding-bottom:56px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:40px;padding-bottom:8px}
 h1{font-size:clamp(38px,5.6vw,58px);font-weight:800;line-height:1.02;letter-spacing:-.015em}
 h1 .hl{color:var(--lavanda)}
 .hero .sub{margin:20px 0 28px;font-size:19px;color:var(--secondary);max-width:44ch}
@@ -67,7 +67,7 @@ section.alt{background:var(--side)}
 .eyebrow{color:var(--cyan);font-size:13.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
 h2{font-size:clamp(27px,3.6vw,38px);font-weight:800;line-height:1.08;letter-spacing:-.01em;margin-bottom:12px}
 .lead{font-size:17.5px;color:var(--secondary);max-width:52ch}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:36px}
+.duo{display:grid;grid-template-columns:.72fr 1.28fr;gap:48px;align-items:center;margin-top:36px}
 .duo.flip .txt{order:2}
 .duo .txt .lead{margin-bottom:18px}
 ul.plain{list-style:none;margin-top:6px}
@@ -168,7 +168,6 @@ footer a:hover{color:var(--lavanda)}
       <div class="hero-visual">
         <canvas id="wavehero" aria-hidden="true"></canvas>
         <div class="shot">
-          <span class="tab"><b>smart-mix.exe</b> — 691 pistas</span>
           <img src="assets/hero.png" alt="Smart Mix con su barra de título propia, el reproductor con waveform y cues, la rueda armónica y la biblioteca de 691 pistas" width="1920" height="1080" loading="lazy" decoding="async">
         </div>
       </div>
@@ -221,7 +220,6 @@ footer a:hover{color:var(--lavanda)}
         </ul>
       </div>
       <div class="shot">
-        <span class="tab">Biblioteca — 691 pistas analizadas</span>
         <img src="assets/table.png" alt="Tabla de biblioteca de Smart Mix con tonalidades en chips, BPM, energía y valoraciones" width="1710" height="674" loading="lazy" decoding="async">
       </div>
     </div>
@@ -241,7 +239,6 @@ footer a:hover{color:var(--lavanda)}
         </ul>
       </div>
       <div class="shot">
-        <span class="tab">Editor de tags</span>
         <img src="assets/editor_drawer.png" alt="Editor de tags de Smart Mix: título, artista, tonalidad, BPM, energía y valoración editables en un panel lateral" width="1920" height="1080" loading="lazy" decoding="async">
       </div>
     </div>
