@@ -659,35 +659,9 @@ impl StudioUi {
             }
 
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                let previous = self.compatibility;
-                ComboBox::from_id_source("studio_compatible_key")
-                    .width(64.0)
-                    .selected_text(
-                        self.compatibility
-                            .map(|key| key.to_string())
-                            .unwrap_or_else(|| "—".into()),
-                    )
-                    .show_ui(ui, |ui| {
-                        ui.selectable_value(
-                            &mut self.compatibility,
-                            None,
-                            texts::t(lang, "studio.all_keys"),
-                        );
-                        for number in 1..=12u8 {
-                            for mode in [KeyMode::Minor, KeyMode::Major] {
-                                let key = Key { number, mode };
-                                ui.selectable_value(
-                                    &mut self.compatibility,
-                                    Some(key),
-                                    key.to_string(),
-                                );
-                            }
-                        }
-                    });
-                ui.label(studio::small(
-                    texts::t(lang, "toolbar.compat"),
-                    studio::SECONDARY,
-                ));
+                // El dropdown "Compatible con" se RETIRÓ (fix app 3/4):
+                // redundante con la rueda Camelot del sidebar — el filtro de
+                // tonalidad se fija en la rueda (y su centro vuelve a neutral).
                 // búsqueda real de la app (no estaba en el kit; conservada)
                 if ui.available_width() > 420.0 {
                     let before = self.search.clone();
@@ -701,12 +675,6 @@ impl StudioUi {
                 }
                 if ui.available_width() > 150.0 {
                     ui.label(studio::small(&model.workspace_name, studio::SUBTLE));
-                }
-                if self.compatibility != previous {
-                    self.checked.clear();
-                    self.selected = None;
-                    self.editor = None;
-                    actions.push(Action::SetCompatibility(self.compatibility));
                 }
             });
         });

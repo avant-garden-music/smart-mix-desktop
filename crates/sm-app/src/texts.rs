@@ -33,7 +33,6 @@ fn en(key: &str, fallback: String) -> String {
         "menu.detail" => "Track Detail…".into(),
         "toolbar.search" => "Search title, artist, album…".into(),
         "win.close" => "Close".into(),
-        "toolbar.compat" => "Compatible with".into(),
         "side.collections" => "COLLECTIONS".into(),
         "side.playlists" => "PLAYLISTS".into(),
         "col.all" => "All tracks".into(),
@@ -89,7 +88,6 @@ fn en(key: &str, fallback: String) -> String {
         "studio.import" => "Import".into(),
         "studio.analyze" => "Analyze".into(),
         "studio.tools" => "Library tools".into(),
-        "studio.all_keys" => "All".into(),
         "studio.library" => "LIBRARY".into(),
         "studio.no_playlists" => "No playlists".into(),
         "studio.devices" => "DEVICES".into(),
@@ -220,7 +218,6 @@ fn es(key: &str) -> String {
         "menu.settings" => "Ajustes".into(),
         "toolbar.search" => "Buscar título, artista, álbum…".into(),
         "win.close" => "Cerrar".into(),
-        "toolbar.compat" => "Compatible con".into(),
         "side.collections" => "COLECCIONES".into(),
         "side.playlists" => "PLAYLISTS".into(),
         "col.all" => "Todas las pistas".into(),
@@ -276,7 +273,6 @@ fn es(key: &str) -> String {
         "studio.import" => "Importar".into(),
         "studio.analyze" => "Analizar".into(),
         "studio.tools" => "Herramientas de biblioteca".into(),
-        "studio.all_keys" => "Todas".into(),
         "studio.library" => "BIBLIOTECA".into(),
         "studio.no_playlists" => "Sin playlists".into(),
         "studio.devices" => "DISPOSITIVOS".into(),
@@ -437,6 +433,18 @@ mod tests {
         assert_eq!(super::t("es", "win.close"), "Cerrar");
         assert_eq!(super::t("en", "win.close"), "Close");
         assert_eq!(super::t("fr", "win.close"), "Close");
+    }
+
+    /// fix(app) 3/4: el dropdown "Compatible con" del appbar se RETIRA
+    /// (redundante con la rueda Camelot del sidebar). Sus claves i18n deben
+    /// desaparecer para no dejar texto huérfano: la cascada es→en→clave
+    /// devuelve la CLAVE cruda cuando ya no existe.
+    #[test]
+    fn compat_dropdown_keys_are_gone() {
+        assert_eq!(super::t("es", "toolbar.compat"), "toolbar.compat");
+        assert_eq!(super::t("en", "toolbar.compat"), "toolbar.compat");
+        assert_eq!(super::t("es", "studio.all_keys"), "studio.all_keys");
+        assert_eq!(super::t("en", "studio.all_keys"), "studio.all_keys");
     }
 
     /// Menú contextual de fila: todas las claves nuevas del menú deben
