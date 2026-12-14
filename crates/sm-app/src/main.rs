@@ -1,6 +1,7 @@
 //! Smart Mix — punto de entrada.
 
 mod app;
+mod icon;
 mod playlists;
 mod rating;
 mod studio;
@@ -23,11 +24,17 @@ fn main() -> eframe::Result<()> {
         .with_target(false)
         .init();
 
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_inner_size([1400.0, 960.0]) // alto del diseño Studio (la rueda del sidebar cabe entera)
+        .with_min_inner_size([980.0, 640.0])
+        .with_title("Smart Mix — Avant Garden Music");
+    // Icono de marca en la ventana/taskbar: sin esto eframe instala el icono
+    // DEFAULT DE EGUI (AppTitleIconSetter lo pisa cada arranque).
+    if let Some(icon) = icon::window_icon() {
+        viewport = viewport.with_icon(std::sync::Arc::new(icon));
+    }
     let opts = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
-            .with_inner_size([1400.0, 960.0]) // alto del diseño Studio (la rueda del sidebar cabe entera)
-            .with_min_inner_size([980.0, 640.0])
-            .with_title("Smart Mix — Avant Garden Music"),
+        viewport,
         // glow: wgpu 0.19 entra en pánico al redimensionar (Surface::configure con
         // tamaños corruptos bajo DPI fraccional); glow es igualmente acelerado y
         // estable en resize. Revisar al subir a egui 0.28+.

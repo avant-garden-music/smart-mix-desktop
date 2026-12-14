@@ -33,3 +33,7 @@ rayon = { workspace = true }
 [dev-dependencies]
 # solo tests del worker (fixture con APIC para el backfill de portadas)
 lofty = { workspace = true }
+
+[build-dependencies]
+# icono del .exe (recurso RT_GROUP_ICON); no-op en targets no-windows
+winresource = "0.1"
