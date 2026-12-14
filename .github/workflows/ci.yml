@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
 
 jobs:
@@ -47,3 +48,45 @@ jobs:
           name: smart-mix-windows-${{ github.sha }}
           path: target/release/smart-mix.exe
           retention-days: 7
+
+  # Release: con cada tag v*, compila y adjunta binarios de Linux/macOS
+  # al release de GitHub (el MSI de Windows se sigue generando con
+  # scripts/build-msi.sh y adjuntándose al momento de publicar).
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            toolchain: stable
+            asset: smart-mix-linux-x64.tar.gz
+          - os: macos-latest
+            toolchain: 1.88.0
+            asset: smart-mix-macos.tar.gz
+    runs-on: ${{ matrix.os }}
+    env:
+      RUSTUP_TOOLCHAIN: ${{ matrix.toolchain }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: ${{ matrix.toolchain }}
+      - name: Deps Linux (audio + GTK para rfd)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libasound2-dev pkg-config libglib2.0-dev libgtk-3-dev libwebkit2gtk-4.1-dev || sudo apt-get install -y libasound2-dev pkg-config libglib2.0-dev libgtk-3-dev libwebkit2gtk-4.0-dev
+      - name: Build release
+        run: cargo build --release -p sm-app
+      - name: Empaquetar
+        shell: bash
+        run: |
+          cd target/release
+          tar -czf "../../${{ matrix.asset }}" smart-mix
+          cd ../..
+      - name: Adjuntar al release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.asset }}

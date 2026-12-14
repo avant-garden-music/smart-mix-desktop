@@ -6,6 +6,17 @@ Rust (Windows primero, macOS/Linux preparados) del universo
 [harmonic-engine](https://github.com/ImSeenOne/harmonic-engine) portado a Rust
 nativo con paridad numérica verificada.
 
+## ⬇️ Descargas
+
+| Plataforma | Instalador | Estado |
+|---|---|---|
+| **Windows 10/11 x64** | [SmartMix-0.2.0-win64.msi](https://github.com/avant-garden-music/smart-mix-desktop/releases/download/v0.2.0/SmartMix-0.2.0-win64.msi) — instalación por usuario, sin admin | ✅ probado en máquina real |
+| **macOS** (Intel/Apple Silicon) | Sin instalador todavía — [compilar desde fuente](#desarrollo) (~5 min) | ⏳ CI compila y testea cada push |
+| **Linux x64** | Sin instalador todavía — [compilar desde fuente](#desarrollo) (~5 min) | ⏳ CI compila y testea cada push |
+
+El link de Windows descarga directo el MSI (no pasa por la página del release).
+Todas las versiones: [releases](https://github.com/avant-garden-music/smart-mix-desktop/releases).
+
 > Proyecto independiente. No afiliado a herramienta comercial de referencia, AlphaTheta, inMusic ni
 > Serato. Las marcas se mencionan solo con fines descriptivos de
 > interoperabilidad.
@@ -41,11 +52,39 @@ hilo; 693/693 pistas reales analizadas sin errores en el corpus de prueba).
 
 ## Desarrollo
 
+**Requisitos**: Rust stable (1.85+; CI usa 1.85 en macOS por objc2), `cargo`.
+Opcional para el MSI en Windows: `cargo install cargo-wix` + WiX v3 portable
+en `%LOCALAPPDATA%\wix314`.
+
 ```bash
-cargo build --release -p sm-app   # target/release/smart-mix.exe
-cargo test --workspace            # suite completa
-cargo run -p sm-core --release --example analyze_file -- "pista.mp3"
+git clone https://github.com/avant-garden-music/smart-mix-desktop
+cd smart-mix-desktop
+cargo build --release -p sm-app   # target/release/smart-mix(.exe)
+cargo test --workspace            # 369 tests
+cargo run -p sm-core --release --example analyze_file -- "pista.mp3"   # motor standalone
+bash scripts/build-msi.sh          # Windows: genera target/wix/SmartMix-<ver>-win64.msi
 ```
+
+**Corrida E2E con biblioteca real** (exporta los 6 formatos desde tu BD y valida
+conteos — el mismo gate que usamos antes de cada release):
+
+```bash
+cargo run -p sm-app --release --example export_all -- "C:/salida"
+```
+
+**Hooks de QA** (variables de entorno, útiles para capturas/CI):
+
+| Variable | Efecto |
+|---|---|
+| `SM_PLAY=1` | auto-carga una pista al abrir (capturas sin clics) |
+| `SM_ANALYZE=N` | lanza el análisis de N pistas al abrir |
+| `SM_TAG_DRAWER=1` | abre el editor de tags al inicio |
+| `SM_COMPAT=7B` / `SM_SELECT=<id>` | estado de rueda/selección fijado para captura |
+| `SM_USB_SCAN=1` | log verbose del escaneo de unidades |
+
+**Datos del usuario** (no viajan en el repo):
+`%LOCALAPPDATA%\smart-mix\library.db` (SQLite; FTS5 habilitado). El cerrojo de
+higiene del CI rompe el build si entran referencias a vendors de referencia.
 
 Estructura (workspace, 8 crates):
 
