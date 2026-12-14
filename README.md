@@ -11,8 +11,8 @@ nativo con paridad numérica verificada.
 | Plataforma | Instalador | Estado |
 |---|---|---|
 | **Windows 10/11 x64** | [SmartMix-0.2.1-win64.msi](https://github.com/avant-garden-music/smart-mix-desktop/releases/download/v0.2.1/SmartMix-0.2.1-win64.msi) — instalación por usuario, sin admin | ✅ probado en máquina real |
-| **macOS** (Intel/Apple Silicon) | Sin instalador todavía — [compilar desde fuente](#desarrollo) (~5 min) | ⏳ CI compila y testea cada push |
-| **Linux x64** | Sin instalador todavía — [compilar desde fuente](#desarrollo) (~5 min) | ⏳ CI compila y testea cada push |
+| **macOS** (Intel/Apple Silicon) | [smart-mix-macos.tar.gz](https://github.com/avant-garden-music/smart-mix-desktop/releases/download/v0.2.1/smart-mix-macos.tar.gz) — binario sin firmar: primer arranque con clic derecho → Abrir | ✅ compilado por CI (cada tag) |
+| **Linux x64** | [smart-mix-linux-x64.tar.gz](https://github.com/avant-garden-music/smart-mix-desktop/releases/download/v0.2.1/smart-mix-linux-x64.tar.gz) — `tar -xzf && ./smart-mix` | ✅ compilado por CI (cada tag) |
 
 El link de Windows descarga directo el MSI (no pasa por la página del release).
 Todas las versiones: [releases](https://github.com/avant-garden-music/smart-mix-desktop/releases).
