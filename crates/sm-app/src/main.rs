@@ -27,7 +27,11 @@ fn main() -> eframe::Result<()> {
     let mut viewport = egui::ViewportBuilder::default()
         .with_inner_size([1400.0, 960.0]) // alto del diseño Studio (la rueda del sidebar cabe entera)
         .with_min_inner_size([980.0, 640.0])
-        .with_title("Smart Mix — Avant Garden Music");
+        .with_title("Smart Mix — Avant Garden Music")
+        // title bar propia: sin borde nativo de Windows; min/max/close los
+        // dibuja egui en el header (studio_view) y el resize por borde va
+        // con ViewportCommand::BeginResize (egui 0.27 no lo trae undecorated).
+        .with_decorations(false);
     // Icono de marca en la ventana/taskbar: sin esto eframe instala el icono
     // DEFAULT DE EGUI (AppTitleIconSetter lo pisa cada arranque).
     if let Some(icon) = icon::window_icon() {

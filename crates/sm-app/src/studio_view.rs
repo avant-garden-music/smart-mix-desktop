@@ -426,14 +426,36 @@ impl StudioUi {
             self.editor = None;
         }
 
+        // ---- title bar propia (ventana sin decoración nativa) -----------
+        // El chrome de la app ES la barra de título: bordes de agarre para
+        // resize, header arrastrable y botones de caption. Primero los 4
+        // bordes (paneles finos del color del vecino: sin costura), luego
+        // el resto del layout encima. `win` = rect COMPLETO de la ventana
+        // porque ningún panel se declaró antes en el frame.
+        let win = ctx.available_rect();
+        let band = studio::resize_band(ctx.pixels_per_point());
+        let maximized = ctx.input(|i| i.viewport().maximized).unwrap_or(false);
+        self.window_edges(ctx, win, band, maximized);
+        let appbar_rect = Rect::from_min_size(
+            pos2(win.left(), win.top() + band),
+            vec2(win.width(), studio::APPBAR_H),
+        );
+
         TopBottomPanel::top("smart_mix_studio_appbar")
             .exact_height(studio::APPBAR_H)
             .frame(
                 Frame::none()
                     .fill(studio::CHROME)
-                    .inner_margin(Margin::symmetric(18.0, 9.0)),
+                    // margen derecho EXTRA: el contenido no entra bajo los
+                    // botones de caption (3×46 + 18 de aire)
+                    .inner_margin(Margin {
+                        left: 18.0,
+                        right: 18.0 + 3.0 * studio::CAPTION_W,
+                        top: 9.0,
+                        bottom: 9.0,
+                    }),
             )
-            .show(ctx, |ui| self.appbar(ui, &lang, model, &mut actions));
+            .show(ctx, |ui| self.appbar(ui, &lang, model, &mut actions, appbar_rect));
 
         TopBottomPanel::top("smart_mix_studio_player")
             .exact_height(PLAYER_HEIGHT)
@@ -503,7 +525,83 @@ impl StudioUi {
         actions
     }
 
-    fn appbar(&mut self, ui: &mut Ui, lang: &str, model: &Model, actions: &mut Vec<Action>) {
+    /// Bordes de agarre para redimensionar la ventana sin decoración nativa.
+    ///
+    /// egui 0.27 no trae hit-test de bordes para ventanas undecorated: se
+    /// declaran paneles finos en los 4 lados (fill del color del panel
+    /// vecino — costura invisible) y cada uno envía
+    /// `ViewportCommand::BeginResize` con la dirección PURA de
+    /// `studio::edge_direction` (esquinas incluidas, cursor correcto).
+    /// Inactivo con la ventana maximizada (comportamiento nativo).
+    fn window_edges(&mut self, ctx: &Context, win: Rect, band: f32, maximized: bool) {
+        if band <= 0.0 {
+            return;
+        }
+        // Las tiras se declaran SIEMPRE (layout estable maximizada o no);
+        // con la ventana maximizada la interacción queda inerte (resize
+        // desactivado, comportamiento nativo) y solo pinta la costura.
+        let strip = |ui: &mut Ui| {
+            if maximized {
+                return;
+            }
+            let resp = ui.interact(ui.max_rect(), ui.id().with("win_edge"), Sense::drag());
+            if resp.hovered() {
+                if let Some(pos) = ui.input(|i| i.pointer.interact_pos()) {
+                    if let Some(dir) = studio::edge_direction(pos, win, band) {
+                        ui.ctx().set_cursor_icon(studio::resize_cursor(dir));
+                    }
+                }
+            }
+            if resp.drag_started() {
+                if let Some(pos) = ui.input(|i| i.pointer.interact_pos()) {
+                    if let Some(dir) = studio::edge_direction(pos, win, band) {
+                        ui.ctx()
+                            .send_viewport_cmd(egui::ViewportCommand::BeginResize(dir));
+                    }
+                }
+            }
+        };
+        TopBottomPanel::top("sm_win_edge_top")
+            .exact_height(band)
+            .frame(Frame::none().fill(studio::CHROME))
+            .show(ctx, strip);
+        TopBottomPanel::bottom("sm_win_edge_bottom")
+            .exact_height(band)
+            .frame(Frame::none().fill(studio::CHROME))
+            .show(ctx, strip);
+        SidePanel::left("sm_win_edge_left")
+            .exact_width(band)
+            .frame(Frame::none().fill(studio::SIDE))
+            .show(ctx, strip);
+        SidePanel::right("sm_win_edge_right")
+            .exact_width(band)
+            .frame(Frame::none().fill(studio::BG))
+            .show(ctx, strip);
+    }
+
+    fn appbar(
+        &mut self,
+        ui: &mut Ui,
+        lang: &str,
+        model: &Model,
+        actions: &mut Vec<Action>,
+        appbar_rect: Rect,
+    ) {
+        // Zona de arrastre del header (title bar propia): se registra ANTES
+        // del contenido — los widgets reales del appbar y los botones de
+        // caption (últimos) ganan el hit-test donde existan; el espacio
+        // vacío del header arrastra la ventana y el DOBLE clic
+        // maximiza/restaura, como en una title bar nativa.
+        let drag = ui.interact(appbar_rect, Id::new("sm_titlebar_drag"), Sense::click_and_drag());
+        if drag.drag_started() {
+            ui.ctx().send_viewport_cmd(egui::ViewportCommand::StartDrag);
+        }
+        if drag.double_clicked() {
+            let maximized = ui.input(|i| i.viewport().maximized).unwrap_or(false);
+            ui.ctx()
+                .send_viewport_cmd(egui::ViewportCommand::Maximized(!maximized));
+        }
+
         ui.horizontal_centered(|ui| {
             // Lockup oficial Avant Garden (symbol + wordmark, theme.rs) DENTRO
             // de la misma zona 128x30 del kit — mismo layout de appbar.
@@ -612,6 +710,45 @@ impl StudioUi {
                 }
             });
         });
+
+        // Botones de caption (title bar propia), pegados a la derecha del
+        // header y registrados AL FINAL: ganan el hit-test sobre todo lo
+        // demás. Comportamiento completo: minimizar, maximizar/restaurar
+        // (glifo según estado) y close = salida normal del viewport raíz.
+        let b = studio::caption_buttons(appbar_rect);
+        let ctx = ui.ctx().clone();
+        if studio::caption_button(
+            ui,
+            b.minimize,
+            Id::new("sm_caption_min"),
+            studio::Icon::Minimize,
+            false,
+        )
+        .clicked()
+        {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(true));
+        }
+        let maximized = ui.input(|i| i.viewport().maximized).unwrap_or(false);
+        let (max_icon, max_id) = if maximized {
+            (studio::Icon::Restore, Id::new("sm_caption_restore"))
+        } else {
+            (studio::Icon::Maximize, Id::new("sm_caption_max"))
+        };
+        if studio::caption_button(ui, b.maximize, max_id, max_icon, false).clicked() {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Maximized(!maximized));
+        }
+        if studio::caption_button(
+            ui,
+            b.close,
+            Id::new("sm_caption_close"),
+            studio::Icon::Close,
+            true,
+        )
+        .on_hover_text(texts::t(lang, "win.close"))
+        .clicked()
+        {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        }
     }
 
     fn status_line(&mut self, ui: &mut Ui, lang: &str, model: &Model, actions: &mut Vec<Action>) {

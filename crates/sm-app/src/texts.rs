@@ -32,6 +32,7 @@ fn en(key: &str, fallback: String) -> String {
         "menu.settings" => "Settings".into(),
         "menu.detail" => "Track Detail…".into(),
         "toolbar.search" => "Search title, artist, album…".into(),
+        "win.close" => "Close".into(),
         "toolbar.compat" => "Compatible with".into(),
         "side.collections" => "COLLECTIONS".into(),
         "side.playlists" => "PLAYLISTS".into(),
@@ -218,6 +219,7 @@ fn es(key: &str) -> String {
         "menu.tageditor" => "Tag editor…".into(),
         "menu.settings" => "Ajustes".into(),
         "toolbar.search" => "Buscar título, artista, álbum…".into(),
+        "win.close" => "Cerrar".into(),
         "toolbar.compat" => "Compatible con".into(),
         "side.collections" => "COLECCIONES".into(),
         "side.playlists" => "PLAYLISTS".into(),
@@ -427,6 +429,14 @@ mod tests {
         assert_eq!(super::t("es", "studio.cancel"), "Cancelar");
         assert_eq!(super::t("en", "studio.cancel"), "Cancel");
         assert_eq!(super::t("fr", "studio.cancel"), "Cancel");
+    }
+
+    /// Title bar propia: tooltip del botón close de la ventana.
+    #[test]
+    fn win_close_exists_in_both_languages() {
+        assert_eq!(super::t("es", "win.close"), "Cerrar");
+        assert_eq!(super::t("en", "win.close"), "Close");
+        assert_eq!(super::t("fr", "win.close"), "Close");
     }
 
     /// Menú contextual de fila: todas las claves nuevas del menú deben

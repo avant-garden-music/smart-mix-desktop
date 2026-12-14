@@ -11,7 +11,7 @@
 //! sin Option, FontData sin Arc, UiBuilder→allocate_ui_at_rect,
 //! rect_stroke sin StrokeKind.
 
-use egui::{pos2, vec2, Color32, Pos2, Rect, Rounding, Sense, Shape, Stroke, Vec2};
+use egui::{pos2, vec2, Color32, Id, Pos2, Rect, Rounding, Sense, Shape, Stroke, Vec2};
 
 // ---- tokens de color (piel Avant Garden §3; los light viven en Theme::light)
 pub const BG: Color32 = Color32::from_rgb(11, 11, 13); // Brand/Background #0B0B0D
@@ -39,6 +39,10 @@ pub const KEY_BG_MAJOR: Color32 = Color32::from_rgb(32, 31, 33);
 pub const KEY_MAJOR: Color32 = Color32::from_rgb(221, 201, 255);
 pub const KEY_MINOR: Color32 = Color32::from_rgb(31, 211, 250);
 pub const WARNING: Color32 = Color32::from_rgb(251, 115, 47); // Orange #FB732F
+
+/// Hover del botón close de la title bar: rojo SUAVE (más apagado que el
+/// #C42B1C de Windows) para no gritar sobre el chrome lavanda.
+pub const CAPTION_CLOSE_HOVER: Color32 = Color32::from_rgb(156, 58, 47);
 
 // ---- geometría (tokens.json) -------------------------------------------
 pub const APPBAR_H: f32 = 54.0; // botones 34 (fix table-rb) + margen vertical 10×2
@@ -227,6 +231,47 @@ pub fn icon_button_size(ui: &mut egui::Ui, icon: Icon, label: &str, size: f32) -
         },
     );
     response.on_hover_text(label)
+}
+
+/// Botón de caption de la title bar propia (min/max/close), 46×alto-header.
+///
+/// El rect lo fija `caption_buttons` (geometría pura): este componente SOLO
+/// pinta hover + glifo y devuelve la respuesta; el caller envía el
+/// `ViewportCommand` que corresponda. `danger` (close) con hover rojo suave.
+pub fn caption_button(
+    ui: &mut egui::Ui,
+    rect: Rect,
+    id: Id,
+    icon: Icon,
+    danger: bool,
+) -> egui::Response {
+    let response = ui.interact(rect, id, Sense::click());
+    if response.hovered() {
+        let fill = if danger { CAPTION_CLOSE_HOVER } else { HOVER };
+        ui.painter().rect_filled(rect, 4.0, fill);
+    }
+    let glyph = if danger && response.hovered() {
+        TEXT
+    } else {
+        SECONDARY
+    };
+    draw_icon(ui.painter(), rect.center(), 13.0, icon, glyph);
+    response
+}
+
+/// Cursor nativo para cada dirección de resize (title bar propia).
+pub fn resize_cursor(dir: egui::viewport::ResizeDirection) -> egui::CursorIcon {
+    use egui::viewport::ResizeDirection::*;
+    match dir {
+        North => egui::CursorIcon::ResizeNorth,
+        South => egui::CursorIcon::ResizeSouth,
+        East => egui::CursorIcon::ResizeEast,
+        West => egui::CursorIcon::ResizeWest,
+        NorthEast => egui::CursorIcon::ResizeNorthEast,
+        NorthWest => egui::CursorIcon::ResizeNorthWest,
+        SouthEast => egui::CursorIcon::ResizeSouthEast,
+        SouthWest => egui::CursorIcon::ResizeSouthWest,
+    }
 }
 
 /// Item de navegación del sidebar (34px, barra lavanda si seleccionado).
@@ -659,6 +704,9 @@ pub enum Icon {
     Refresh,
     Tag,
     Close,
+    Minimize,
+    Maximize,
+    Restore,
 }
 
 /// Iconos de líneas geométricas: cero dependencia de glifos (nada de tofu).
@@ -825,8 +873,102 @@ pub fn draw_icon(painter: &egui::Painter, center: Pos2, size: f32, icon: Icon, c
             line(&[(6.0, 6.0), (18.0, 18.0)]);
             line(&[(18.0, 6.0), (6.0, 18.0)]);
         }
+        Icon::Minimize => {
+            line(&[(5.0, 17.0), (19.0, 17.0)]);
+        }
+        Icon::Maximize => {
+            let half = size * 0.31;
+            let r = egui::Rect::from_center_size(center, vec2(half * 2.0, half * 2.0));
+            painter.rect_stroke(r, 1.5, stroke);
+        }
+        Icon::Restore => {
+            // cuadro trasero (arriba-derecha, abierto) + cuadro delantero
+            line(&[(9.0, 5.0), (20.0, 5.0), (20.0, 16.0)]);
+            let front = [
+                (4.0, 9.0),
+                (15.0, 9.0),
+                (15.0, 20.0),
+                (4.0, 20.0),
+                (4.0, 9.0),
+            ];
+            line(&front);
+        }
     }
 }
+
+// ---- title bar propia (ventana sin decoración nativa) --------------------
+//
+// La app arranca `with_decorations(false)`: el header de la app ES la barra
+// de título. Geometría PURA aquí (el painter jamás decide — regla TDD del
+// proyecto); el cableado vive en studio_view.rs.
+
+use egui::viewport::ResizeDirection;
+
+/// Ancho de cada botón de caption (min/max/close), proporción Windows 11.
+pub const CAPTION_W: f32 = 46.0;
+/// Banda FÍSICA (px de dispositivo) de agarre de resize en los bordes.
+pub const RESIZE_EDGE_PX: f32 = 6.0;
+
+/// Rects de los tres botones de caption sobre la franja del header.
+#[derive(Clone, Copy, Debug)]
+pub struct CaptionButtons {
+    pub minimize: Rect,
+    pub maximize: Rect,
+    pub close: Rect,
+}
+
+/// Botones alineados al borde DERECHO del header, orden nativo
+/// izq→der: minimize, maximize, close (close pegado a la esquina).
+pub fn caption_buttons(rect: Rect) -> CaptionButtons {
+    let close = Rect::from_min_max(
+        pos2(rect.right() - CAPTION_W, rect.top()),
+        pos2(rect.right(), rect.bottom()),
+    );
+    let maximize = Rect::from_min_max(
+        pos2(close.left() - CAPTION_W, rect.top()),
+        pos2(close.left(), rect.bottom()),
+    );
+    let minimize = Rect::from_min_max(
+        pos2(maximize.left() - CAPTION_W, rect.top()),
+        pos2(maximize.left(), rect.bottom()),
+    );
+    CaptionButtons {
+        minimize,
+        maximize,
+        close,
+    }
+}
+
+/// Banda de agarre en PUNTOS LÓGICOS para un DPI dado: constante en píxeles
+/// físicos (6 px a 100%, 4 pt a 150%, 3 pt a 200%) — el agarre no se
+/// degrada con DPI fraccional ni cambia entre monitores.
+pub fn resize_band(pixels_per_point: f32) -> f32 {
+    RESIZE_EDGE_PX / pixels_per_point.max(0.1)
+}
+
+/// Hit-test de borde de ventana: dirección de resize para `pos`, o `None`
+/// en el interior. Las esquinas combinan (Norte+Oeste = NorthWest).
+pub fn edge_direction(pos: Pos2, win: Rect, band: f32) -> Option<ResizeDirection> {
+    if band <= 0.0 || !win.contains(pos) {
+        return None;
+    }
+    let near_left = pos.x - win.left() <= band;
+    let near_right = win.right() - pos.x <= band;
+    let near_top = pos.y - win.top() <= band;
+    let near_bottom = win.bottom() - pos.y <= band;
+    match (near_top, near_bottom, near_left, near_right) {
+        (true, _, true, _) => Some(ResizeDirection::NorthWest),
+        (true, _, _, true) => Some(ResizeDirection::NorthEast),
+        (_, true, true, _) => Some(ResizeDirection::SouthWest),
+        (_, true, _, true) => Some(ResizeDirection::SouthEast),
+        (true, _, _, _) => Some(ResizeDirection::North),
+        (_, true, _, _) => Some(ResizeDirection::South),
+        (_, _, true, _) => Some(ResizeDirection::West),
+        (_, _, _, true) => Some(ResizeDirection::East),
+        _ => None,
+    }
+}
+
 
 #[cfg(test)]
 mod tests {
@@ -959,5 +1101,80 @@ mod tests {
         assert_eq!(sw[2], (ENERGY_PALETTE[2], true));
         assert_eq!(sw[3], (ENERGY_PALETTE[3], false));
         assert_eq!(sw[9], (ENERGY_PALETTE[9], false));
+    }
+
+    // -- title bar propia: geometría de botones de caption y bordes -------
+    //
+    // Ventana sin decoración nativa: estos invariantes fijan el contrato
+    // de la barra de título dibujada por egui (fix(app) titlebar propia).
+
+    #[test]
+    fn caption_buttons_flush_derecha_en_orden_nativo() {
+        let header = Rect::from_min_max(pos2(0.0, 0.0), pos2(1400.0, 54.0));
+        let b = caption_buttons(header);
+        // close pegado a la esquina derecha, cubre el alto del header
+        assert!((b.close.right() - header.right()).abs() < 0.01, "close flush right");
+        assert!((b.close.top() - header.top()).abs() < 0.01);
+        assert!((b.close.bottom() - header.bottom()).abs() < 0.01);
+        assert!((b.close.width() - CAPTION_W).abs() < 0.01, "ancho caption");
+        // orden izq→der: minimize, maximize, close; contiguos
+        assert!((b.minimize.right() - b.maximize.left()).abs() < 0.01);
+        assert!((b.maximize.right() - b.close.left()).abs() < 0.01);
+        assert!(b.minimize.left() >= header.left());
+    }
+
+    #[test]
+    fn caption_buttons_sin_solape_y_mismo_tamano() {
+        let header = Rect::from_min_max(pos2(20.0, 8.0), pos2(980.0, 62.0));
+        let b = caption_buttons(header);
+        let disjoint = |a: Rect, c: Rect| a.right() <= c.left() + 0.01 || c.right() <= a.left() + 0.01;
+        assert!(disjoint(b.minimize, b.maximize));
+        assert!(disjoint(b.maximize, b.close));
+        assert!(disjoint(b.minimize, b.close));
+        for r in [b.minimize, b.maximize, b.close] {
+            assert!((r.width() - CAPTION_W).abs() < 0.01);
+            assert!((r.height() - header.height()).abs() < 0.01, "cubre el header");
+        }
+    }
+
+    #[test]
+    fn resize_band_constante_en_pixeles_fisicos() {
+        // DPI: la banda en puntos se encoge con el scale para conservar los
+        // 6px físicos de agarre (multimonitor/DPI fraccional).
+        assert!((resize_band(1.0) - 6.0).abs() < 0.01);
+        assert!((resize_band(1.5) - 4.0).abs() < 0.01);
+        assert!((resize_band(2.0) - 3.0).abs() < 0.01);
+        // ppp degenerado no revienta
+        assert!(resize_band(0.0).is_finite());
+    }
+
+    #[test]
+    fn edge_direction_mapea_bordes_y_esquinas() {
+        use egui::viewport::ResizeDirection::*;
+        let win = Rect::from_min_max(pos2(100.0, 100.0), pos2(1500.0, 1000.0));
+        let band = 6.0;
+        // bordes
+        assert_eq!(edge_direction(pos2(700.0, 103.0), win, band), Some(North));
+        assert_eq!(edge_direction(pos2(700.0, 997.0), win, band), Some(South));
+        assert_eq!(edge_direction(pos2(103.0, 700.0), win, band), Some(West));
+        assert_eq!(edge_direction(pos2(1497.0, 700.0), win, band), Some(East));
+        // esquinas combinan
+        assert_eq!(edge_direction(pos2(102.0, 102.0), win, band), Some(NorthWest));
+        assert_eq!(edge_direction(pos2(1498.0, 102.0), win, band), Some(NorthEast));
+        assert_eq!(edge_direction(pos2(102.0, 998.0), win, band), Some(SouthWest));
+        assert_eq!(edge_direction(pos2(1498.0, 998.0), win, band), Some(SouthEast));
+    }
+
+    #[test]
+    fn edge_direction_interior_fuera_y_banda_cero_es_none() {
+        let win = Rect::from_min_max(pos2(100.0, 100.0), pos2(1500.0, 1000.0));
+        // interior profundo
+        assert_eq!(edge_direction(pos2(700.0, 500.0), win, 6.0), None);
+        // justo más allá de la banda pero dentro de la ventana
+        assert_eq!(edge_direction(pos2(700.0, 120.0), win, 6.0), None);
+        // fuera de la ventana
+        assert_eq!(edge_direction(pos2(50.0, 500.0), win, 6.0), None);
+        // banda degenerada
+        assert_eq!(edge_direction(pos2(700.0, 103.0), win, 0.0), None);
     }
 }
