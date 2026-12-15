@@ -144,6 +144,16 @@ footer .frow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
 footer a{color:var(--secondary)}
 footer a:hover{color:var(--lavanda)}
 
+/* ---------- selector de idioma ---------- */
+.nav-right{display:flex;align-items:center;gap:12px}
+.langsel{background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:9px;font-family:var(--font);font-size:13.5px;font-weight:600;padding:7px 12px 7px 10px;cursor:pointer;color-scheme:dark}
+.langsel:hover{border-color:var(--lavanda)}
+.langsel:focus-visible{outline:2px solid var(--lavanda);outline-offset:2px}
+@media (max-width:640px){
+  .brand .logo{display:none}
+  .dl-main{font-size:12px;padding:7px 12px}
+  .langsel{max-width:104px;font-size:12.5px;padding:6px 10px}
+}
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr;gap:34px}
   .duo{grid-template-columns:1fr;gap:30px}
@@ -161,22 +171,23 @@ footer a:hover{color:var(--lavanda)}
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Smart Mix — inicio">
+    <a class="brand" href="#" aria-label="Smart Mix — inicio" data-i18n-aria-label="brand.home">
       <svg class="logo" viewBox="0 0 1600 360" role="img" aria-hidden="true" focusable="false"><path d="M511.932 264.007C554.715 264.444 595.766 280.966 626.924 310.288C660.396 341.165 680.148 384.133 681.792 429.642C683.54 475.307 666.873 519.761 635.535 553.022C602.12 589.004 560.685 605.824 512.057 607.581L511.978 760.168C468.805 759.794 427.352 743.196 395.852 713.67C362.557 681.969 343.345 638.254 342.505 592.289C340.731 496.628 416.154 417.723 512.001 415.984L511.932 264.007Z M512.261 416.279C525.697 416.907 534.703 421.243 544.708 430.02C563.674 450.465 564.034 479.742 543.105 499.36C534.095 507.805 524.111 510.753 512.018 511.919C512.153 480.168 511.835 447.946 512.261 416.279Z M512.057 607.581C487.354 606.97 467.418 587.689 465.565 563.127C464.694 550.331 468.986 537.719 477.481 528.11C486.39 518 498.7 512.688 512.018 511.919L512.057 607.581Z" fill="#DDC9FF" fill-rule="evenodd" clip-rule="evenodd" transform="translate(-71.8546 -47.0619) scale(0.443404)"/><path d="M336 -19Q237 -19 169.0 12.5Q101 44 66.0 98.5Q31 153 31 224H190Q190 196 205.5 172.0Q221 148 253.0 133.5Q285 119 336 119Q382 119 413.0 131.0Q444 143 460.0 164.5Q476 186 476 214Q476 249 446.0 269.5Q416 290 349 296L294 301Q185 310 120.0 369.0Q55 428 55 525Q55 595 88.5 646.0Q122 697 182.0 724.5Q242 752 324 752Q410 752 471.5 722.5Q533 693 566.0 639.5Q599 586 599 514H439Q439 541 426.0 563.5Q413 586 387.5 600.0Q362 614 324 614Q288 614 263.5 602.0Q239 590 227.0 569.5Q215 549 215 525Q215 494 237.0 471.0Q259 448 309 444L365 439Q445 432 506.0 404.5Q567 377 601.5 329.5Q636 282 636 214Q636 144 599.5 91.5Q563 39 496.0 10.0Q429 -19 336 -19Z" fill="#E5E2E1" transform="translate(420.0000 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V730H308L475 320H494L659 730H889V0H727V623L750 621L557 148H401L207 621L232 623V0Z" fill="#E5E2E1" transform="translate(532.5616 235.0000) scale(0.150685 -0.150685)"/><path d="M13 0 254 730H519L769 0H599L397 617L449 596H320L374 617L177 0ZM196 181 246 317H532L583 181Z" fill="#E5E2E1" transform="translate(690.9315 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V736H246V0ZM525 0 311 314H491L715 0ZM202 234V363H382Q418 363 444.5 377.5Q471 392 485.5 418.5Q500 445 500 480Q500 515 485.5 541.5Q471 568 444.5 582.5Q418 597 382 597H202V736H369Q460 736 527.0 708.5Q594 681 630.0 627.0Q666 573 666 491V475Q666 394 629.5 340.5Q593 287 526.5 260.5Q460 234 369 234Z" fill="#E5E2E1" transform="translate(820.8219 235.0000) scale(0.150685 -0.150685)"/><path d="M227 0V607H391V0ZM22 587V730H597V587Z" fill="#E5E2E1" transform="translate(942.8767 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V730H308L475 320H494L659 730H889V0H727V623L750 621L557 148H401L207 621L232 623V0Z" fill="#E5E2E1" transform="translate(1091.7534 235.0000) scale(0.150685 -0.150685)"/><path d="M84 0V730H248V0Z" fill="#E5E2E1" transform="translate(1250.1233 235.0000) scale(0.150685 -0.150685)"/><path d="M9 0 258 389 260 372 30 730H210L352 502H375L515 730H690L459 370L456 386L713 0H532L366 258H342L184 0Z" fill="#E5E2E1" transform="translate(1312.2055 235.0000) scale(0.150685 -0.150685)"/></svg>
     </a>
     <div class="navlinks">
-      <a href="#tonalidad">Mezcla armónica</a>
-      <a href="#analisis">Análisis</a>
-      <a href="#tags">Editor</a>
-      <a href="#workflows">Export</a>
-      <a href="#gratis">Gratis</a>
+      <a href="#tonalidad" data-i18n="nav.harmonic">Mezcla armónica</a>
+      <a href="#analisis" data-i18n="nav.analysis">Análisis</a>
+      <a href="#tags" data-i18n="nav.editor">Editor</a>
+      <a href="#workflows" data-i18n="nav.export">Export</a>
+      <a href="#gratis" data-i18n="nav.free">Gratis</a>
     </div>
-    <div class="dl" id="dl">
+    <div class="nav-right">
+      <div class="dl" id="dl">
           <a class="dl-main" id="dlMain" href="#">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>
-            <span id="dlLabel">Descargar gratis</span>
+            <span id="dlLabel" data-i18n="dl.free">Descargar gratis</span>
           </a>
-          <button class="dl-caret" id="dlCaret" aria-label="Elegir sistema operativo" aria-expanded="false">
+          <button class="dl-caret" id="dlCaret" aria-label="Elegir sistema operativo" data-i18n-aria-label="dl.choose_os" aria-expanded="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5 5.5 9h13z"/></svg>
           </button>
           <div class="dl-menu" id="dlMenu" hidden>
@@ -185,6 +196,16 @@ footer a:hover{color:var(--lavanda)}
             <a href="https://github.com/avant-garden-music/smart-mix-desktop/releases/download/v0.2.1/smart-mix-linux-x64.tar.gz" data-os="linux"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2c-2.2 0-3.6 1.6-3.6 3.7 0 .8-.2 1.4-.7 2.1C6 9.5 4.5 11.6 4.5 14.5c0 1.9.7 3.4 1.8 4.4.3.3.4.7.3 1l-.2 1c-.1.5.2 1.1.8 1.1h9.6c.6 0 .9-.6.8-1.1l-.2-1c-.1-.3 0-.7.3-1 1.1-1 1.8-2.5 1.8-4.4 0-2.9-1.5-5-3.2-6.7-.5-.7-.7-1.3-.7-2.1C15.6 3.6 14.2 2 12 2zm-2.4 4.1c.35 0 .6.4.6.9s-.25.9-.6.9-.6-.4-.6-.9.25-.9.6-.9zm4.8 0c.35 0 .6.4.6.9s-.25.9-.6.9-.6-.4-.6-.9.25-.9.6-.9zM12 8.6c.9 0 1.7.7 1.7 1.5s-.8 1.6-1.7 1.6-1.7-.8-1.7-1.6.8-1.5 1.7-1.5z" fill-rule="evenodd"/></svg><span>Linux</span><small>.tar.gz</small></a>
           </div>
         </div>
+      <select class="langsel" id="langSel" aria-label="Idioma" data-i18n-aria-label="lang.label">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+        <option value="nl">Nederlands</option>
+      </select>
+    </div>
   </div>
 </nav>
 
@@ -193,30 +214,30 @@ footer a:hover{color:var(--lavanda)}
     <div class="hero-brand"><svg class="logo" viewBox="0 0 1600 360" role="img" aria-hidden="true" focusable="false"><path d="M511.932 264.007C554.715 264.444 595.766 280.966 626.924 310.288C660.396 341.165 680.148 384.133 681.792 429.642C683.54 475.307 666.873 519.761 635.535 553.022C602.12 589.004 560.685 605.824 512.057 607.581L511.978 760.168C468.805 759.794 427.352 743.196 395.852 713.67C362.557 681.969 343.345 638.254 342.505 592.289C340.731 496.628 416.154 417.723 512.001 415.984L511.932 264.007Z M512.261 416.279C525.697 416.907 534.703 421.243 544.708 430.02C563.674 450.465 564.034 479.742 543.105 499.36C534.095 507.805 524.111 510.753 512.018 511.919C512.153 480.168 511.835 447.946 512.261 416.279Z M512.057 607.581C487.354 606.97 467.418 587.689 465.565 563.127C464.694 550.331 468.986 537.719 477.481 528.11C486.39 518 498.7 512.688 512.018 511.919L512.057 607.581Z" fill="#DDC9FF" fill-rule="evenodd" clip-rule="evenodd" transform="translate(-71.8546 -47.0619) scale(0.443404)"/><path d="M336 -19Q237 -19 169.0 12.5Q101 44 66.0 98.5Q31 153 31 224H190Q190 196 205.5 172.0Q221 148 253.0 133.5Q285 119 336 119Q382 119 413.0 131.0Q444 143 460.0 164.5Q476 186 476 214Q476 249 446.0 269.5Q416 290 349 296L294 301Q185 310 120.0 369.0Q55 428 55 525Q55 595 88.5 646.0Q122 697 182.0 724.5Q242 752 324 752Q410 752 471.5 722.5Q533 693 566.0 639.5Q599 586 599 514H439Q439 541 426.0 563.5Q413 586 387.5 600.0Q362 614 324 614Q288 614 263.5 602.0Q239 590 227.0 569.5Q215 549 215 525Q215 494 237.0 471.0Q259 448 309 444L365 439Q445 432 506.0 404.5Q567 377 601.5 329.5Q636 282 636 214Q636 144 599.5 91.5Q563 39 496.0 10.0Q429 -19 336 -19Z" fill="#E5E2E1" transform="translate(420.0000 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V730H308L475 320H494L659 730H889V0H727V623L750 621L557 148H401L207 621L232 623V0Z" fill="#E5E2E1" transform="translate(532.5616 235.0000) scale(0.150685 -0.150685)"/><path d="M13 0 254 730H519L769 0H599L397 617L449 596H320L374 617L177 0ZM196 181 246 317H532L583 181Z" fill="#E5E2E1" transform="translate(690.9315 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V736H246V0ZM525 0 311 314H491L715 0ZM202 234V363H382Q418 363 444.5 377.5Q471 392 485.5 418.5Q500 445 500 480Q500 515 485.5 541.5Q471 568 444.5 582.5Q418 597 382 597H202V736H369Q460 736 527.0 708.5Q594 681 630.0 627.0Q666 573 666 491V475Q666 394 629.5 340.5Q593 287 526.5 260.5Q460 234 369 234Z" fill="#E5E2E1" transform="translate(820.8219 235.0000) scale(0.150685 -0.150685)"/><path d="M227 0V607H391V0ZM22 587V730H597V587Z" fill="#E5E2E1" transform="translate(942.8767 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V730H308L475 320H494L659 730H889V0H727V623L750 621L557 148H401L207 621L232 623V0Z" fill="#E5E2E1" transform="translate(1091.7534 235.0000) scale(0.150685 -0.150685)"/><path d="M84 0V730H248V0Z" fill="#E5E2E1" transform="translate(1250.1233 235.0000) scale(0.150685 -0.150685)"/><path d="M9 0 258 389 260 372 30 730H210L352 502H375L515 730H690L459 370L456 386L713 0H532L366 258H342L184 0Z" fill="#E5E2E1" transform="translate(1312.2055 235.0000) scale(0.150685 -0.150685)"/></svg></div>
     <div class="hero-grid">
       <div>
-        <h1>Toda tu música, analizada<br>y <span class="hl">lista para el set</span>.</h1>
-        <p class="sub">Smart Mix analiza tu biblioteca completa — tonalidad Camelot, BPM, energía, volumen y cues — y la deja lista para exportar a <b>Rekordbox, Traktor, Engine DJ o Serato</b>. Sin manual, sin suscripción, sin letras chiquitas.</p>
+        <h1 data-i18n="hero.title">Toda tu música, analizada<br>y <span class="hl">lista para el set</span>.</h1>
+        <p class="sub" data-i18n="hero.sub">Smart Mix analiza tu biblioteca completa — tonalidad Camelot, BPM, energía, volumen y cues — y la deja lista para exportar a <b>Rekordbox, Traktor, Engine DJ o Serato</b>. Sin manual, sin suscripción, sin letras chiquitas.</p>
         <div style="display:flex;gap:14px;flex-wrap:wrap">
 <a class="btn ghost cta-platform" data-os="win" href="https://github.com/avant-garden-music/smart-mix-desktop/releases/download/v0.2.1/SmartMix-0.2.1-win64.msi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg><span>Windows</span></a>
           <a class="btn ghost cta-platform" data-os="mac" href="https://github.com/avant-garden-music/smart-mix-desktop/releases/download/v0.2.1/smart-mix-macos.tar.gz"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.9c0-2 1.6-3 1.7-3.1-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7c-1.3 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1-.04 1.4-.6 2.6-.6s1.6.6 2.6.6 1.8-1 2.5-2c.8-1.1 1.1-2.2 1.1-2.3-.02-.01-2.1-.8-2.1-3zM14.9 6.6c.6-.7.9-1.6.8-2.6-.8.03-1.8.5-2.4 1.2-.5.6-.9 1.6-.8 2.5.9.07 1.8-.4 2.4-1.1z"/></svg><span>macOS</span></a>
           <a class="btn ghost cta-platform" data-os="linux" href="https://github.com/avant-garden-music/smart-mix-desktop/releases/download/v0.2.1/smart-mix-linux-x64.tar.gz"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-2.2 0-3.6 1.6-3.6 3.7 0 .8-.2 1.4-.7 2.1C6 9.5 4.5 11.6 4.5 14.5c0 1.9.7 3.4 1.8 4.4.3.3.4.7.3 1l-.2 1c-.1.5.2 1.1.8 1.1h9.6c.6 0 .9-.6.8-1.1l-.2-1c-.1-.3 0-.7.3-1 1.1-1 1.8-2.5 1.8-4.4 0-2.9-1.5-5-3.2-6.7-.5-.7-.7-1.3-.7-2.1C15.6 3.6 14.2 2 12 2zm-2.4 4.1c.35 0 .6.4.6.9s-.25.9-.6.9-.6-.4-.6-.9.25-.9.6-.9zm4.8 0c.35 0 .6.4.6.9s-.25.9-.6.9-.6-.4-.6-.9.25-.9.6-.9zM12 8.6c.9 0 1.7.7 1.7 1.5s-.8 1.6-1.7 1.6-1.7-.8-1.7-1.6.8-1.5 1.7-1.5z" fill-rule="evenodd"/></svg><span>Linux</span></a>
           <a class="btn ghost cta-gh" href="https://github.com/avant-garden-music/smart-mix-desktop"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.6 18.4.5 12 .5z"/></svg><span>GitHub</span></a>
         </div>
-        <p class="meta">Gratis y open source (<b>Apache-2.0</b>) · instala sin permisos de admin · hecho por DJs, <b>para DJs</b></p>
+        <p class="meta" data-i18n="hero.meta">Gratis y open source (<b>Apache-2.0</b>) · instala sin permisos de admin · hecho por DJs, <b>para DJs</b></p>
       </div>
       <div class="hero-visual">
         <canvas id="wavehero" aria-hidden="true"></canvas>
         <div class="shot">
-          <img src="assets/hero.png" alt="Smart Mix con su barra de título propia, el reproductor con waveform y cues, la rueda armónica y la biblioteca de 691 pistas" width="1920" height="1080" loading="lazy" decoding="async">
+          <img src="assets/hero.png" alt="Smart Mix con su barra de título propia, el reproductor con waveform y cues, la rueda armónica y la biblioteca de 691 pistas" data-i18n-alt="hero.shot_alt" width="1920" height="1080" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
   </div>
   <div class="strip">
     <div class="wrap">
-      <span class="s"><b>88.7%</b>tonalidad exacta, medida contra etiquetas de tienda</span>
-      <span class="s"><b>&lt;0.3 BPM</b>de error en beatgrid, verificado</span>
-      <span class="s"><b>110 ms</b>por pista — bibliotecas de miles, en minutos</span>
-      <span class="s"><b>6</b>formatos de export con corrida E2E real</span>
+      <span class="s" data-i18n="strip.k1"><b>88.7%</b>tonalidad exacta, medida contra etiquetas de tienda</span>
+      <span class="s" data-i18n="strip.k2"><b>&lt;0.3 BPM</b>de error en beatgrid, verificado</span>
+      <span class="s" data-i18n="strip.k3"><b>110 ms</b>por pista — bibliotecas de miles, en minutos</span>
+      <span class="s" data-i18n="strip.k4"><b>6</b>formatos de export con corrida E2E real</span>
     </div>
   </div>
 </header>
@@ -225,19 +246,19 @@ footer a:hover{color:var(--lavanda)}
   <div class="wrap">
     <div class="duo">
       <div class="txt">
-        <p class="eyebrow">Mezcla armónica</p>
-        <h2>Deja de adivinar.<br>La rueda te dice qué va con qué.</h2>
-        <p class="lead">Cada tono tiene sus vecinos seguros. Smart Mix los enciende al instante — en la rueda y en tu tabla — para que el siguiente track nunca te agarre fuera de compás.</p>
+        <p class="eyebrow" data-i18n="ton.eyebrow">Mezcla armónica</p>
+        <h2 data-i18n="ton.h2">Deja de adivinar.<br>La rueda te dice qué va con qué.</h2>
+        <p class="lead" data-i18n="ton.lead">Cada tono tiene sus vecinos seguros. Smart Mix los enciende al instante — en la rueda y en tu tabla — para que el siguiente track nunca te agarre fuera de compás.</p>
         <ul class="plain">
-          <li>Pásale el cursor a un tono y sus <b>vecinos seguros se encienden</b> — la regla Camelot de siempre, sin adornos.</li>
-          <li>Un clic, y la biblioteca entera queda <b>filtrada a lo que de verdad mezcla</b>.</li>
-          <li>Detección entrenada contra <b>737 etiquetas profesionales</b> de tiendas — no contra datos inventados.</li>
+          <li data-i18n="ton.li1">Pásale el cursor a un tono y sus <b>vecinos seguros se encienden</b> — la regla Camelot de siempre, sin adornos.</li>
+          <li data-i18n="ton.li2">Un clic, y la biblioteca entera queda <b>filtrada a lo que de verdad mezcla</b>.</li>
+          <li data-i18n="ton.li3">Detección entrenada contra <b>737 etiquetas profesionales</b> de tiendas — no contra datos inventados.</li>
         </ul>
       </div>
       <div class="wheelbox">
-        <svg id="wheel" viewBox="0 0 800 800" role="img" aria-label="Rueda armónica Camelot interactiva: anillo interior de menores 1A a 12A, anillo exterior de mayores 1B a 12B"></svg>
+        <svg id="wheel" viewBox="0 0 800 800" role="img" aria-label="Rueda armónica Camelot interactiva: anillo interior de menores 1A a 12A, anillo exterior de mayores 1B a 12B" data-i18n-aria-label="ton.wheel_aria"></svg>
         <div class="kchips" id="kchips" hidden></div>
-        <p class="wheel-hint" id="wheelhint">Tócale un tono — sus vecinos seguros se encienden</p>
+        <p class="wheel-hint" id="wheelhint" data-i18n="ton.hint">Tócale un tono — sus vecinos seguros se encienden</p>
       </div>
     </div>
   </div>
@@ -247,18 +268,18 @@ footer a:hover{color:var(--lavanda)}
   <div class="wrap">
     <div class="duo flip">
       <div class="txt">
-        <p class="eyebrow">Todo el análisis</p>
-        <h2>Una pasada.<br>Todo lo que necesitas en la cabina.</h2>
-        <p class="lead">BPM con rejilla sólida, energía 1–10 por segmentos, LUFS para saber qué tan fuerte viene cada pista, cues anclados a beats reales y waveform por bandas. Portadas incluidas — si tu archivo trae arte, aparece.</p>
+        <p class="eyebrow" data-i18n="ana.eyebrow">Todo el análisis</p>
+        <h2 data-i18n="ana.h2">Una pasada.<br>Todo lo que necesitas en la cabina.</h2>
+        <p class="lead" data-i18n="ana.lead">BPM con rejilla sólida, energía 1–10 por segmentos, LUFS para saber qué tan fuerte viene cada pista, cues anclados a beats reales y waveform por bandas. Portadas incluidas — si tu archivo trae arte, aparece.</p>
         <ul class="plain">
-          <li><b>BPM/beatgrid</b> — 100% bajo 0.3 BPM contra referencia; fase 0.3 ms.</li>
-          <li><b>Energía</b> — global y por segmento, con el mismo gradiente en lista y player.</li>
-          <li><b>LUFS BS.1770-4</b> — con MAE 0.040 LU. Nada de sorpresas de volumen.</li>
-          <li><b>Cues inteligentes</b> — hasta 8, en segmentos de energía, no en tiempos redondos.</li>
+          <li data-i18n="ana.li1"><b>BPM/beatgrid</b> — 100% bajo 0.3 BPM contra referencia; fase 0.3 ms.</li>
+          <li data-i18n="ana.li2"><b>Energía</b> — global y por segmento, con el mismo gradiente en lista y player.</li>
+          <li data-i18n="ana.li3"><b>LUFS BS.1770-4</b> — con MAE 0.040 LU. Nada de sorpresas de volumen.</li>
+          <li data-i18n="ana.li4"><b>Cues inteligentes</b> — hasta 8, en segmentos de energía, no en tiempos redondos.</li>
         </ul>
       </div>
       <div class="shot">
-        <img src="assets/table.png" alt="Tabla de biblioteca de Smart Mix con tonalidades en chips, BPM, energía y valoraciones" width="1710" height="674" loading="lazy" decoding="async">
+        <img src="assets/table.png" alt="Tabla de biblioteca de Smart Mix con tonalidades en chips, BPM, energía y valoraciones" data-i18n-alt="ana.shot_alt" width="1710" height="674" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -268,16 +289,16 @@ footer a:hover{color:var(--lavanda)}
   <div class="wrap">
     <div class="duo">
       <div class="txt">
-        <p class="eyebrow">Editor de tags</p>
-        <h2>Tus datos.<br>Corregidos por ti, si quieres.</h2>
-        <p class="lead">Energía editable, valoración, títulos y artistas — en lote. Lo que cambias queda en tu biblioteca; lo que no tocas, intacto. Doble clic en la rola y ya estás editando.</p>
+        <p class="eyebrow" data-i18n="tags.eyebrow">Editor de tags</p>
+        <h2 data-i18n="tags.h2">Tus datos.<br>Corregidos por ti, si quieres.</h2>
+        <p class="lead" data-i18n="tags.lead">Energía editable, valoración, títulos y artistas — en lote. Lo que cambias queda en tu biblioteca; lo que no tocas, intacto. Doble clic en la rola y ya estás editando.</p>
         <ul class="plain">
-          <li>Selección múltiple con <b>shift+clic y Ctrl+A</b> — o click derecho para el menú completo.</li>
-          <li>Edición en lote con <b>vista previa antes de aplicar</b>.</li>
+          <li data-i18n="tags.li1">Selección múltiple con <b>shift+clic y Ctrl+A</b> — o click derecho para el menú completo.</li>
+          <li data-i18n="tags.li2">Edición en lote con <b>vista previa antes de aplicar</b>.</li>
         </ul>
       </div>
       <div class="shot">
-        <img src="assets/editor_drawer.png" alt="Editor de tags de Smart Mix: título, artista, tonalidad, BPM, energía y valoración editables en un panel lateral" width="1920" height="1080" loading="lazy" decoding="async">
+        <img src="assets/editor_drawer.png" alt="Editor de tags de Smart Mix: título, artista, tonalidad, BPM, energía y valoración editables en un panel lateral" data-i18n-alt="tags.shot_alt" width="1920" height="1080" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -285,41 +306,41 @@ footer a:hover{color:var(--lavanda)}
 
 <section id="workflows" class="alt">
   <div class="wrap">
-    <p class="eyebrow">Un flujo, seis salidas</p>
-    <h2>Importa. Analiza. Exporta a donde toques.</h2>
-    <p class="lead">Una sola biblioteca verificada alimenta todos los formatos. Tu USB sale listo para cualquier cabina, sin re-trabajar nada.</p>
+    <p class="eyebrow" data-i18n="wf.eyebrow">Un flujo, seis salidas</p>
+    <h2 data-i18n="wf.h2">Importa. Analiza. Exporta a donde toques.</h2>
+    <p class="lead" data-i18n="wf.lead">Una sola biblioteca verificada alimenta todos los formatos. Tu USB sale listo para cualquier cabina, sin re-trabajar nada.</p>
     <div class="pillars">
       <div class="pillar">
         <div class="pic">
           <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="10.5" fill="none" stroke="#DDC9FF" stroke-width="2"/><circle cx="13" cy="13" r="3" fill="none" stroke="#DDC9FF" stroke-width="2"/><circle cx="13" cy="13" r="1.1" fill="#DDC9FF"/></svg>
         </div>
-        <h3>Para DJs</h3>
-        <p>Gratis y open source (Apache-2.0). Sin cuentas, sin telemetría, sin letra chica: tu música vive en tu disco, y el programa se decide con la gente que lo usa en sets reales.</p>
+        <h3 data-i18n="wf.p1h">Para DJs</h3>
+        <p data-i18n="wf.p1">Gratis y open source (Apache-2.0). Sin cuentas, sin telemetría, sin letra chica: tu música vive en tu disco, y el programa se decide con la gente que lo usa en sets reales.</p>
       </div>
       <div class="pillar">
         <div class="pic">
           <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="11" fill="none" stroke="#1FD3FA" stroke-width="1.6" stroke-dasharray="3.5 2.4"/><circle cx="13" cy="13" r="6.8" fill="none" stroke="#DDC9FF" stroke-width="1.6" stroke-dasharray="2.6 1.8"/><circle cx="13" cy="13" r="1.4" fill="#DDC9FF"/></svg>
         </div>
-        <h3>Mezcla armónica</h3>
-        <p>La rueda Camelot de siempre, pero conectada a tu biblioteca real: tono, vecinos seguros y filtro en un solo gesto. La detección que la alimenta está medida contra etiquetas de tienda.</p>
+        <h3 data-i18n="wf.p2h">Mezcla armónica</h3>
+        <p data-i18n="wf.p2">La rueda Camelot de siempre, pero conectada a tu biblioteca real: tono, vecinos seguros y filtro en un solo gesto. La detección que la alimenta está medida contra etiquetas de tienda.</p>
       </div>
       <div class="pillar">
         <div class="pic">
           <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><path d="M4 9h14v12H4z" fill="none" stroke="#DDC9FF" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9V5h13v12h-4" fill="none" stroke="#DDC9FF" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 15.5h7M7.5 12h7" stroke="#1FD3FA" stroke-width="1.8" stroke-linecap="round"/></svg>
         </div>
-        <h3>Workflows</h3>
-        <p>Analiza una vez, exporta a donde toques. Los seis formatos se generan desde la misma biblioteca verificada:</p>
+        <h3 data-i18n="wf.p3h">Workflows</h3>
+        <p data-i18n="wf.p3">Analiza una vez, exporta a donde toques. Los seis formatos se generan desde la misma biblioteca verificada:</p>
         <div class="mini-chips">
-          <span class="mchip"><b>Rekordbox</b> · XML</span>
-          <span class="mchip"><b>Traktor</b> · NML</span>
-          <span class="mchip"><b>Engine DJ</b> · EngineLibrary</span>
-          <span class="mchip"><b>Serato</b> · crates</span>
-          <span class="mchip"><b>CSV</b> · biblioteca</span>
-          <span class="mchip"><b>M3U</b> · playlists</span>
+          <span class="mchip" data-i18n="wf.c1"><b>Rekordbox</b> · XML</span>
+          <span class="mchip" data-i18n="wf.c2"><b>Traktor</b> · NML</span>
+          <span class="mchip" data-i18n="wf.c3"><b>Engine DJ</b> · EngineLibrary</span>
+          <span class="mchip" data-i18n="wf.c4"><b>Serato</b> · crates</span>
+          <span class="mchip" data-i18n="wf.c5"><b>CSV</b> · biblioteca</span>
+          <span class="mchip" data-i18n="wf.c6"><b>M3U</b> · playlists</span>
         </div>
       </div>
     </div>
-    <p class="interop-note">Cada formato pasa una corrida E2E con biblioteca real (691/691 pistas, conteos verificados). El import en vivo se sigue validando — <a href="raise-a-bug-report/">si en tu equipo no entra bien, repórtalo</a> y lo cazamos.</p>
+    <p class="interop-note" data-i18n="wf.note">Cada formato pasa una corrida E2E con biblioteca real (691/691 pistas, conteos verificados). El import en vivo se sigue validando — <a href="raise-a-bug-report/">si en tu equipo no entra bien, repórtalo</a> y lo cazamos.</p>
   </div>
 </section>
 
@@ -327,18 +348,18 @@ footer a:hover{color:var(--lavanda)}
   <div class="wrap">
     <div class="duo">
       <div class="txt">
-        <p class="eyebrow">La comunidad manda</p>
-        <h2>Gratis. Punto.</h2>
-        <p class="lead">Sin versión "pro" escondida, sin telemetría, sin cuenta obligatoria. Smart Mix es Apache-2.0 y se decide con la gente que lo usa en sets reales. Pruébalo en tu próxima tocada y cuéntanos qué le falta.</p>
+        <p class="eyebrow" data-i18n="free.eyebrow">La comunidad manda</p>
+        <h2 data-i18n="free.h2">Gratis. Punto.</h2>
+        <p class="lead" data-i18n="free.lead">Sin versión "pro" escondida, sin telemetría, sin cuenta obligatoria. Smart Mix es Apache-2.0 y se decide con la gente que lo usa en sets reales. Pruébalo en tu próxima tocada y cuéntanos qué le falta.</p>
         <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:22px">
-          <a class="btn ghost" href="https://github.com/avant-garden-music/smart-mix-desktop/issues">Sugerir una mejora</a>
-          <a class="btn ghost" href="https://github.com/avant-garden-music/smart-mix-desktop">Dale una estrella ★</a>
+          <a class="btn ghost" href="https://github.com/avant-garden-music/smart-mix-desktop/issues" data-i18n="free.btn1">Sugerir una mejora</a>
+          <a class="btn ghost" href="https://github.com/avant-garden-music/smart-mix-desktop" data-i18n="free.btn2">Dale una estrella ★</a>
         </div>
       </div>
       <div class="bug-card">
-        <h3>¿Se portó feo el programa?</h3>
-        <p>Levanta un issue en GitHub y lo revisamos. No necesitas saber nada de código — la guía va paso a paso:</p>
-        <a class="btn" href="raise-a-bug-report/">Cómo levantar un issue →</a>
+        <h3 data-i18n="bug.h3">¿Se portó feo el programa?</h3>
+        <p data-i18n="bug.p">Levanta un issue en GitHub y lo revisamos. No necesitas saber nada de código — la guía va paso a paso:</p>
+        <a class="btn" href="raise-a-bug-report/" data-i18n="bug.btn">Cómo levantar un issue →</a>
       </div>
     </div>
   </div>
@@ -347,17 +368,600 @@ footer a:hover{color:var(--lavanda)}
 <footer>
   <div class="wrap">
     <div class="flogo">
-      <a href="#" aria-label="Smart Mix — inicio">
+      <a href="#" aria-label="Smart Mix — inicio" data-i18n-aria-label="brand.home">
         <svg class="logo" viewBox="0 0 1600 360" role="img" aria-hidden="true" focusable="false"><path d="M511.932 264.007C554.715 264.444 595.766 280.966 626.924 310.288C660.396 341.165 680.148 384.133 681.792 429.642C683.54 475.307 666.873 519.761 635.535 553.022C602.12 589.004 560.685 605.824 512.057 607.581L511.978 760.168C468.805 759.794 427.352 743.196 395.852 713.67C362.557 681.969 343.345 638.254 342.505 592.289C340.731 496.628 416.154 417.723 512.001 415.984L511.932 264.007Z M512.261 416.279C525.697 416.907 534.703 421.243 544.708 430.02C563.674 450.465 564.034 479.742 543.105 499.36C534.095 507.805 524.111 510.753 512.018 511.919C512.153 480.168 511.835 447.946 512.261 416.279Z M512.057 607.581C487.354 606.97 467.418 587.689 465.565 563.127C464.694 550.331 468.986 537.719 477.481 528.11C486.39 518 498.7 512.688 512.018 511.919L512.057 607.581Z" fill="#DDC9FF" fill-rule="evenodd" clip-rule="evenodd" transform="translate(-71.8546 -47.0619) scale(0.443404)"/><path d="M336 -19Q237 -19 169.0 12.5Q101 44 66.0 98.5Q31 153 31 224H190Q190 196 205.5 172.0Q221 148 253.0 133.5Q285 119 336 119Q382 119 413.0 131.0Q444 143 460.0 164.5Q476 186 476 214Q476 249 446.0 269.5Q416 290 349 296L294 301Q185 310 120.0 369.0Q55 428 55 525Q55 595 88.5 646.0Q122 697 182.0 724.5Q242 752 324 752Q410 752 471.5 722.5Q533 693 566.0 639.5Q599 586 599 514H439Q439 541 426.0 563.5Q413 586 387.5 600.0Q362 614 324 614Q288 614 263.5 602.0Q239 590 227.0 569.5Q215 549 215 525Q215 494 237.0 471.0Q259 448 309 444L365 439Q445 432 506.0 404.5Q567 377 601.5 329.5Q636 282 636 214Q636 144 599.5 91.5Q563 39 496.0 10.0Q429 -19 336 -19Z" fill="#E5E2E1" transform="translate(420.0000 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V730H308L475 320H494L659 730H889V0H727V623L750 621L557 148H401L207 621L232 623V0Z" fill="#E5E2E1" transform="translate(532.5616 235.0000) scale(0.150685 -0.150685)"/><path d="M13 0 254 730H519L769 0H599L397 617L449 596H320L374 617L177 0ZM196 181 246 317H532L583 181Z" fill="#E5E2E1" transform="translate(690.9315 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V736H246V0ZM525 0 311 314H491L715 0ZM202 234V363H382Q418 363 444.5 377.5Q471 392 485.5 418.5Q500 445 500 480Q500 515 485.5 541.5Q471 568 444.5 582.5Q418 597 382 597H202V736H369Q460 736 527.0 708.5Q594 681 630.0 627.0Q666 573 666 491V475Q666 394 629.5 340.5Q593 287 526.5 260.5Q460 234 369 234Z" fill="#E5E2E1" transform="translate(820.8219 235.0000) scale(0.150685 -0.150685)"/><path d="M227 0V607H391V0ZM22 587V730H597V587Z" fill="#E5E2E1" transform="translate(942.8767 235.0000) scale(0.150685 -0.150685)"/><path d="M82 0V730H308L475 320H494L659 730H889V0H727V623L750 621L557 148H401L207 621L232 623V0Z" fill="#E5E2E1" transform="translate(1091.7534 235.0000) scale(0.150685 -0.150685)"/><path d="M84 0V730H248V0Z" fill="#E5E2E1" transform="translate(1250.1233 235.0000) scale(0.150685 -0.150685)"/><path d="M9 0 258 389 260 372 30 730H210L352 502H375L515 730H690L459 370L456 386L713 0H532L366 258H342L184 0Z" fill="#E5E2E1" transform="translate(1312.2055 235.0000) scale(0.150685 -0.150685)"/></svg>
       </a>
     </div>
     <div class="frow">
-      <span>© 2026 Avant Garden Music · Smart Mix es software libre bajo Apache-2.0</span>
-      <span><a href="https://github.com/avant-garden-music/smart-mix-desktop">GitHub</a> · <a href="raise-a-bug-report/">Reportar bug</a> · <a href="https://github.com/avant-garden-music/smart-mix-desktop/releases">Descargas</a></span>
+      <span data-i18n="footer.license">© 2026 Avant Garden Music · Smart Mix es software libre bajo Apache-2.0</span>
+      <span><a href="https://github.com/avant-garden-music/smart-mix-desktop">GitHub</a> · <a href="raise-a-bug-report/" data-i18n="footer.bug">Reportar bug</a> · <a href="https://github.com/avant-garden-music/smart-mix-desktop/releases" data-i18n="footer.downloads">Descargas</a></span>
     </div>
   </div>
 </footer>
 
+<script>
+/* i18n — 7 idiomas (es/en/fr/de/it/pt/nl): diccionario embebido, autodetección
+   via navigator.languages (primer match; fallback 'en'), persistencia en
+   localStorage 'sm_lang' (el dropdown manda). Re-render sin recarga. */
+window.I18N = {
+ "es": {
+  "_meta.title": "Smart Mix — Análisis armónico para DJs · Avant Garden Music",
+  "_meta.desc": "Tonalidad, BPM, energía, cues y export a Rekordbox, Traktor, Engine DJ y Serato. Gratis y open source.",
+  "lang.label": "Idioma",
+  "brand.home": "Smart Mix — inicio",
+  "nav.harmonic": "Mezcla armónica",
+  "nav.analysis": "Análisis",
+  "nav.editor": "Editor",
+  "nav.export": "Export",
+  "nav.free": "Gratis",
+  "dl.free": "Descargar gratis",
+  "dl.for": "Descargar para ",
+  "dl.choose_os": "Elegir sistema operativo",
+  "dl.cta_prefix": "Descargar v0.2.1 — ",
+  "hero.title": "Toda tu música, analizada<br>y <span class=\"hl\">lista para el set</span>.",
+  "hero.sub": "Smart Mix analiza tu biblioteca completa — tonalidad Camelot, BPM, energía, volumen y cues — y la deja lista para exportar a <b>Rekordbox, Traktor, Engine DJ o Serato</b>. Sin manual, sin suscripción, sin letras chiquitas.",
+  "hero.meta": "Gratis y open source (<b>Apache-2.0</b>) · instala sin permisos de admin · hecho por DJs, <b>para DJs</b>",
+  "hero.shot_alt": "Smart Mix con su barra de título propia, el reproductor con waveform y cues, la rueda armónica y la biblioteca de 691 pistas",
+  "strip.k1": "<b>88.7%</b>tonalidad exacta, medida contra etiquetas de tienda",
+  "strip.k2": "<b>&lt;0.3 BPM</b>de error en beatgrid, verificado",
+  "strip.k3": "<b>110 ms</b>por pista — bibliotecas de miles, en minutos",
+  "strip.k4": "<b>6</b>formatos de export con corrida E2E real",
+  "ton.eyebrow": "Mezcla armónica",
+  "ton.h2": "Deja de adivinar.<br>La rueda te dice qué va con qué.",
+  "ton.lead": "Cada tono tiene sus vecinos seguros. Smart Mix los enciende al instante — en la rueda y en tu tabla — para que el siguiente track nunca te agarre fuera de compás.",
+  "ton.li1": "Pásale el cursor a un tono y sus <b>vecinos seguros se encienden</b> — la regla Camelot de siempre, sin adornos.",
+  "ton.li2": "Un clic, y la biblioteca entera queda <b>filtrada a lo que de verdad mezcla</b>.",
+  "ton.li3": "Detección entrenada contra <b>737 etiquetas profesionales</b> de tiendas — no contra datos inventados.",
+  "ton.wheel_aria": "Rueda armónica Camelot interactiva: anillo interior de menores 1A a 12A, anillo exterior de mayores 1B a 12B",
+  "ton.hint": "Tócale un tono — sus vecinos seguros se encienden",
+  "wheel.center": "MEZCLA SEGURO",
+  "wheel.major": " (mayor)",
+  "wheel.minor": " (menor)",
+  "wheel.clear": "Limpiar selección",
+  "ana.eyebrow": "Todo el análisis",
+  "ana.h2": "Una pasada.<br>Todo lo que necesitas en la cabina.",
+  "ana.lead": "BPM con rejilla sólida, energía 1–10 por segmentos, LUFS para saber qué tan fuerte viene cada pista, cues anclados a beats reales y waveform por bandas. Portadas incluidas — si tu archivo trae arte, aparece.",
+  "ana.li1": "<b>BPM/beatgrid</b> — 100% bajo 0.3 BPM contra referencia; fase 0.3 ms.",
+  "ana.li2": "<b>Energía</b> — global y por segmento, con el mismo gradiente en lista y player.",
+  "ana.li3": "<b>LUFS BS.1770-4</b> — con MAE 0.040 LU. Nada de sorpresas de volumen.",
+  "ana.li4": "<b>Cues inteligentes</b> — hasta 8, en segmentos de energía, no en tiempos redondos.",
+  "ana.shot_alt": "Tabla de biblioteca de Smart Mix con tonalidades en chips, BPM, energía y valoraciones",
+  "tags.eyebrow": "Editor de tags",
+  "tags.h2": "Tus datos.<br>Corregidos por ti, si quieres.",
+  "tags.lead": "Energía editable, valoración, títulos y artistas — en lote. Lo que cambias queda en tu biblioteca; lo que no tocas, intacto. Doble clic en la rola y ya estás editando.",
+  "tags.li1": "Selección múltiple con <b>shift+clic y Ctrl+A</b> — o click derecho para el menú completo.",
+  "tags.li2": "Edición en lote con <b>vista previa antes de aplicar</b>.",
+  "tags.shot_alt": "Editor de tags de Smart Mix: título, artista, tonalidad, BPM, energía y valoración editables en un panel lateral",
+  "wf.eyebrow": "Un flujo, seis salidas",
+  "wf.h2": "Importa. Analiza. Exporta a donde toques.",
+  "wf.lead": "Una sola biblioteca verificada alimenta todos los formatos. Tu USB sale listo para cualquier cabina, sin re-trabajar nada.",
+  "wf.p1h": "Para DJs",
+  "wf.p1": "Gratis y open source (Apache-2.0). Sin cuentas, sin telemetría, sin letra chica: tu música vive en tu disco, y el programa se decide con la gente que lo usa en sets reales.",
+  "wf.p2h": "Mezcla armónica",
+  "wf.p2": "La rueda Camelot de siempre, pero conectada a tu biblioteca real: tono, vecinos seguros y filtro en un solo gesto. La detección que la alimenta está medida contra etiquetas de tienda.",
+  "wf.p3h": "Workflows",
+  "wf.p3": "Analiza una vez, exporta a donde toques. Los seis formatos se generan desde la misma biblioteca verificada:",
+  "wf.c1": "<b>Rekordbox</b> · XML",
+  "wf.c2": "<b>Traktor</b> · NML",
+  "wf.c3": "<b>Engine DJ</b> · EngineLibrary",
+  "wf.c4": "<b>Serato</b> · crates",
+  "wf.c5": "<b>CSV</b> · biblioteca",
+  "wf.c6": "<b>M3U</b> · playlists",
+  "wf.note": "Cada formato pasa una corrida E2E con biblioteca real (691/691 pistas, conteos verificados). El import en vivo se sigue validando — <a href=\"raise-a-bug-report/\">si en tu equipo no entra bien, repórtalo</a> y lo cazamos.",
+  "free.eyebrow": "La comunidad manda",
+  "free.h2": "Gratis. Punto.",
+  "free.lead": "Sin versión \"pro\" escondida, sin telemetría, sin cuenta obligatoria. Smart Mix es Apache-2.0 y se decide con la gente que lo usa en sets reales. Pruébalo en tu próxima tocada y cuéntanos qué le falta.",
+  "free.btn1": "Sugerir una mejora",
+  "free.btn2": "Dale una estrella ★",
+  "bug.h3": "¿Se portó feo el programa?",
+  "bug.p": "Levanta un issue en GitHub y lo revisamos. No necesitas saber nada de código — la guía va paso a paso:",
+  "bug.btn": "Cómo levantar un issue →",
+  "footer.license": "© 2026 Avant Garden Music · Smart Mix es software libre bajo Apache-2.0",
+  "footer.bug": "Reportar bug",
+  "footer.downloads": "Descargas"
+ },
+ "en": {
+  "_meta.title": "Smart Mix — Harmonic analysis for DJs · Avant Garden Music",
+  "_meta.desc": "Key, BPM, energy, cues and export to Rekordbox, Traktor, Engine DJ and Serato. Free and open source.",
+  "lang.label": "Language",
+  "brand.home": "Smart Mix — home",
+  "nav.harmonic": "Harmonic mixing",
+  "nav.analysis": "Analysis",
+  "nav.editor": "Editor",
+  "nav.export": "Export",
+  "nav.free": "Free",
+  "dl.free": "Free download",
+  "dl.for": "Download for ",
+  "dl.choose_os": "Choose operating system",
+  "dl.cta_prefix": "Download v0.2.1 — ",
+  "hero.title": "All your music, analyzed<br>and <span class=\"hl\">ready for the set</span>.",
+  "hero.sub": "Smart Mix analyzes your entire library — Camelot key, BPM, energy, volume and cues — and leaves it ready to export to <b>Rekordbox, Traktor, Engine DJ or Serato</b>. No manual, no subscription, no fine print.",
+  "hero.meta": "Free and open source (<b>Apache-2.0</b>) · installs without admin rights · built by DJs, <b>for DJs</b>",
+  "hero.shot_alt": "Smart Mix with its own title bar, the player with waveform and cues, the harmonic wheel and the 691-track library",
+  "strip.k1": "<b>88.7%</b>exact key, measured against store labels",
+  "strip.k2": "<b>&lt;0.3 BPM</b>beatgrid error, verified",
+  "strip.k3": "<b>110 ms</b>per track — libraries of thousands, in minutes",
+  "strip.k4": "<b>6</b>export formats with a real E2E run",
+  "ton.eyebrow": "Harmonic mixing",
+  "ton.h2": "Stop guessing.<br>The wheel tells you what goes with what.",
+  "ton.lead": "Every key has its safe neighbors. Smart Mix lights them up instantly — on the wheel and in your table — so your next mix never clashes.",
+  "ton.li1": "Hover over a key and its <b>safe neighbors light up</b> — the same old Camelot rule, no frills.",
+  "ton.li2": "One click and the whole library is <b>filtered down to what actually mixes</b>.",
+  "ton.li3": "Detection trained against <b>737 professional store labels</b> — not against made-up data.",
+  "ton.wheel_aria": "Interactive Camelot harmonic wheel: inner ring of minor keys 1A to 12A, outer ring of major keys 1B to 12B",
+  "ton.hint": "Touch a key — its safe neighbors light up",
+  "wheel.center": "SAFE TO MIX",
+  "wheel.major": " (major)",
+  "wheel.minor": " (minor)",
+  "wheel.clear": "Clear selection",
+  "ana.eyebrow": "Full analysis",
+  "ana.h2": "One pass.<br>Everything you need in the booth.",
+  "ana.lead": "BPM with a solid grid, 1–10 energy per segment, LUFS so you know how loud each track really comes in, cues anchored to real beats, and banded waveforms. Artwork included — if your file has art, it shows up.",
+  "ana.li1": "<b>BPM/beatgrid</b> — 100% under 0.3 BPM against reference; 0.3 ms phase.",
+  "ana.li2": "<b>Energy</b> — global and per segment, with the same gradient in list and player.",
+  "ana.li3": "<b>LUFS BS.1770-4</b> — with 0.040 LU MAE. No volume surprises.",
+  "ana.li4": "<b>Smart cues</b> — up to 8, on energy segments, not round numbers.",
+  "ana.shot_alt": "Smart Mix library table with keys as chips, BPM, energy and ratings",
+  "tags.eyebrow": "Tag editor",
+  "tags.h2": "Your data.<br>Fixed by you, if you want.",
+  "tags.lead": "Editable energy, ratings, titles and artists — in bulk. What you change lands in your library; what you don’t touch stays intact. Double-click a track and you’re editing.",
+  "tags.li1": "Multi-select with <b>shift+click and Ctrl+A</b> — or right-click for the full menu.",
+  "tags.li2": "Batch editing with <b>a preview before applying</b>.",
+  "tags.shot_alt": "Smart Mix tag editor: title, artist, key, BPM, energy and rating editable in a side panel",
+  "wf.eyebrow": "One flow, six outputs",
+  "wf.h2": "Import. Analyze. Export wherever you play.",
+  "wf.lead": "One verified library feeds every format. Your USB comes out ready for any booth, nothing re-worked.",
+  "wf.p1h": "For DJs",
+  "wf.p1": "Free and open source (Apache-2.0). No accounts, no telemetry, no fine print: your music lives on your disk, and the program is shaped by the people who play it in real sets.",
+  "wf.p2h": "Harmonic mixing",
+  "wf.p2": "The Camelot wheel you know, but wired to your real library: key, safe neighbors and filter in a single move. The detection behind it is measured against store labels.",
+  "wf.p3h": "Workflows",
+  "wf.p3": "Analyze once, export wherever you play. The six formats are all generated from the same verified library:",
+  "wf.c1": "<b>Rekordbox</b> · XML",
+  "wf.c2": "<b>Traktor</b> · NML",
+  "wf.c3": "<b>Engine DJ</b> · EngineLibrary",
+  "wf.c4": "<b>Serato</b> · crates",
+  "wf.c5": "<b>CSV</b> · library",
+  "wf.c6": "<b>M3U</b> · playlists",
+  "wf.note": "Every format goes through an E2E run with a real library (691/691 tracks, verified counts). Live import is still being validated — <a href=\"raise-a-bug-report/\">if it doesn’t load right on your gear, report it</a> and we’ll hunt it down.",
+  "free.eyebrow": "The community calls the shots",
+  "free.h2": "Free. Period.",
+  "free.lead": "No hidden \"pro\" tier, no telemetry, no mandatory account. Smart Mix is Apache-2.0 and shaped by the people who play it in real sets. Take it for a spin at your next gig and tell us what’s missing.",
+  "free.btn1": "Suggest an improvement",
+  "free.btn2": "Leave a star ★",
+  "bug.h3": "App acting up?",
+  "bug.p": "Open an issue on GitHub and we’ll take a look. You don’t need to know anything about code — the guide walks you through:",
+  "bug.btn": "How to open an issue →",
+  "footer.license": "© 2026 Avant Garden Music · Smart Mix is free software under Apache-2.0",
+  "footer.bug": "Report a bug",
+  "footer.downloads": "Downloads"
+ },
+ "fr": {
+  "_meta.title": "Smart Mix — Analyse harmonique pour DJ · Avant Garden Music",
+  "_meta.desc": "Tonalité, BPM, énergie, cues et export vers Rekordbox, Traktor, Engine DJ et Serato. Gratuit et open source.",
+  "lang.label": "Langue",
+  "brand.home": "Smart Mix — accueil",
+  "nav.harmonic": "Mix harmonique",
+  "nav.analysis": "Analyse",
+  "nav.editor": "Éditeur",
+  "nav.export": "Export",
+  "nav.free": "Gratuit",
+  "dl.free": "Téléchargement gratuit",
+  "dl.for": "Télécharger pour ",
+  "dl.choose_os": "Choisir le système d'exploitation",
+  "dl.cta_prefix": "Télécharger v0.2.1 — ",
+  "hero.title": "Toute votre musique, analysée<br>et <span class=\"hl\">prête pour le set</span>.",
+  "hero.sub": "Smart Mix analyse toute votre bibliothèque — tonalité Camelot, BPM, énergie, volume et cues — et vous la rend prête à exporter vers <b>Rekordbox, Traktor, Engine DJ ou Serato</b>. Sans manuel, sans abonnement, sans astérisques.",
+  "hero.meta": "Gratuit et open source (<b>Apache-2.0</b>) · s'installe sans droits admin · conçu par des DJ, <b>pour des DJ</b>",
+  "hero.shot_alt": "Smart Mix avec sa barre de titre maison, le lecteur avec waveform et cues, la roue harmonique et la bibliothèque de 691 pistes",
+  "strip.k1": "<b>88.7%</b>tonalité exacte, mesurée contre des étiquettes de boutique",
+  "strip.k2": "<b>&lt;0.3 BPM</b>d'erreur de beatgrid, vérifié",
+  "strip.k3": "<b>110 ms</b>par piste — des bibliothèques de milliers, en minutes",
+  "strip.k4": "<b>6</b>formats d'export validés par un run E2E réel",
+  "ton.eyebrow": "Mix harmonique",
+  "ton.h2": "Arrêtez de deviner.<br>La roue vous dit ce qui va avec quoi.",
+  "ton.lead": "Chaque tonalité a ses voisines sûres. Smart Mix les allume à l'instant — sur la roue et dans votre table — pour que le prochain track ne vous prenne jamais à contretemps.",
+  "ton.li1": "Survolez une tonalité et ses <b>voisines sûres s'allument</b> — la règle Camelot de toujours, sans fioritures.",
+  "ton.li2": "Un clic, et toute la bibliothèque est <b>filtrée sur ce qui mixe vraiment</b>.",
+  "ton.li3": "Détection entraînée contre <b>737 étiquettes professionnelles</b> de boutiques — pas contre des données inventées.",
+  "ton.wheel_aria": "Roue harmonique Camelot interactive : anneau intérieur des mineures 1A à 12A, anneau extérieur des majeures 1B à 12B",
+  "ton.hint": "Touchez une tonalité — ses voisines sûres s'allument",
+  "wheel.center": "MIX SANS RISQUE",
+  "wheel.major": " (majeur)",
+  "wheel.minor": " (mineur)",
+  "wheel.clear": "Effacer la sélection",
+  "ana.eyebrow": "Toute l'analyse",
+  "ana.h2": "Une seule passe.<br>Tout ce qu’il vous faut en cabine.",
+  "ana.lead": "BPM avec grille solide, énergie 1–10 par segments, LUFS pour savoir à quel point chaque piste arrive fort, cues ancrés sur de vrais beats et waveform par bandes. Pochettes incluses — si votre fichier contient un artwork, il s'affiche.",
+  "ana.li1": "<b>BPM/beatgrid</b> — 100% sous 0.3 BPM contre référence ; phase 0.3 ms.",
+  "ana.li2": "<b>Énergie</b> — globale et par segment, avec le même dégradé en liste et lecteur.",
+  "ana.li3": "<b>LUFS BS.1770-4</b> — avec MAE 0.040 LU. Aucune surprise de volume.",
+  "ana.li4": "<b>Cues intelligents</b> — jusqu'à 8, sur des segments d'énergie, pas sur des temps ronds.",
+  "ana.shot_alt": "Table de bibliothèque Smart Mix avec tonalités en chips, BPM, énergie et notes",
+  "tags.eyebrow": "Éditeur de tags",
+  "tags.h2": "Vos données.<br>Corrigées par vous, si vous voulez.",
+  "tags.lead": "Énergie modifiable, note, titres et artistes — en lot. Ce que vous changez reste dans votre bibliothèque ; ce que vous ne touchez pas, intact. Double-clic sur la piste et vous éditez.",
+  "tags.li1": "Sélection multiple avec <b>shift+clic et Ctrl+A</b> — ou clic droit pour le menu complet.",
+  "tags.li2": "Édition en lot avec <b>aperçu avant application</b>.",
+  "tags.shot_alt": "Éditeur de tags Smart Mix : titre, artiste, tonalité, BPM, énergie et note modifiables dans un panneau latéral",
+  "wf.eyebrow": "Un flux, six sorties",
+  "wf.h2": "Importez. Analysez. Exportez là où vous jouez.",
+  "wf.lead": "Une seule bibliothèque vérifiée alimente tous les formats. Votre clé USB sort prête pour n’importe quelle cabine, sans rien retravailler.",
+  "wf.p1h": "Pour les DJ",
+  "wf.p1": "Gratuit et open source (Apache-2.0). Sans comptes, sans télémétrie, sans astérisques : votre musique vit sur votre disque, et le programme se décide avec ceux qui l'utilisent en sets réels.",
+  "wf.p2h": "Mix harmonique",
+  "wf.p2": "La roue Camelot de toujours, mais branchée sur votre vraie bibliothèque : tonalité, voisines sûres et filtre en un seul geste. La détection qui l'alimente est mesurée contre des étiquettes de boutique.",
+  "wf.p3h": "Workflows",
+  "wf.p3": "Analysez une fois, exportez là où vous jouez. Les six formats se génèrent depuis la même bibliothèque vérifiée :",
+  "wf.c1": "<b>Rekordbox</b> · XML",
+  "wf.c2": "<b>Traktor</b> · NML",
+  "wf.c3": "<b>Engine DJ</b> · EngineLibrary",
+  "wf.c4": "<b>Serato</b> · crates",
+  "wf.c5": "<b>CSV</b> · bibliothèque",
+  "wf.c6": "<b>M3U</b> · playlists",
+  "wf.note": "Chaque format passe un run E2E avec bibliothèque réelle (691/691 pistes, comptes vérifiés). L'import en direct se valide encore — <a href=\"raise-a-bug-report/\">si ça n'entre pas bien chez vous, signalez-le</a> et on le chasse.",
+  "free.eyebrow": "La communauté décide",
+  "free.h2": "Gratuit. Point final.",
+  "free.lead": "Pas de version « pro » cachée, pas de télémétrie, pas de compte obligatoire. Smart Mix est Apache-2.0 et se décide avec ceux qui l’utilisent en sets réels. Testez-le à votre prochain gig et dites-nous ce qui manque.",
+  "free.btn1": "Suggérer une amélioration",
+  "free.btn2": "Laisser une étoile ★",
+  "bug.h3": "Le programme a fait des siennes ?",
+  "bug.p": "Ouvrez un issue sur GitHub et on s'en occupe. Pas besoin de savoir coder — le guide déroule tout pas à pas :",
+  "bug.btn": "Comment ouvrir un issue →",
+  "footer.license": "© 2026 Avant Garden Music · Smart Mix est un logiciel libre sous Apache-2.0",
+  "footer.bug": "Signaler un bug",
+  "footer.downloads": "Téléchargements"
+ },
+ "de": {
+  "_meta.title": "Smart Mix — Harmonische Analyse für DJs · Avant Garden Music",
+  "_meta.desc": "Tonart, BPM, Energie, Cues und Export zu Rekordbox, Traktor, Engine DJ und Serato. Kostenlos und Open Source.",
+  "lang.label": "Sprache",
+  "brand.home": "Smart Mix — Start",
+  "nav.harmonic": "Harmonisches Mixen",
+  "nav.analysis": "Analyse",
+  "nav.editor": "Editor",
+  "nav.export": "Export",
+  "nav.free": "Kostenlos",
+  "dl.free": "Kostenloser Download",
+  "dl.for": "Download für ",
+  "dl.choose_os": "Betriebssystem wählen",
+  "dl.cta_prefix": "Download v0.2.1 — ",
+  "hero.title": "Deine ganze Musik, analysiert<br>und <span class=\"hl\">startklar für den Set</span>.",
+  "hero.sub": "Smart Mix analysiert deine komplette Bibliothek — Camelot-Tonart, BPM, Energie, Lautstärke und Cues — und macht sie startklar für den Export zu <b>Rekordbox, Traktor, Engine DJ oder Serato</b>. Ohne Handbuch, ohne Abo, ohne Kleingedrucktes.",
+  "hero.meta": "Kostenlos und Open Source (<b>Apache-2.0</b>) · installiert ohne Admin-Rechte · von DJs gebaut, <b>für DJs</b>",
+  "hero.shot_alt": "Smart Mix mit eigener Titelleiste, dem Player mit Waveform und Cues, dem harmonischen Rad und der Bibliothek mit 691 Tracks",
+  "strip.k1": "<b>88.7%</b>exakte Tonart, gemessen gegen Shop-Labels",
+  "strip.k2": "<b>&lt;0.3 BPM</b>Beatgrid-Fehler, verifiziert",
+  "strip.k3": "<b>110 ms</b>pro Track — Bibliotheken mit Tausenden, in Minuten",
+  "strip.k4": "<b>6</b>Export-Formate mit echtem E2E-Durchlauf",
+  "ton.eyebrow": "Harmonisches Mixen",
+  "ton.h2": "Raten war gestern.<br>Das Rad sagt dir, was zusammenpasst.",
+  "ton.lead": "Jede Tonart hat ihre sicheren Nachbarn. Smart Mix leuchtet sie sofort auf — im Rad und in deiner Tabelle — damit dich der nächste Track nie kalt erwischt.",
+  "ton.li1": "Fahr mit der Maus über eine Tonart und ihre <b>sicheren Nachbarn leuchten auf</b> — die bewährte Camelot-Regel, ohne Schnörkel.",
+  "ton.li2": "Ein Klick, und die ganze Bibliothek ist <b>auf das gefiltert, was wirklich mixt</b>.",
+  "ton.li3": "Erkennung trainiert gegen <b>737 professionelle Shop-Labels</b> — nicht gegen erfundene Daten.",
+  "ton.wheel_aria": "Interaktives harmonisches Camelot-Rad: innerer Ring Moll 1A bis 12A, äußerer Ring Dur 1B bis 12B",
+  "ton.hint": "Tippe eine Tonart an — ihre sicheren Nachbarn leuchten auf",
+  "wheel.center": "SICHER MIXEN",
+  "wheel.major": " (Dur)",
+  "wheel.minor": " (Moll)",
+  "wheel.clear": "Auswahl aufheben",
+  "ana.eyebrow": "Die komplette Analyse",
+  "ana.h2": "Ein Durchlauf.<br>Alles, was du in der Kabine brauchst.",
+  "ana.lead": "BPM mit solidem Grid, Energie 1–10 pro Segment, LUFS, damit du weißt, wie laut jeder Track wirklich kommt, Cues auf echten Beats verankert und Waveform in Banden. Cover inklusive — hat deine Datei Artwork, taucht es auf.",
+  "ana.li1": "<b>BPM/Beatgrid</b> — 100% unter 0.3 BPM gegen Referenz; Phase 0.3 ms.",
+  "ana.li2": "<b>Energie</b> — global und pro Segment, mit demselben Verlauf in Liste und Player.",
+  "ana.li3": "<b>LUFS BS.1770-4</b> — mit MAE 0.040 LU. Keine Lautstärke-Überraschungen.",
+  "ana.li4": "<b>Smarte Cues</b> — bis zu 8, auf Energiesegmenten, nicht auf runden Zeiten.",
+  "ana.shot_alt": "Smart-Mix-Bibliothekstabelle mit Tonarten als Chips, BPM, Energie und Bewertungen",
+  "tags.eyebrow": "Tag-Editor",
+  "tags.h2": "Deine Daten.<br>Korrigiert von dir, wenn du willst.",
+  "tags.lead": "Energie editierbar, Bewertung, Titel und Künstler — im Stapel. Was du änderst, landet in deiner Bibliothek; was du nicht anfasst, bleibt unberührt. Doppelklick auf den Track und du bearbeitest.",
+  "tags.li1": "Mehrfachauswahl mit <b>Shift+Klick und Ctrl+A</b> — oder Rechtsklick für das komplette Menü.",
+  "tags.li2": "Stapelbearbeitung mit <b>Vorschau vor dem Anwenden</b>.",
+  "tags.shot_alt": "Smart-Mix-Tag-Editor: Titel, Künstler, Tonart, BPM, Energie und Bewertung editierbar in einem Seitenpanel",
+  "wf.eyebrow": "Ein Workflow, sechs Ausgaben",
+  "wf.h2": "Importieren. Analysieren. Exportieren, wo du auflegst.",
+  "wf.lead": "Eine einzige verifizierte Bibliothek speist alle Formate. Dein USB-Stick verlässt das Haus fertig für jede Kabine, ohne dass du etwas nacharbeiten musst.",
+  "wf.p1h": "Für DJs",
+  "wf.p1": "Kostenlos und Open Source (Apache-2.0). Keine Accounts, keine Telemetrie, kein Kleingedrucktes: deine Musik lebt auf deiner Platte, und das Programm wird von den Leuten geprägt, die es in echten Sets spielen.",
+  "wf.p2h": "Harmonisches Mixen",
+  "wf.p2": "Das gewohnte Camelot-Rad, aber gekoppelt an deine echte Bibliothek: Tonart, sichere Nachbarn und Filter in einer Geste. Die Erkennung dahinter ist gegen Shop-Labels gemessen.",
+  "wf.p3h": "Workflows",
+  "wf.p3": "Einmal analysieren, exportieren, wo du auflegst. Die sechs Formate entstehen alle aus derselben verifizierten Bibliothek:",
+  "wf.c1": "<b>Rekordbox</b> · XML",
+  "wf.c2": "<b>Traktor</b> · NML",
+  "wf.c3": "<b>Engine DJ</b> · EngineLibrary",
+  "wf.c4": "<b>Serato</b> · crates",
+  "wf.c5": "<b>CSV</b> · Bibliothek",
+  "wf.c6": "<b>M3U</b> · Playlists",
+  "wf.note": "Jedes Format durchläuft einen E2E-Lauf mit echter Bibliothek (691/691 Tracks, verifizierte Zählerstände). Der Live-Import wird noch validiert — <a href=\"raise-a-bug-report/\">lädt es bei dir nicht sauber, melde es</a>, dann jagen wir es.",
+  "free.eyebrow": "Die Community gibt den Ton an",
+  "free.h2": "Kostenlos. Punkt.",
+  "free.lead": "Keine versteckte „Pro“-Version, keine Telemetrie, kein Pflichtkonto. Smart Mix ist Apache-2.0 und wird von den Leuten geprägt, die es in echten Sets spielen. Nimm es mit zu deinem nächsten Gig und erzähl uns, was fehlt.",
+  "free.btn1": "Verbesserung vorschlagen",
+  "free.btn2": "Stern dalassen ★",
+  "bug.h3": "Hat sich das Programm danebenbenommen?",
+  "bug.p": "Eröffne ein Issue auf GitHub und wir schauen es uns an. Du musst nichts über Code wissen — die Anleitung geht Schritt für Schritt:",
+  "bug.btn": "So eröffnest du ein Issue →",
+  "footer.license": "© 2026 Avant Garden Music · Smart Mix ist freie Software unter Apache-2.0",
+  "footer.bug": "Bug melden",
+  "footer.downloads": "Downloads"
+ },
+ "it": {
+  "_meta.title": "Smart Mix — Analisi armonica per DJ · Avant Garden Music",
+  "_meta.desc": "Tonalità, BPM, energia, cue ed export verso Rekordbox, Traktor, Engine DJ e Serato. Gratis e open source.",
+  "lang.label": "Lingua",
+  "brand.home": "Smart Mix — inizio",
+  "nav.harmonic": "Mix armonico",
+  "nav.analysis": "Analisi",
+  "nav.editor": "Editor",
+  "nav.export": "Export",
+  "nav.free": "Gratis",
+  "dl.free": "Download gratuito",
+  "dl.for": "Scarica per ",
+  "dl.choose_os": "Scegli sistema operativo",
+  "dl.cta_prefix": "Scarica v0.2.1 — ",
+  "hero.title": "Tutta la tua musica, analizzata<br>e <span class=\"hl\">pronta per il set</span>.",
+  "hero.sub": "Smart Mix analizza l'intera libreria — tonalità Camelot, BPM, energia, volume e cue — e te la lascia pronta per esportare su <b>Rekordbox, Traktor, Engine DJ o Serato</b>. Senza manuale, senza abbonamento, senza clausole scritte in piccolo.",
+  "hero.meta": "Gratis e open source (<b>Apache-2.0</b>) · si installa senza permessi di admin · fatto da DJ, <b>per DJ</b>",
+  "hero.shot_alt": "Smart Mix con la sua barra del titolo dedicata, il player con waveform e cue, la ruota armonica e la libreria da 691 tracce",
+  "strip.k1": "<b>88.7%</b>tonalità esatta, misurata contro etichette di negozio",
+  "strip.k2": "<b>&lt;0.3 BPM</b>di errore sul beatgrid, verificato",
+  "strip.k3": "<b>110 ms</b>per traccia — librerie di migliaia, in minuti",
+  "strip.k4": "<b>6</b>formati di export con una corsa E2E reale",
+  "ton.eyebrow": "Mix armonico",
+  "ton.h2": "Smetti di tirare a indovinare.<br>La ruota ti dice cosa va con cosa.",
+  "ton.lead": "Ogni tonalità ha i suoi vicini sicuri. Smart Mix li accende all’istante — nella ruota e nella tua tabella — così il prossimo track non ti becca mai fuori tempo.",
+  "ton.li1": "Passa il cursore su una tonalità e i suoi <b>vicini sicuri si accendono</b> — la solita regola Camelot, senza fronzoli.",
+  "ton.li2": "Un clic, e l’intera libreria resta <b>filtrata su ciò che mixa davvero</b>.",
+  "ton.li3": "Rilevamento addestrato contro <b>737 etichette professionali</b> di negozi — non contro dati inventati.",
+  "ton.wheel_aria": "Ruota armonica Camelot interattiva: anello interno delle minori da 1A a 12A, anello esterno delle maggiori da 1B a 12B",
+  "ton.hint": "Tocca una tonalità — i suoi vicini sicuri si accendono",
+  "wheel.center": "MIX SICURO",
+  "wheel.major": " (maggiore)",
+  "wheel.minor": " (minore)",
+  "wheel.clear": "Cancella selezione",
+  "ana.eyebrow": "Tutta l’analisi",
+  "ana.h2": "Una passata.<br>Tutto ciò che ti serve in cabina.",
+  "ana.lead": "BPM con griglia solida, energia 1–10 per segmenti, LUFS per sapere quanto forte arriva ogni traccia, cue ancorati a beat reali e waveform per bande. Copertine incluse — se il tuo file ha artwork, appare.",
+  "ana.li1": "<b>BPM/beatgrid</b> — 100% sotto 0.3 BPM contro riferimento; fase 0.3 ms.",
+  "ana.li2": "<b>Energia</b> — globale e per segmento, con lo stesso gradiente in lista e player.",
+  "ana.li3": "<b>LUFS BS.1770-4</b> — con MAE 0.040 LU. Zero sorprese di volume.",
+  "ana.li4": "<b>Cue intelligenti</b> — fino a 8, su segmenti di energia, non su tempi tondi.",
+  "ana.shot_alt": "Tabella della libreria di Smart Mix con tonalità in chip, BPM, energia e valutazioni",
+  "tags.eyebrow": "Editor di tag",
+  "tags.h2": "I tuoi dati.<br>Corretti da te, se vuoi.",
+  "tags.lead": "Energia modificabile, valutazione, titoli e artisti — in blocco. Quello che cambi resta nella tua libreria; quello che non tocchi, intatto. Doppio clic sulla traccia e stai già modificando.",
+  "tags.li1": "Selezione multipla con <b>shift+clic e Ctrl+A</b> — o clic destro per il menu completo.",
+  "tags.li2": "Modifica in blocco con <b>anteprima prima di applicare</b>.",
+  "tags.shot_alt": "Editor di tag di Smart Mix: titolo, artista, tonalità, BPM, energia e valutazione modificabili in un pannello laterale",
+  "wf.eyebrow": "Un flusso, sei uscite",
+  "wf.h2": "Importa. Analizza. Esporta dove suoni.",
+  "wf.lead": "Una sola libreria verificata alimenta tutti i formati. La tua USB esce pronta per qualsiasi cabina, senza rifare nulla.",
+  "wf.p1h": "Per i DJ",
+  "wf.p1": "Gratis e open source (Apache-2.0). Senza account, senza telemetria, senza clausole: la tua musica vive sul tuo disco, e il programma si decide con chi lo usa in set reali.",
+  "wf.p2h": "Mix armonico",
+  "wf.p2": "La ruota Camelot di sempre, ma collegata alla tua libreria reale: tonalità, vicini sicuri e filtro in un solo gesto. Il rilevamento che la alimenta è misurato contro etichette di negozio.",
+  "wf.p3h": "Workflow",
+  "wf.p3": "Analizza una volta, esporta dove suoni. I sei formati si generano dalla stessa libreria verificata:",
+  "wf.c1": "<b>Rekordbox</b> · XML",
+  "wf.c2": "<b>Traktor</b> · NML",
+  "wf.c3": "<b>Engine DJ</b> · EngineLibrary",
+  "wf.c4": "<b>Serato</b> · crates",
+  "wf.c5": "<b>CSV</b> · libreria",
+  "wf.c6": "<b>M3U</b> · playlist",
+  "wf.note": "Ogni formato passa una corsa E2E con libreria reale (691/691 tracce, conteggi verificati). L'import dal vivo si sta ancora validando — <a href=\"raise-a-bug-report/\">se sul tuo equipaggiamento non entra bene, segnalalo</a> e lo catturiamo.",
+  "free.eyebrow": "La comunità comanda",
+  "free.h2": "Gratis. Punto.",
+  "free.lead": "Nessuna versione \"pro\" nascosta, nessuna telemetria, nessun account obbligatorio. Smart Mix è Apache-2.0 e si decide con chi lo usa in set reali. Provalo al tuo prossimo gig e raccontaci cosa manca.",
+  "free.btn1": "Suggerisci un miglioramento",
+  "free.btn2": "Lascia una stella ★",
+  "bug.h3": "Il programma ha fatto i capricci?",
+  "bug.p": "Apri una issue su GitHub e ci pensiamo noi. Non serve sapere niente di codice — la guida va passo per passo:",
+  "bug.btn": "Come aprire una issue →",
+  "footer.license": "© 2026 Avant Garden Music · Smart Mix è software libero sotto Apache-2.0",
+  "footer.bug": "Segnala un bug",
+  "footer.downloads": "Download"
+ },
+ "pt": {
+  "_meta.title": "Smart Mix — Análise harmônica para DJs · Avant Garden Music",
+  "_meta.desc": "Tom, BPM, energia, cues e export para Rekordbox, Traktor, Engine DJ e Serato. Grátis e open source.",
+  "lang.label": "Idioma",
+  "brand.home": "Smart Mix — início",
+  "nav.harmonic": "Mixagem harmônica",
+  "nav.analysis": "Análise",
+  "nav.editor": "Editor",
+  "nav.export": "Export",
+  "nav.free": "Grátis",
+  "dl.free": "Download grátis",
+  "dl.for": "Baixar para ",
+  "dl.choose_os": "Escolher sistema operacional",
+  "dl.cta_prefix": "Baixar v0.2.1 — ",
+  "hero.title": "Toda a sua música, analisada<br>e <span class=\"hl\">pronta para o set</span>.",
+  "hero.sub": "O Smart Mix analisa sua biblioteca inteira — tom Camelot, BPM, energia, volume e cues — e a deixa pronta para exportar para <b>Rekordbox, Traktor, Engine DJ ou Serato</b>. Sem manual, sem assinatura, sem letra miúda.",
+  "hero.meta": "Grátis e open source (<b>Apache-2.0</b>) · instala sem permissões de admin · feito por DJs, <b>para DJs</b>",
+  "hero.shot_alt": "Smart Mix com a própria barra de título, o player com waveform e cues, a roda harmônica e a biblioteca de 691 pistas",
+  "strip.k1": "<b>88.7%</b>tom exato, medido contra etiquetas de loja",
+  "strip.k2": "<b>&lt;0.3 BPM</b>de erro no beatgrid, verificado",
+  "strip.k3": "<b>110 ms</b>por pista — bibliotecas de milhares, em minutos",
+  "strip.k4": "<b>6</b>formatos de export com uma corrida E2E real",
+  "ton.eyebrow": "Mixagem harmônica",
+  "ton.h2": "Pare de adivinhar.<br>A roda te diz o que vai com o quê.",
+  "ton.lead": "Cada tom tem seus vizinhos seguros. O Smart Mix acende na hora — na roda e na sua tabela — para a próxima track nunca te pegar fora de compasso.",
+  "ton.li1": "Passe o cursor sobre um tom e seus <b>vizinhos seguros acendem</b> — a regra Camelot de sempre, sem enfeites.",
+  "ton.li2": "Um clique, e a biblioteca inteira fica <b>filtrada no que realmente mixa</b>.",
+  "ton.li3": "Detecção treinada contra <b>737 etiquetas profissionais</b> de lojas — não contra dados inventados.",
+  "ton.wheel_aria": "Roda harmônica Camelot interativa: anel interno de menores 1A a 12A, anel externo de maiores 1B a 12B",
+  "ton.hint": "Toque num tom — seus vizinhos seguros acendem",
+  "wheel.center": "MIX SEGURO",
+  "wheel.major": " (maior)",
+  "wheel.minor": " (menor)",
+  "wheel.clear": "Limpar seleção",
+  "ana.eyebrow": "Toda a análise",
+  "ana.h2": "Uma passada.<br>Tudo o que você precisa na cabine.",
+  "ana.lead": "BPM com grade sólida, energia 1–10 por segmentos, LUFS para saber com que força cada pista chega, cues ancorados em beats reais e waveform por bandas. Capas incluídas — se seu arquivo tem arte, aparece.",
+  "ana.li1": "<b>BPM/beatgrid</b> — 100% abaixo de 0.3 BPM contra referência; fase 0.3 ms.",
+  "ana.li2": "<b>Energia</b> — global e por segmento, com o mesmo gradiente na lista e no player.",
+  "ana.li3": "<b>LUFS BS.1770-4</b> — com MAE 0.040 LU. Nenhum susto de volume.",
+  "ana.li4": "<b>Cues inteligentes</b> — até 8, em segmentos de energia, não em tempos redondos.",
+  "ana.shot_alt": "Tabela da biblioteca do Smart Mix com tons em chips, BPM, energia e avaliações",
+  "tags.eyebrow": "Editor de tags",
+  "tags.h2": "Seus dados.<br>Corrigidos por você, se quiser.",
+  "tags.lead": "Energia editável, avaliação, títulos e artistas — em lote. O que você muda fica na sua biblioteca; o que não toca, intacto. Duplo clique na track e você já está editando.",
+  "tags.li1": "Seleção múltipla com <b>shift+clique e Ctrl+A</b> — ou clique direito para o menu completo.",
+  "tags.li2": "Edição em lote com <b>pré-visualização antes de aplicar</b>.",
+  "tags.shot_alt": "Editor de tags do Smart Mix: título, artista, tom, BPM, energia e avaliação editáveis num painel lateral",
+  "wf.eyebrow": "Um fluxo, seis saídas",
+  "wf.h2": "Importe. Analise. Exporte para onde você toca.",
+  "wf.lead": "Uma única biblioteca verificada alimenta todos os formatos. Seu USB sai pronto para qualquer cabine, sem retrabalhar nada.",
+  "wf.p1h": "Para DJs",
+  "wf.p1": "Grátis e open source (Apache-2.0). Sem contas, sem telemetria, sem letra miúda: sua música vive no seu disco, e o programa se decide com quem o usa em sets reais.",
+  "wf.p2h": "Mixagem harmônica",
+  "wf.p2": "A roda Camelot de sempre, mas ligada à sua biblioteca real: tom, vizinhos seguros e filtro num só gesto. A detecção que a alimenta é medida contra etiquetas de loja.",
+  "wf.p3h": "Fluxos de trabalho",
+  "wf.p3": "Analise uma vez, exporte para onde toca. Os seis formatos saem da mesma biblioteca verificada:",
+  "wf.c1": "<b>Rekordbox</b> · XML",
+  "wf.c2": "<b>Traktor</b> · NML",
+  "wf.c3": "<b>Engine DJ</b> · EngineLibrary",
+  "wf.c4": "<b>Serato</b> · crates",
+  "wf.c5": "<b>CSV</b> · biblioteca",
+  "wf.c6": "<b>M3U</b> · playlists",
+  "wf.note": "Cada formato passa por uma corrida E2E com biblioteca real (691/691 pistas, contagens verificadas). O import ao vivo ainda está em validação — <a href=\"raise-a-bug-report/\">se no seu equipamento não entra bem, reporte</a> que a gente caça.",
+  "free.eyebrow": "A comunidade manda",
+  "free.h2": "Grátis. Ponto.",
+  "free.lead": "Sem versão \"pro\" escondida, sem telemetria, sem conta obrigatória. O Smart Mix é Apache-2.0 e se decide com quem o usa em sets reais. Teste no seu próximo set e conte o que falta.",
+  "free.btn1": "Sugerir uma melhoria",
+  "free.btn2": "Deixe uma estrela ★",
+  "bug.h3": "O programa se portou mal?",
+  "bug.p": "Abra uma issue no GitHub e a gente olha. Não precisa saber nada de código — o guia vai passo a passo:",
+  "bug.btn": "Como abrir uma issue →",
+  "footer.license": "© 2026 Avant Garden Music · Smart Mix é software livre sob Apache-2.0",
+  "footer.bug": "Reportar bug",
+  "footer.downloads": "Downloads"
+ },
+ "nl": {
+  "_meta.title": "Smart Mix — Harmonische analyse voor DJ's · Avant Garden Music",
+  "_meta.desc": "Toonsoort, BPM, energie, cues en export naar Rekordbox, Traktor, Engine DJ en Serato. Gratis en open source.",
+  "lang.label": "Taal",
+  "brand.home": "Smart Mix — begin",
+  "nav.harmonic": "Harmonisch mixen",
+  "nav.analysis": "Analyse",
+  "nav.editor": "Editor",
+  "nav.export": "Export",
+  "nav.free": "Gratis",
+  "dl.free": "Gratis downloaden",
+  "dl.for": "Downloaden voor ",
+  "dl.choose_os": "Besturingssysteem kiezen",
+  "dl.cta_prefix": "Download v0.2.1 — ",
+  "hero.title": "Al je muziek, geanalyseerd<br>en <span class=\"hl\">klaar voor je set</span>.",
+  "hero.sub": "Smart Mix analyseert je hele bibliotheek — Camelot-toonsoort, BPM, energie, volume en cues — en levert die klaar af om te exporteren naar <b>Rekordbox, Traktor, Engine DJ of Serato</b>. Zonder handleiding, zonder abonnement, zonder kleine lettertjes.",
+  "hero.meta": "Gratis en open source (<b>Apache-2.0</b>) · installeert zonder admin-rechten · door DJ's gebouwd, <b>voor DJ's</b>",
+  "hero.shot_alt": "Smart Mix met eigen titelbalk, de speler met waveform en cues, het harmonische wiel en de bibliotheek van 691 tracks",
+  "strip.k1": "<b>88.7%</b>exacte toonsoort, gemeten tegen store-labels",
+  "strip.k2": "<b>&lt;0.3 BPM</b>beatgrid-fout, geverifieerd",
+  "strip.k3": "<b>110 ms</b>per track — bibliotheken van duizenden, in minuten",
+  "strip.k4": "<b>6</b>export-formaten met een echte E2E-run",
+  "ton.eyebrow": "Harmonisch mixen",
+  "ton.h2": "Stop met gokken.<br>Het wiel vertelt je wat bij wat past.",
+  "ton.lead": "Elke toonsoort heeft zijn veilige buren. Smart Mix licht ze direct op — in het wiel en in je tabel — zodat de volgende track je nooit overvalt.",
+  "ton.li1": "Beweeg over een toonsoort en zijn <b>veilige buren lichten op</b> — het vertrouwde Camelot-principe, zonder poespas.",
+  "ton.li2": "Eén klik en de hele bibliotheek staat <b>gefilterd op wat écht mixt</b>.",
+  "ton.li3": "Detectie getraind tegen <b>737 professionele store-labels</b> — niet tegen verzonnen data.",
+  "ton.wheel_aria": "Interactief harmonisch Camelot-wiel: binnenring mineur 1A t/m 12A, buitenring majeur 1B t/m 12B",
+  "ton.hint": "Raak een toonsoort aan — zijn veilige buren lichten op",
+  "wheel.center": "VEILIG MIXEN",
+  "wheel.major": " (majeur)",
+  "wheel.minor": " (mineur)",
+  "wheel.clear": "Selectie wissen",
+  "ana.eyebrow": "De volledige analyse",
+  "ana.h2": "Één keer door.<br>Alles wat je in de booth nodig hebt.",
+  "ana.lead": "BPM met een solide grid, energie 1–10 per segment, LUFS zodat je weet hoe hard elke track binnenkomt, cues verankerd op echte beats en waveform in banden. Covers inbegrepen — heeft je bestand artwork, dan verschijnt het.",
+  "ana.li1": "<b>BPM/beatgrid</b> — 100% onder 0.3 BPM t.o.v. referentie; fase 0.3 ms.",
+  "ana.li2": "<b>Energie</b> — globaal en per segment, met dezelfde gradiënt in lijst en speler.",
+  "ana.li3": "<b>LUFS BS.1770-4</b> — met MAE 0.040 LU. Geen volumeverrassingen.",
+  "ana.li4": "<b>Slimme cues</b> — tot 8, op energiesegmenten, niet op ronde tijden.",
+  "ana.shot_alt": "Bibliotheektabel van Smart Mix met toonsoorten als chips, BPM, energie en beoordelingen",
+  "tags.eyebrow": "Tag-editor",
+  "tags.h2": "Jouw data.<br>Gecorrigeerd door jou, als je wilt.",
+  "tags.lead": "Energie aanpasbaar, beoordeling, titels en artiesten — in bulk. Wat je wijzigt belandt in je bibliotheek; wat je niet aanraakt, blijft intact. Dubbelklik op de track en je bent aan het bewerken.",
+  "tags.li1": "Meervoudige selectie met <b>shift+klik en Ctrl+A</b> — of rechtsklik voor het volledige menu.",
+  "tags.li2": "Bewerken in bulk met <b>voorbeeld voor het toepassen</b>.",
+  "tags.shot_alt": "Tag-editor van Smart Mix: titel, artiest, toonsoort, BPM, energie en beoordeling aanpasbaar in een zijpaneel",
+  "wf.eyebrow": "Eén flow, zes outputs",
+  "wf.h2": "Importeer. Analyseer. Exporteer naar waar je draait.",
+  "wf.lead": "Eén geverifieerde bibliotheek voedt alle formaten. Je USB verlaat het huis klaar voor elke booth, zonder iets over te doen.",
+  "wf.p1h": "Voor DJ's",
+  "wf.p1": "Gratis en open source (Apache-2.0). Geen accounts, geen telemetrie, geen kleine lettertjes: je muziek staat op je eigen schijf, en het programma wordt gevormd door de mensen die het in echte sets draaien.",
+  "wf.p2h": "Harmonisch mixen",
+  "wf.p2": "Het Camelot-wiel van altijd, maar gekoppeld aan je echte bibliotheek: toonsoort, veilige buren en filter in één gebaar. De detectie erachter is gemeten tegen store-labels.",
+  "wf.p3h": "Workflows",
+  "wf.p3": "Analyseer één keer, exporteer naar waar je draait. De zes formaten komen allemaal uit dezelfde geverifieerde bibliotheek:",
+  "wf.c1": "<b>Rekordbox</b> · XML",
+  "wf.c2": "<b>Traktor</b> · NML",
+  "wf.c3": "<b>Engine DJ</b> · EngineLibrary",
+  "wf.c4": "<b>Serato</b> · crates",
+  "wf.c5": "<b>CSV</b> · bibliotheek",
+  "wf.c6": "<b>M3U</b> · playlists",
+  "wf.note": "Elk formaat doorloopt een E2E-run met een echte bibliotheek (691/691 tracks, geverifieerde tellingen). Live import wordt nog gevalideerd — <a href=\"raise-a-bug-report/\">laadt het bij jou niet goed, meld het dan</a>, dan jagen we het op.",
+  "free.eyebrow": "De community bepaalt",
+  "free.h2": "Gratis. Punt.",
+  "free.lead": "Geen verstopte \"pro\"-versie, geen telemetrie, geen verplicht account. Smart Mix is Apache-2.0 en wordt gevormd door de mensen die het in echte sets draaien. Neem het mee naar je volgende gig en vertel ons wat er nog ontbreekt.",
+  "free.btn1": "Een verbetering voorstellen",
+  "free.btn2": "Laat een ster achter ★",
+  "bug.h3": "Deed het programma moeilijk?",
+  "bug.p": "Open een issue op GitHub en we kijken ernaar. Je hoeft niets van code te weten — de gids loopt stap voor stap:",
+  "bug.btn": "Zo open je een issue →",
+  "footer.license": "© 2026 Avant Garden Music · Smart Mix is vrije software onder Apache-2.0",
+  "footer.bug": "Bug melden",
+  "footer.downloads": "Downloads"
+ }
+};
+window.LANG = 'es';
+(function(){
+  var I18N = window.I18N;
+  var LANGS = ['es','en','fr','de','it','pt','nl'];
+  function valid(l){ return LANGS.indexOf(l) >= 0; }
+  function detect(){
+    try { var s = localStorage.getItem('sm_lang'); if (s && valid(s)) return s; } catch(e){}
+    var ls = [];
+    try {
+      ls = (navigator.languages && navigator.languages.length)
+        ? Array.prototype.slice.call(navigator.languages)
+        : [navigator.language || 'en'];
+    } catch(e){ ls = ['en']; }
+    for (var i = 0; i < ls.length; i++){
+      var base = String(ls[i] || '').toLowerCase().replace('_','-').split('-')[0];
+      if (valid(base)) return base;
+    }
+    return 'en';
+  }
+  function applyLang(lang, persist){
+    if (!valid(lang)) lang = 'en';
+    window.LANG = lang;
+    document.documentElement.lang = lang;
+    var d = I18N[lang] || {};
+    if (d['_meta.title']) document.title = d['_meta.title'];
+    var md = document.querySelector('meta[name="description"]');
+    if (md && d['_meta.desc']) md.setAttribute('content', d['_meta.desc']);
+    var els = document.querySelectorAll('[data-i18n]'), i, k;
+    for (i = 0; i < els.length; i++){ k = els[i].getAttribute('data-i18n'); if (k in d) els[i].innerHTML = d[k]; }
+    els = document.querySelectorAll('[data-i18n-aria-label]');
+    for (i = 0; i < els.length; i++){ k = els[i].getAttribute('data-i18n-aria-label'); if (k in d) els[i].setAttribute('aria-label', d[k]); }
+    els = document.querySelectorAll('[data-i18n-alt]');
+    for (i = 0; i < els.length; i++){ k = els[i].getAttribute('data-i18n-alt'); if (k in d) els[i].setAttribute('alt', d[k]); }
+    var sel = document.getElementById('langSel');
+    if (sel) sel.value = lang;
+    if (persist){ try { localStorage.setItem('sm_lang', lang); } catch(e){} }
+    document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
+  }
+  window.__t = function(k){ var d = I18N[window.LANG] || I18N.en; return (k in d) ? d[k] : k; };
+  window.__applyLang = applyLang;
+  var sel = document.getElementById('langSel');
+  if (sel) sel.addEventListener('change', function(){ applyLang(sel.value, true); });
+  applyLang(detect(), false);
+})();
+</script>
 <script>
 /* waveform animada del hero (canvas, paleta de la app: cyan #1FD3FA / naranja #FB732F sobre chrome) */
 (function(){
@@ -428,7 +1032,7 @@ footer a:hover{color:var(--lavanda)}
   mk('circle',{cx:CX,cy:CY,r:discR*0.045,fill:'#0B0B0D'});
   mk('circle',{cx:CX,cy:CY,r:discR,fill:'url(#vfade)'});
   const centerTxt=mk('text',{x:CX,y:CY+R*0.465,'text-anchor':'middle',fill:'#8F8B82','font-size':22,'font-weight':600,'letter-spacing':3});
-  centerTxt.textContent='MEZCLA SEGURO';
+  centerTxt.textContent=window.__t('wheel.center');
 
   /* gajos */
   for(let n=1;n<=12;n++){
@@ -438,7 +1042,7 @@ footer a:hover{color:var(--lavanda)}
       const g=mk('g',{class:'seg '+(b?'b':'a')});
       g.setAttribute('tabindex','0');
       g.setAttribute('role','button');
-      g.setAttribute('aria-label',keyOf([n,b])+(b?' (mayor)':' (menor)'));
+      g.setAttribute('aria-label',keyOf([n,b])+window.__t(b?'wheel.major':'wheel.minor'));
       mk('path',{d:sector(ring[0],ring[1],mid-14.1,mid+14.1)},g);
       const [tx,ty]=pt((ring[0]+ring[1])/2,mid);
       const t=mk('text',{x:tx,y:ty,'text-anchor':'middle','dominant-baseline':'central'},g);
@@ -458,7 +1062,7 @@ footer a:hover{color:var(--lavanda)}
     }
   }
   /* clic en el centro = estado neutral (como la app) */
-  const centerHit=mk('circle',{cx:CX,cy:CY,r:R*0.505,fill:'transparent',class:'wheel-center',tabindex:0,role:'button','aria-label':'Limpiar selección'});
+  const centerHit=mk('circle',{cx:CX,cy:CY,r:R*0.505,fill:'transparent',class:'wheel-center',tabindex:0,role:'button','aria-label':window.__t('wheel.clear')});
   centerHit.addEventListener('click',()=>{selected=null;render();});
   centerHit.addEventListener('keydown',(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selected=null;render();}});
   svg.addEventListener('mouseleave',()=>{preview=null;render();});
@@ -488,6 +1092,12 @@ footer a:hover{color:var(--lavanda)}
       chipsBox.innerHTML='';
     }
   }
+  function refreshLang(){
+    centerTxt.textContent=window.__t('wheel.center');
+    centerHit.setAttribute('aria-label',window.__t('wheel.clear'));
+    segs.forEach(function(s2){ s2.g.setAttribute('aria-label',keyOf(s2.cell)+window.__t(s2.cell[1]?'wheel.major':'wheel.minor')); });
+  }
+  document.addEventListener('langchange',refreshLang);
   render();
 })();
 </script>
@@ -504,10 +1114,11 @@ footer a:hover{color:var(--lavanda)}
     var it=menu.querySelector('a[data-os="'+o+'"]'); if(!it) return;
     main.setAttribute('href', it.getAttribute('href'));
     main.querySelector('.ico').outerHTML=it.querySelector('.ico').outerHTML;
-    label.textContent='Descargar para '+names[o];
+    label.textContent=window.__t('dl.for')+names[o];
     items.forEach(function(a){a.classList.toggle('active', a.getAttribute('data-os')===o);});
   }
   setOs(os);
+  document.addEventListener('langchange',function(){ setOs(os); });
   caret.addEventListener('click', function(e){
     e.stopPropagation();
     var open=menu.hasAttribute('hidden');
@@ -537,8 +1148,19 @@ footer a:hover{color:var(--lavanda)}
   });
   if(hit){
     hit.classList.remove('ghost'); hit.classList.add('big');
-    var t=hit.querySelector('span'); if(t){ t.textContent='Descargar v0.2.1 — '+t.textContent; }
   }
+  var bases={};
+  document.querySelectorAll('.cta-platform').forEach(function(b){
+    var sp=b.querySelector('span'); if(sp){ bases[b.getAttribute('data-os')]=sp.textContent; }
+  });
+  function refreshCta(){
+    document.querySelectorAll('.cta-platform').forEach(function(b){
+      var sp=b.querySelector('span'); if(!sp) return;
+      sp.textContent=(b===hit?window.__t('dl.cta_prefix'):'')+bases[b.getAttribute('data-os')];
+    });
+  }
+  refreshCta();
+  document.addEventListener('langchange',refreshCta);
 })();
 </script>
 </body>
