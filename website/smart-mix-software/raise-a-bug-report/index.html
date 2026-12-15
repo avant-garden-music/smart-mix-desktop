@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Encontraste un bug o quieres proponer una mejora: guía paso a paso para levantar un issue en GitHub, sin experiencia previa.">
 <title>Cómo levantar un issue · Smart Mix</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,78 +39,369 @@ ul.check li{padding-left:26px;position:relative;color:var(--secondary);font-size
 ul.check li::before{content:'';position:absolute;left:2px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--cyan)}
 .final{margin:40px 0 64px;text-align:center;padding:36px 24px;border:1px solid var(--line);border-radius:16px;background:var(--side)}
 .final p{color:var(--secondary);margin:12px 0 20px}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 8px}
+.toprow .back{margin:0}
+.langsel{background:var(--raised);color:var(--text);border:1px solid var(--line);border-radius:9px;font-family:var(--font);font-size:13.5px;font-weight:600;padding:7px 12px 7px 10px;cursor:pointer;color-scheme:dark}
+.langsel:hover{border-color:var(--lavanda)}
+.langsel:focus-visible{outline:2px solid var(--lavanda);outline-offset:2px}
 footer{padding:30px 0 44px;color:var(--subtle);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="./">← Volver a Smart Mix</a>
-  <h1>Cómo levantar un issue en GitHub</h1>
-  <p class="lead">Encontraste un bug o quieres proponer una mejora: aquí va la guía completa, sin experiencia previa. Toma ~3 minutos.</p>
+  <div class="toprow">
+    <a class="back" href="./" data-i18n="back">← Volver a Smart Mix</a>
+    <select class="langsel" id="langSel" aria-label="Idioma" data-i18n-aria-label="lang.label">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+        <option value="nl">Nederlands</option>
+      </select>
+  </div>
+  <h1 data-i18n="h1">Cómo levantar un issue en GitHub</h1>
+  <p class="lead" data-i18n="lead">Encontraste un bug o quieres proponer una mejora: aquí va la guía completa, sin experiencia previa. Toma ~3 minutos.</p>
 
   <div class="step">
     <div class="n">1</div>
     <div>
-      <h2>Crea tu cuenta de GitHub (si no tienes)</h2>
-      <p>Ve a <b>github.com/signup</b>, elige usuario, correo y contraseña. Es gratis y tarda un minuto — y además te sirve para seguir el proyecto y recibir notificaciones de cuando tu bug se arregle.</p>
+      <h2 data-i18n="s1h">Crea tu cuenta de GitHub (si no tienes)</h2>
+      <p data-i18n="s1p">Ve a <b>github.com/signup</b>, elige usuario, correo y contraseña. Es gratis y tarda un minuto — y además te sirve para seguir el proyecto y recibir notificaciones de cuando tu bug se arregle.</p>
     </div>
   </div>
 
   <div class="step">
     <div class="n">2</div>
     <div>
-      <h2>Entra al formulario de issues</h2>
-      <p>Abre el repositorio de Smart Mix y pulsa <b>Issues → New issue</b>, o entra directo:</p>
-      <p><a class="btn" href="https://github.com/avant-garden-music/smart-mix-desktop/issues/new">Abrir el formulario de issue →</a></p>
+      <h2 data-i18n="s2h">Entra al formulario de issues</h2>
+      <p data-i18n="s2p">Abre el repositorio de Smart Mix y pulsa <b>Issues → New issue</b>, o entra directo:</p>
+      <p><a class="btn" href="https://github.com/avant-garden-music/smart-mix-desktop/issues/new" data-i18n="s2btn">Abrir el formulario de issue →</a></p>
     </div>
   </div>
 
   <div class="step">
     <div class="n">3</div>
     <div>
-      <h2>Cuenta qué pasó</h2>
-      <p>Un buen issue se escribe en 4 líneas:</p>
+      <h2 data-i18n="s3h">Cuenta qué pasó</h2>
+      <p data-i18n="s3p">Un buen issue se escribe en 4 líneas:</p>
       <ul class="check">
-        <li><b>Versión</b> que usas (abajo en la app, o el nombre del instalador: <code>v0.2.0</code>).</li>
-        <li><b>Tu sistema</b> (ej. Windows 11, Windows 10).</li>
-        <li><b>Qué hiciste</b> y qué esperabas (ej. "Seleccioné 3 pistas, clic derecho → Exportar cola").</li>
-        <li><b>Qué pasó en su lugar</b> (ej. "la app se cerró sola").</li>
+        <li data-i18n="s3li1"><b>Versión</b> que usas (abajo en la app, o el nombre del instalador: <code>v0.2.0</code>).</li>
+        <li data-i18n="s3li2"><b>Tu sistema</b> (ej. Windows 11, Windows 10).</li>
+        <li data-i18n="s3li3"><b>Qué hiciste</b> y qué esperabas (ej. "Seleccioné 3 pistas, clic derecho → Exportar cola").</li>
+        <li data-i18n="s3li4"><b>Qué pasó en su lugar</b> (ej. "la app se cerró sola").</li>
       </ul>
-      <div class="callout"><b>Si puedes, agrega una captura de pantalla</b> del momento del bug — arrastra la imagen directo al cuadro de texto y GitHub la sube. Vale más que mil palabras.</div>
+      <div class="callout" data-i18n="s3callout"><b>Si puedes, agrega una captura de pantalla</b> del momento del bug — arrastra la imagen directo al cuadro de texto y GitHub la sube. Vale más que mil palabras.</div>
     </div>
   </div>
 
   <div class="step">
     <div class="n">4</div>
     <div>
-      <h2>Bugs de exportación: agrega el archivo</h2>
-      <p>Si el problema es importar en Rekordbox, Traktor, Engine DJ o Serato:</p>
+      <h2 data-i18n="s4h">Bugs de exportación: agrega el archivo</h2>
+      <p data-i18n="s4p">Si el problema es importar en Rekordbox, Traktor, Engine DJ o Serato:</p>
       <ul class="check">
-        <li>Adjunta el <b>archivo de export</b> generado (<code>rekordbox.xml</code>, <code>smart-mix.nml</code>, etc.) — puedes arrastrarlo al issue como la captura.</li>
-        <li>Dinos <b>en qué app y versión</b> lo intentaste importar.</li>
-        <li>Si la app de DJ muestra un error, cópialo textual.</li>
+        <li data-i18n="s4li1">Adjunta el <b>archivo de export</b> generado (<code>rekordbox.xml</code>, <code>smart-mix.nml</code>, etc.) — puedes arrastrarlo al issue como la captura.</li>
+        <li data-i18n="s4li2">Dinos <b>en qué app y versión</b> lo intentaste importar.</li>
+        <li data-i18n="s4li3">Si la app de DJ muestra un error, cópialo textual.</li>
       </ul>
-      <p>Con eso podemos reproducir exactamente lo que ves y arreglarlo rápido.</p>
+      <p data-i18n="s4p2">Con eso podemos reproducir exactamente lo que ves y arreglarlo rápido.</p>
     </div>
   </div>
 
   <div class="step">
     <div class="n">5</div>
     <div>
-      <h2>Publica y sigue el hilo</h2>
-      <p>Pulsa <b>Submit new issue</b>. Recibirás notificaciones por correo cuando alguien del equipo responda o cuando se publique la versión con el arreglo. Si te piden más detalles, responde en el mismo hilo.</p>
+      <h2 data-i18n="s5h">Publica y sigue el hilo</h2>
+      <p data-i18n="s5p">Pulsa <b>Submit new issue</b>. Recibirás notificaciones por correo cuando alguien del equipo responda o cuando se publique la versión con el arreglo. Si te piden más detalles, responde en el mismo hilo.</p>
     </div>
   </div>
 
   <div class="final">
-    <h2 style="font-size:24px">¿Solo quieres sugerir algo?</h2>
-    <p>Mismo lugar, otro título: "Sugerencia: …" y cuéntanos qué te haría la vida más fácil tras las platas. Las peticiones de la comunidad alimentan directamente el roadmap.</p>
-    <a class="btn" href="https://github.com/avant-garden-music/smart-mix-desktop/issues/new">Proponer mejora / reportar bug →</a>
+    <h2 style="font-size:24px" data-i18n="fh">¿Solo quieres sugerir algo?</h2>
+    <p data-i18n="fp">Mismo lugar, otro título: "Sugerencia: …" y cuéntanos qué te haría la vida más fácil tras las platas. Las peticiones de la comunidad alimentan directamente el roadmap.</p>
+    <a class="btn" href="https://github.com/avant-garden-music/smart-mix-desktop/issues/new" data-i18n="fbtn">Proponer mejora / reportar bug →</a>
   </div>
 
-  <footer>
+  <footer data-i18n="footer">
     © 2026 Avant Garden Music · Smart Mix es software libre bajo Apache-2.0 · <a href="./">smart-mix-software</a>
   </footer>
 </div>
+<script>
+/* i18n — 7 idiomas (es/en/fr/de/it/pt/nl): diccionario embebido, autodetección
+   via navigator.languages (primer match; fallback 'en'), persistencia en
+   localStorage 'sm_lang' (el dropdown manda). Re-render sin recarga. */
+window.I18N = {
+ "es": {
+  "_meta.title": "Cómo levantar un issue · Smart Mix",
+  "_meta.desc": "Encontraste un bug o quieres proponer una mejora: guía paso a paso para levantar un issue en GitHub, sin experiencia previa.",
+  "lang.label": "Idioma",
+  "back": "← Volver a Smart Mix",
+  "h1": "Cómo levantar un issue en GitHub",
+  "lead": "Encontraste un bug o quieres proponer una mejora: aquí va la guía completa, sin experiencia previa. Toma ~3 minutos.",
+  "s1h": "Crea tu cuenta de GitHub (si no tienes)",
+  "s1p": "Ve a <b>github.com/signup</b>, elige usuario, correo y contraseña. Es gratis y tarda un minuto — y además te sirve para seguir el proyecto y recibir notificaciones de cuando tu bug se arregle.",
+  "s2h": "Entra al formulario de issues",
+  "s2p": "Abre el repositorio de Smart Mix y pulsa <b>Issues → New issue</b>, o entra directo:",
+  "s2btn": "Abrir el formulario de issue →",
+  "s3h": "Cuenta qué pasó",
+  "s3p": "Un buen issue se escribe en 4 líneas:",
+  "s3li1": "<b>Versión</b> que usas (abajo en la app, o el nombre del instalador: <code>v0.2.0</code>).",
+  "s3li2": "<b>Tu sistema</b> (ej. Windows 11, Windows 10).",
+  "s3li3": "<b>Qué hiciste</b> y qué esperabas (ej. \"Seleccioné 3 pistas, clic derecho → Exportar cola\").",
+  "s3li4": "<b>Qué pasó en su lugar</b> (ej. \"la app se cerró sola\").",
+  "s3callout": "<b>Si puedes, agrega una captura de pantalla</b> del momento del bug — arrastra la imagen directo al cuadro de texto y GitHub la sube. Vale más que mil palabras.",
+  "s4h": "Bugs de exportación: agrega el archivo",
+  "s4p": "Si el problema es importar en Rekordbox, Traktor, Engine DJ o Serato:",
+  "s4li1": "Adjunta el <b>archivo de export</b> generado (<code>rekordbox.xml</code>, <code>smart-mix.nml</code>, etc.) — puedes arrastrarlo al issue como la captura.",
+  "s4li2": "Dinos <b>en qué app y versión</b> lo intentaste importar.",
+  "s4li3": "Si la app de DJ muestra un error, cópialo textual.",
+  "s4p2": "Con eso podemos reproducir exactamente lo que ves y arreglarlo rápido.",
+  "s5h": "Publica y sigue el hilo",
+  "s5p": "Pulsa <b>Submit new issue</b>. Recibirás notificaciones por correo cuando alguien del equipo responda o cuando se publique la versión con el arreglo. Si te piden más detalles, responde en el mismo hilo.",
+  "fh": "¿Solo quieres sugerir algo?",
+  "fp": "Mismo lugar, otro título: \"Sugerencia: …\" y cuéntanos qué te haría la vida más fácil tras las platas. Las peticiones de la comunidad alimentan directamente el roadmap.",
+  "fbtn": "Proponer mejora / reportar bug →",
+  "footer": "© 2026 Avant Garden Music · Smart Mix es software libre bajo Apache-2.0 · <a href=\"./\">smart-mix-software</a>"
+ },
+ "en": {
+  "_meta.title": "How to open an issue · Smart Mix",
+  "_meta.desc": "Found a bug or want to suggest an improvement? A step-by-step guide to opening a GitHub issue — no experience needed.",
+  "lang.label": "Language",
+  "back": "← Back to Smart Mix",
+  "h1": "How to open an issue on GitHub",
+  "lead": "You found a bug or want to propose an improvement: here’s the full guide, no prior experience needed. Takes ~3 minutes.",
+  "s1h": "Create your GitHub account (if you don’t have one)",
+  "s1p": "Go to <b>github.com/signup</b>, pick a username, email and password. It’s free and takes a minute — plus it lets you follow the project and get notified when your bug gets fixed.",
+  "s2h": "Open the issue form",
+  "s2p": "Open the Smart Mix repository and click <b>Issues → New issue</b>, or jump straight in:",
+  "s2btn": "Open the issue form →",
+  "s3h": "Tell us what happened",
+  "s3p": "A good issue fits in 4 lines:",
+  "s3li1": "<b>The version</b> you’re on",
+  "s3li2": "<b>Your system</b>",
+  "s3li3": "<b>What you did</b> and what you expected",
+  "s3li4": "<b>What happened instead</b> (e.g. \"the app closed on its own\").",
+  "s3callout": "<b>If you can, add a screenshot</b> of the moment the bug hit — drag the image right into the text box and GitHub uploads it. Worth a thousand words.",
+  "s4h": "Export bugs: attach the file",
+  "s4p": "If the problem is importing in Rekordbox, Traktor, Engine DJ or Serato:",
+  "s4li1": "Attach the <b>export file</b> you generated",
+  "s4li2": "Tell us <b>which app and version</b>",
+  "s4li3": "If the DJ app shows an error, paste it word for word.",
+  "s4p2": "With that we can reproduce exactly what you’re seeing and fix it fast.",
+  "s5h": "Publish and follow the thread",
+  "s5p": "Click <b>Submit new issue</b>. You’ll get email notifications when someone from the team replies or when the release with the fix ships. If they ask for more details, reply in the same thread.",
+  "fh": "Just want to suggest something?",
+  "fp": "Same place, different title: \"Suggestion: …\" and tell us what would make your life easier behind the decks. Community requests feed straight into the roadmap.",
+  "fbtn": "Suggest an improvement / report a bug →",
+  "footer": "© 2026 Avant Garden Music · Smart Mix is free software under Apache-2.0 · <a href=\"./\">smart-mix-software</a>"
+ },
+ "fr": {
+  "_meta.title": "Comment ouvrir un issue · Smart Mix",
+  "_meta.desc": "Un bug, une idée d'amélioration ? Le guide pas à pas pour ouvrir un issue GitHub — sans expérience préalable.",
+  "lang.label": "Langue",
+  "back": "← Retour à Smart Mix",
+  "h1": "Comment ouvrir un issue sur GitHub",
+  "lead": "Vous avez trouvé un bug ou voulez proposer une amélioration : voici le guide complet, sans expérience préalable. Ça prend ~3 minutes.",
+  "s1h": "Créez votre compte GitHub (si vous n'en avez pas)",
+  "s1p": "Allez sur <b>github.com/signup</b>, choisissez utilisateur, e-mail et mot de passe. C'est gratuit et ça prend une minute — et ça vous sert aussi à suivre le projet et recevoir une notification quand votre bug sera corrigé.",
+  "s2h": "Entrez dans le formulaire d'issues",
+  "s2p": "Ouvrez le dépôt de Smart Mix et cliquez <b>Issues → New issue</b>, ou entrez directement :",
+  "s2btn": "Ouvrir le formulaire d'issue →",
+  "s3h": "Racontez ce qui s'est passé",
+  "s3p": "Un bon issue s’écrit en 4 lignes :",
+  "s3li1": "<b>La version</b> utilisée",
+  "s3li2": "<b>Votre système</b>",
+  "s3li3": "<b>Ce que vous avez fait</b> et ce que vous attendiez",
+  "s3li4": "<b>Ce qui s’est passé à la place</b> (ex. « l’app s’est fermée toute seule »).",
+  "s3callout": "<b>Si vous pouvez, ajoutez une capture d’écran</b> du moment du bug — glissez l’image directement dans la zone de texte et GitHub la téléverse. Elle vaut mieux que mille mots.",
+  "s4h": "Bugs d'export : joignez le fichier",
+  "s4p": "Si le problème est l’import dans Rekordbox, Traktor, Engine DJ ou Serato :",
+  "s4li1": "Joignez le <b>fichier d’export</b> généré",
+  "s4li2": "Dites-nous <b>dans quelle app et quelle version</b>",
+  "s4li3": "Si l'app de DJ affiche une erreur, copiez-la textuellement.",
+  "s4p2": "Avec ça on peut reproduire exactement ce que vous voyez et corriger vite.",
+  "s5h": "Publiez et suivez le fil",
+  "s5p": "Cliquez <b>Submit new issue</b>. Vous recevrez des notifications par e-mail quand quelqu’un de l’équipe répond ou quand la version avec le correctif sort. Si l’on vous demande plus de détails, répondez dans le même fil.",
+  "fh": "Vous voulez juste suggérer quelque chose ?",
+  "fp": "Même endroit, autre titre : « Suggestion : … » et dites-nous ce qui vous faciliterait la vie derrière les platines. Les demandes de la communauté alimentent directement le roadmap.",
+  "fbtn": "Proposer une amélioration / signaler un bug →",
+  "footer": "© 2026 Avant Garden Music · Smart Mix est un logiciel libre sous Apache-2.0 · <a href=\"./\">smart-mix-software</a>"
+ },
+ "de": {
+  "_meta.title": "So eröffnest du ein Issue · Smart Mix",
+  "_meta.desc": "Bug gefunden oder Verbesserung im Sinn? Die Schritt-für-Schritt-Anleitung für ein GitHub-Issue — ohne Vorkenntnisse.",
+  "lang.label": "Sprache",
+  "back": "← Zurück zu Smart Mix",
+  "h1": "So eröffnest du ein Issue auf GitHub",
+  "lead": "Du hast einen Bug gefunden oder willst eine Verbesserung vorschlagen: hier kommt die komplette Anleitung, ohne Vorkenntnisse. Dauert ~3 Minuten.",
+  "s1h": "Lege dein GitHub-Konto an (falls du noch keins hast)",
+  "s1p": "Geh auf <b>github.com/signup</b>, wähle Benutzernamen, E-Mail und Passwort. Kostenlos und in einer Minute erledigt — und damit kannst du außerdem dem Projekt folgen und benachrichtigt werden, wenn dein Bug gefixt ist.",
+  "s2h": "Öffne das Issue-Formular",
+  "s2p": "Öffne das Smart-Mix-Repository und klicke <b>Issues → New issue</b>, oder geh direkt rein:",
+  "s2btn": "Issue-Formular öffnen →",
+  "s3h": "Erzähl, was passiert ist",
+  "s3p": "Ein gutes Issue passt in 4 Zeilen:",
+  "s3li1": "Die <b>Version</b>, die du nutzt (unten in der App oder der Name des Installers: <code>v0.2.0</code>).",
+  "s3li2": "<b>Dein System</b> (z. B. Windows 11, Windows 10).",
+  "s3li3": "<b>Was du getan hast</b> und was du erwartet hast (z. B. „3 Tracks ausgewählt, Rechtsklick → Export-Warteschlange“).",
+  "s3li4": "<b>Was stattdessen passiert ist</b> (z. B. „die App hat sich von selbst geschlossen“).",
+  "s3callout": "<b>Wenn du kannst, füge einen Screenshot</b> des Moments hinzu, in dem der Bug passiert — zieh das Bild direkt ins Textfeld und GitHub lädt es hoch. Sagt mehr als tausend Worte.",
+  "s4h": "Export-Bugs: hänge die Datei an",
+  "s4p": "Wenn das Problem der Import in Rekordbox, Traktor, Engine DJ oder Serato ist:",
+  "s4li1": "Hänge die generierte <b>Export-Datei</b> an (<code>rekordbox.xml</code>, <code>smart-mix.nml</code> usw.) — du kannst sie genauso ins Issue ziehen wie den Screenshot.",
+  "s4li2": "Sag uns, <b>in welcher App und Version</b> du den Import versucht hast.",
+  "s4li3": "Zeigt die DJ-App einen Fehler, kopiere ihn wörtlich.",
+  "s4p2": "Damit können wir exakt nachstellen, was du siehst, und es schnell fixen.",
+  "s5h": "Veröffentliche und verfolge den Thread",
+  "s5p": "Klicke <b>Submit new issue</b>. Du bekommst E-Mail-Benachrichtigungen, wenn jemand vom Team antwortet oder wenn die Version mit dem Fix erscheint. Bittet man dich um mehr Details, antworte im selben Thread.",
+  "fh": "Willst du nur etwas vorschlagen?",
+  "fp": "Gleicher Ort, anderer Titel: „Vorschlag: …“ und erzähl uns, was dir hinter den Decks das Leben leichter machen würde. Die Wünsche der Community fließen direkt in die Roadmap.",
+  "fbtn": "Verbesserung vorschlagen / Bug melden →",
+  "footer": "© 2026 Avant Garden Music · Smart Mix ist freie Software unter Apache-2.0 · <a href=\"./\">smart-mix-software</a>"
+ },
+ "it": {
+  "_meta.title": "Come aprire una issue · Smart Mix",
+  "_meta.desc": "Hai trovato un bug o vuoi proporre un miglioramento? La guida passo per passo per aprire una issue su GitHub — senza esperienza.",
+  "lang.label": "Lingua",
+  "back": "← Torna a Smart Mix",
+  "h1": "Come aprire una issue su GitHub",
+  "lead": "Hai trovato un bug o vuoi proporre un miglioramento: ecco la guida completa, senza esperienza pregressa. Richiede ~3 minuti.",
+  "s1h": "Crea il tuo account GitHub (se non ce l’hai)",
+  "s1p": "Vai su <b>github.com/signup</b>, scegli utente, email e password. È gratis e richiede un minuto — e ti serve anche per seguire il progetto e ricevere notifiche quando il tuo bug viene sistemato.",
+  "s2h": "Entra nel modulo delle issue",
+  "s2p": "Apri il repository di Smart Mix e premi <b>Issues → New issue</b>, oppure entra direttamente:",
+  "s2btn": "Apri il modulo per le issue →",
+  "s3h": "Racconta cos’è successo",
+  "s3p": "Una buona issue si scrive in 4 righe:",
+  "s3li1": "<b>La versione</b> che usi",
+  "s3li2": "<b>Il tuo sistema</b>",
+  "s3li3": "<b>Cosa hai fatto</b> e cosa ti aspettavi",
+  "s3li4": "<b>Cos’è successo invece</b> (es. \"l’app si è chiusa da sola\").",
+  "s3callout": "<b>Se puoi, aggiungi uno screenshot</b> del momento del bug — trascina l’immagine direttamente nella casella di testo e GitHub la carica. Vale più di mille parole.",
+  "s4h": "Bug di esportazione: allega il file",
+  "s4p": "Se il problema è importare in Rekordbox, Traktor, Engine DJ o Serato:",
+  "s4li1": "Allega il <b>file di export</b> generato",
+  "s4li2": "<b>Dicci in quale app e versione</b> hai provato l’import",
+  "s4li3": "Se l’app DJ mostra un errore, copialo testuale.",
+  "s4p2": "Con questo possiamo riprodurre esattamente quello che vedi e sistemarlo in fretta.",
+  "s5h": "Pubblica e segui il thread",
+  "s5p": "Premi <b>Submit new issue</b>. Riceverai notifiche via email quando qualcuno del team risponde o quando esce la versione con la correzione. Se ti chiedono più dettagli, rispondi nello stesso thread.",
+  "fh": "Vuoi solo suggerire qualcosa?",
+  "fp": "Stesso posto, altro titolo: \"Suggerimento: …\" e raccontaci cosa ti renderebbe la vita più facile dietro le consolle. Le richieste della comunità alimentano direttamente il roadmap.",
+  "fbtn": "Proponi un miglioramento / segnala un bug →",
+  "footer": "© 2026 Avant Garden Music · Smart Mix è software libero sotto Apache-2.0 · <a href=\"./\">smart-mix-software</a>"
+ },
+ "pt": {
+  "_meta.title": "Como abrir uma issue · Smart Mix",
+  "_meta.desc": "Achou um bug ou quer propor uma melhoria? O guia passo a passo para abrir uma issue no GitHub — sem experiência.",
+  "lang.label": "Idioma",
+  "back": "← Voltar ao Smart Mix",
+  "h1": "Como abrir uma issue no GitHub",
+  "lead": "Você encontrou um bug ou quer propor uma melhoria: aqui vai o guia completo, sem experiência prévia. Leva ~3 minutos.",
+  "s1h": "Crie sua conta GitHub (se não tiver)",
+  "s1p": "Vá em <b>github.com/signup</b>, escolha usuário, e-mail e senha. É grátis e leva um minuto — e também serve para seguir o projeto e ser avisado quando seu bug for corrigido.",
+  "s2h": "Entre no formulário de issues",
+  "s2p": "Abra o repositório do Smart Mix e clique <b>Issues → New issue</b>, ou entre direto:",
+  "s2btn": "Abrir o formulário de issue →",
+  "s3h": "Conte o que aconteceu",
+  "s3p": "Uma boa issue se escreve em 4 linhas:",
+  "s3li1": "<b>A versão</b> que você usa",
+  "s3li2": "<b>Seu sistema</b>",
+  "s3li3": "<b>O que você fez</b> e o que esperava",
+  "s3li4": "<b>O que aconteceu no lugar</b> (ex. \"o app fechou sozinho\").",
+  "s3callout": "<b>Se puder, anexe uma captura de tela</b> do momento do bug — arraste a imagem direto pra caixa de texto e o GitHub faz o upload. Vale mais que mil palavras.",
+  "s4h": "Bugs de exportação: anexe o arquivo",
+  "s4p": "Se o problema é importar no Rekordbox, Traktor, Engine DJ ou Serato:",
+  "s4li1": "Anexe o <b>arquivo de export</b> gerado",
+  "s4li2": "<b>Diga em qual app e versão</b> você tentou importar",
+  "s4li3": "Se o app de DJ mostrar um erro, copie ele textual.",
+  "s4p2": "Com isso dá pra reproduzir exatamente o que você vê e corrigir rápido.",
+  "s5h": "Publique e acompanhe o tópico",
+  "s5p": "Clique <b>Submit new issue</b>. Você vai receber notificações por e-mail quando alguém do time responder ou quando sair a versão com a correção. Se pedirem mais detalhes, responda no mesmo tópico.",
+  "fh": "Só quer sugerir algo?",
+  "fp": "Mesmo lugar, outro título: \"Sugestão: …\" e conte o que facilitaria sua vida atrás dos decks. Os pedidos da comunidade alimentam direto o roadmap.",
+  "fbtn": "Propor melhoria / reportar bug →",
+  "footer": "© 2026 Avant Garden Music · Smart Mix é software livre sob Apache-2.0 · <a href=\"./\">smart-mix-software</a>"
+ },
+ "nl": {
+  "_meta.title": "Zo open je een issue · Smart Mix",
+  "_meta.desc": "Bug gevonden of verbetering in gedachten? De stap-voor-stapgids voor een GitHub-issue — geen ervaring nodig.",
+  "lang.label": "Taal",
+  "back": "← Terug naar Smart Mix",
+  "h1": "Zo open je een issue op GitHub",
+  "lead": "Je vond een bug of wil een verbetering voorstellen: hier is de complete gids, zonder voorkennis. Duurt ~3 minuten.",
+  "s1h": "Maak je GitHub-account aan (als je er nog geen hebt)",
+  "s1p": "Ga naar <b>github.com/signup</b>, kies gebruikersnaam, e-mail en wachtwoord. Gratis en in een minuut gepiept — en je kunt er ook het project mee volgen en een melding krijgen zodra je bug is opgelost.",
+  "s2h": "Open het issue-formulier",
+  "s2p": "Open de repository van Smart Mix en klik <b>Issues → New issue</b>, of ga er meteen heen:",
+  "s2btn": "Issue-formulier openen →",
+  "s3h": "Vertel wat er gebeurde",
+  "s3p": "Een goed issue past in 4 regels:",
+  "s3li1": "<b>De versie</b> die je draait",
+  "s3li2": "<b>Jouw systeem</b>",
+  "s3li3": "<b>Wat je deed</b> en wat je verwachtte",
+  "s3li4": "<b>Wat er in plaats daarvan gebeurde</b> (bijv. \"de app sloot zichzelf af\").",
+  "s3callout": "<b>Voeg zo mogelijk een screenshot toe</b> van het moment van de bug — sleep de afbeelding direct in het tekstvak en GitHub uploadt hem. Zegt meer dan duizend woorden.",
+  "s4h": "Export-bugs: voeg het bestand toe",
+  "s4p": "Als het probleem het importeren in Rekordbox, Traktor, Engine DJ of Serato is:",
+  "s4li1": "Voeg het gegenereerde <b>exportbestand</b> toe",
+  "s4li2": "Vertel ons <b>in welke app en versie</b> je het importeren probeerde",
+  "s4li3": "Toont de DJ-app een foutmelding, kopieer hem letterlijk.",
+  "s4p2": "Daarmee kunnen we precies naspelen wat jij ziet en het snel fixen.",
+  "s5h": "Publiceer en volg de thread",
+  "s5p": "Klik <b>Submit new issue</b>. Je krijgt e-mailmeldingen zodra iemand van het team reageert of zodra de versie met de fix uitkomt. Vragen ze je om meer details, reageer dan in dezelfde thread.",
+  "fh": "Wil je alleen iets voorstellen?",
+  "fp": "Zelfde plek, andere titel: \"Suggestie: …\" en vertel ons wat je leven achter de decks makkelijker zou maken. Verzoeken uit de community gaan rechtstreeks de roadmap in.",
+  "fbtn": "Verbetering voorstellen / bug melden →",
+  "footer": "© 2026 Avant Garden Music · Smart Mix is vrije software onder Apache-2.0 · <a href=\"./\">smart-mix-software</a>"
+ }
+};
+window.LANG = 'es';
+(function(){
+  var I18N = window.I18N;
+  var LANGS = ['es','en','fr','de','it','pt','nl'];
+  function valid(l){ return LANGS.indexOf(l) >= 0; }
+  function detect(){
+    try { var s = localStorage.getItem('sm_lang'); if (s && valid(s)) return s; } catch(e){}
+    var ls = [];
+    try {
+      ls = (navigator.languages && navigator.languages.length)
+        ? Array.prototype.slice.call(navigator.languages)
+        : [navigator.language || 'en'];
+    } catch(e){ ls = ['en']; }
+    for (var i = 0; i < ls.length; i++){
+      var base = String(ls[i] || '').toLowerCase().replace('_','-').split('-')[0];
+      if (valid(base)) return base;
+    }
+    return 'en';
+  }
+  function applyLang(lang, persist){
+    if (!valid(lang)) lang = 'en';
+    window.LANG = lang;
+    document.documentElement.lang = lang;
+    var d = I18N[lang] || {};
+    if (d['_meta.title']) document.title = d['_meta.title'];
+    var md = document.querySelector('meta[name="description"]');
+    if (md && d['_meta.desc']) md.setAttribute('content', d['_meta.desc']);
+    var els = document.querySelectorAll('[data-i18n]'), i, k;
+    for (i = 0; i < els.length; i++){ k = els[i].getAttribute('data-i18n'); if (k in d) els[i].innerHTML = d[k]; }
+    els = document.querySelectorAll('[data-i18n-aria-label]');
+    for (i = 0; i < els.length; i++){ k = els[i].getAttribute('data-i18n-aria-label'); if (k in d) els[i].setAttribute('aria-label', d[k]); }
+    els = document.querySelectorAll('[data-i18n-alt]');
+    for (i = 0; i < els.length; i++){ k = els[i].getAttribute('data-i18n-alt'); if (k in d) els[i].setAttribute('alt', d[k]); }
+    var sel = document.getElementById('langSel');
+    if (sel) sel.value = lang;
+    if (persist){ try { localStorage.setItem('sm_lang', lang); } catch(e){} }
+    document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
+  }
+  window.__t = function(k){ var d = I18N[window.LANG] || I18N.en; return (k in d) ? d[k] : k; };
+  window.__applyLang = applyLang;
+  var sel = document.getElementById('langSel');
+  if (sel) sel.addEventListener('change', function(){ applyLang(sel.value, true); });
+  applyLang(detect(), false);
+})();
+</script>
 </body>
 </html>
